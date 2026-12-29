@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 //! Paths are saved as absolute ones. On every start this compares where the data folder is now
 //! with where it was last time, and updates the saved paths when it moved:
@@ -54,6 +54,16 @@ fn split_drive(path: &str) -> Option<(&str, &str)> {
     let bytes = path.as_bytes();
     let has_drive = bytes.len() >= 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':';
     has_drive.then(|| path.split_at(2))
+}
+
+/// Turns `//?/E:/Data` into `E:/Data`. Windows adds that prefix when it resolves a path, but the
+/// saved paths don't have it.
+fn without_verbatim_prefix(path: &str) -> String {
+    if let Some(network_path) = path.strip_prefix("//?/UNC/") {
+        return format!("//{network_path}");
+    }
+
+    path.strip_prefix("//?/").unwrap_or(path).to_string()
 }
 
 /// The path changes needed to go from one location to the other. The first match wins.
@@ -257,9 +267,8 @@ pub fn update_saved_paths() {
     let Some(mode) = crate::app_dirs::portable_mode() else {
         return;
     };
-    let data_dir = crate::utils::normalize_path(&mode.root.to_string_lossy())
-        .trim_end_matches('/')
-        .to_string();
+    let root = crate::utils::normalize_path(&mode.root.to_string_lossy());
+    let data_dir = without_verbatim_prefix(root.trim_end_matches('/'));
     let current = Location {
         volume: volume_serial_number(&data_dir),
         data_dir,
@@ -350,6 +359,17 @@ mod tests {
             &location("X:/Omega/data", USB_DISK),
         );
         assert_eq!(moves.len(), 1);
+    }
+
+    #[test]
+    fn the_prefix_of_resolved_paths_is_removed() {
+        assert_eq!(without_verbatim_prefix("//?/E:/data"), "E:/data");
+        assert_eq!(
+            without_verbatim_prefix("//?/UNC/server/share/data"),
+            "//server/share/data"
+        );
+        assert_eq!(without_verbatim_prefix("E:/data"), "E:/data");
+        assert_eq!(without_verbatim_prefix("//server/data"), "//server/data");
     }
 
     #[test]
