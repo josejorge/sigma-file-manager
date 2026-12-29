@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.1.1
 -->
 
 <script setup lang="ts">
@@ -20,6 +20,7 @@ import { refDebounced, useElementSize } from '@vueuse/core';
 import { useFileBrowserContext } from '@/modules/navigator/components/file-browser/composables/use-file-browser-context';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
 import FolderPicture from '@/omega/panes/folder-picture.vue';
+import { useEntryMotion } from '@/omega/motion/use-entry-motion';
 import { useFolderTransition } from '@/omega/theme-studio/use-folder-transition';
 import type { DirEntry } from '@/types/dir-entry';
 import { getParentPath } from '@/utils/normalize-path';
@@ -97,6 +98,7 @@ const colorStyle = computed(() => ({
 }));
 
 useFolderTransition(currentRef);
+useEntryMotion(currentRef, () => props.allEntries);
 
 let lastMovedAt = 0;
 

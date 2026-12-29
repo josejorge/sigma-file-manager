@@ -9,7 +9,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2020-02-17
 Last edit date: 2026-12-29
-Version: 1.4.0
+Version: 1.4.1
 -->
 
 <script setup lang="ts">
@@ -27,6 +27,7 @@ import { PageIframeLayout } from '@/layouts';
 import FileBrowserDragOverlay from '@/modules/navigator/components/file-browser/file-browser-drag-overlay.vue';
 import LiveBackground from '@/omega/live-background/live-background.vue';
 import { useIconPlayMode } from '@/omega/icon-packs/store';
+import { useFileJourneys } from '@/omega/motion/use-file-journeys';
 import { usePointerLight } from '@/omega/motion/use-pointer-light';
 import { useWorkspaceMotion } from '@/omega/motion/use-workspace-motion';
 import { useSidebarGroupsStore } from '@/omega/sidebar-groups/store';
@@ -46,6 +47,7 @@ useSidebarGroupsStore();
 useThemeStudio();
 useWorkspaceMotion();
 usePointerLight();
+useFileJourneys();
 useIconPlayMode();
 </script>
 

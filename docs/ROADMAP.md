@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.12.0
+Version: 1.13.0
 -->
 
 # Omega Explorer roadmap
@@ -85,7 +85,9 @@ plays depends on the codecs WebView2 supports.
   icon theme extensions play too, but always, and without the app's colors.
 - [x] Animated icon packs can be made in batches: icons are data (lines, color, one of 12 movements), a pack is a style of
   about ten lines, and a test checks every icon.
-- [ ] More packs and icons, and packs loaded from a file.
+- [ ] Icon packs loaded from a file: colors, line styles, and drawings and movements of their own.
+- [ ] A pipeline in which several agents each make a different pack: one style guide, one file per agent, the automatic
+  check for every file, and a contact sheet with all packs to pick the best ones.
 
 ## 6. Motion everywhere
 
@@ -93,15 +95,15 @@ Animations and transitions for as many actions as possible, from one set of timi
 controls all of them, and turning animations off must keep working.
 
 - [x] Opening, closing and splitting panes.
-- [ ] Stacking and linking panes; showing and hiding the side panels.
+- [x] Stacking and linking panes; showing and hiding the side panels.
 - [x] Tabs: opening, closing, moving and switching.
 - [x] Changing pages.
-- [ ] Switching between list and grid with files that fly to their new place.
+- [x] Switching between list and grid with files that fly to their new place.
 - [x] Files: appearing one after another.
-- [ ] Files: creating, renaming, sorting, filtering, selecting and deleting.
-- [ ] Copying, moving, pasting and dropping: files that fly to their target, and a finish effect.
+- [x] Files: creating, renaming, sorting, filtering, selecting and deleting.
+- [x] Copying, moving, pasting and dropping: files that fly to their target, and a finish effect.
 - [x] Menus, dialogs, tooltips, buttons and switches.
-- [ ] Notifications and progress bars.
+- [x] Notifications and progress bars.
 - [x] Hover effects: files, folders, tabs, cards and buttons that lift, tilt, glow or shine under the mouse, icons that
   move, and folders that open a little.
 - [x] A choice of motion styles, such as calm, snappy and bouncy, as part of a look.

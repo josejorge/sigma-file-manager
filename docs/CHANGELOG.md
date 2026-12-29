@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.12.0
+Version: 1.13.0
 -->
 
 # Omega Explorer changelog
@@ -32,6 +32,10 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
 - **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
+- **Motion, part 2** (`src/omega/motion`): copied and moved files fly to their folder, which lights up when it is done, and
+  deleted files fly into the recycle bin. Files glide to their new place after sorting, filtering, renaming, deleting and
+  switching between list and grid. New files light up. Also stacking and linking panes, notifications, progress bars, the
+  info panel and selected icons.
 - **Animated icon packs** (`src/omega/icon-packs`): Neon, Candy and Glass, each with 45 file and folder icons. Chosen in
   Settings > UI appearance > icon theme, with a gallery to try them. Icons move under the mouse, always or never.
 - **Export and import settings** as one zip file, in Settings > General (`src-tauri/src/omega/settings_archive.rs`).

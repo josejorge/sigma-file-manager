@@ -3,16 +3,18 @@
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
 // File: use-workspace-motion.ts
-// Description: Moves tabs and panes: opening, closing, switching and splitting.
+// Description: Moves tabs and panes: opening, closing, switching, splitting, stacking and linking.
 // Author: Jose-Jorge HERNANDEZ
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { computed, nextTick, watch } from 'vue';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
+import { usePanesStore } from '@/omega/panes/store';
 import { getCurrentMotion } from './current-motion';
+import { lightUp } from './flight';
 import { getTabChanges } from './tab-changes';
 
 const TAB_SELECTOR = '.tab-bar .tab';
@@ -136,4 +138,38 @@ export function useWorkspaceMotion() {
       document.querySelector(PANE_SELECTOR)?.animate([{ transform: 'scale(0.96)' }, {}], options);
     }
   }, { flush: 'pre' });
+
+  const panesStore = usePanesStore();
+
+  watch(() => panesStore.settings.stacked, async () => {
+    const current = getCurrentMotion();
+    const panes = [...document.querySelectorAll<HTMLElement>(PANE_SELECTOR)];
+    const oldBoxes = panes.map(pane => pane.getBoundingClientRect());
+    await nextTick();
+
+    if (!current || panes.length < 2) {
+      return;
+    }
+
+    panes.forEach((pane, index) => {
+      const oldBox = oldBoxes[index];
+      const box = pane.getBoundingClientRect();
+      pane.animate([{
+        transform: `translate(${oldBox.left - box.left}px, ${oldBox.top - box.top}px) scale(${oldBox.width / box.width}, ${oldBox.height / box.height})`,
+        transformOrigin: 'top left',
+      }, { transformOrigin: 'top left' }], {
+        duration: current.duration,
+        easing: current.easing,
+      });
+    });
+  }, { flush: 'pre' });
+
+  watch(() => workspacesStore.currentSplitViewMode, async (mode) => {
+    await nextTick();
+    const current = getCurrentMotion();
+
+    if (current && mode === 'linked') {
+      document.querySelectorAll(PANE_SELECTOR).forEach(pane => lightUp(pane.getBoundingClientRect(), current));
+    }
+  });
 }

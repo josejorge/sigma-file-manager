@@ -1,11 +1,11 @@
 /*
  * File: motion.css
- * Description: Motion of menus, dialogs, pages, buttons and icons, and the effects under the mouse.
+ * Description: Motion of menus, dialogs, pages, buttons, icons, notifications and flying files, and the effects under the mouse.
  * Author: Jose-Jorge HERNANDEZ
  * Company: Parlee Conseiller, Inc.
  * Date: 2026-12-29
  * Last edit date: 2026-12-29
- * Version: 1.0.0
+ * Version: 2.0.0
  */
 
 /* apply-theme.ts sets data-omega-motion only while animations are on, plus --omega-ease and --omega-time. */
@@ -128,7 +128,7 @@
   rotate: 180deg;
 }
 
-[data-omega-motion] .sigma-ui-button:hover :is(.lucide-trash-2-icon, .lucide-palette-icon) {
+[data-omega-motion] .sigma-ui-button:hover :is(.lucide-trash-2, .lucide-palette-icon) {
   rotate: -14deg;
 }
 
@@ -200,4 +200,77 @@
 [data-omega-hover="shine"] :is(.file-browser-grid-card:hover .file-browser-grid-card__overlay--hover, .drive-card:hover, .user-directory-card:hover, .miller-column__row:hover) {
   background-position: -40% 0;
   transition: background-position calc(var(--omega-time) * 2) ease-out, opacity var(--motion-quick);
+}
+
+/* Files on their way, see flight.ts. */
+.omega-flight,
+.omega-ring {
+  position: fixed;
+  z-index: 9998;
+  pointer-events: none;
+}
+
+.omega-flight > div {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  color: hsl(var(--primary));
+  filter: drop-shadow(0 0 10px hsl(var(--primary) / 70%));
+  place-items: center;
+}
+
+.omega-ring {
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 2px hsl(var(--primary)), inset 0 0 22px hsl(var(--primary) / 45%), 0 0 18px hsl(var(--primary) / 45%);
+}
+
+/* What was just selected answers with its icon. */
+[data-omega-motion] :is(.file-browser-list-view__entry, .file-browser-grid-card)[data-selected] :is(.omega-visual, .file-browser-list-view__entry-icon, .file-browser-grid-card__icon) {
+  animation: omega-selected var(--omega-time) var(--motion-ease);
+}
+
+@keyframes omega-selected {
+  40% { scale: 1.22; }
+}
+
+/* Side panels move like the rest. */
+[data-omega-motion] .navigator-page__info-panel-slide {
+  transition: transform var(--omega-time) var(--omega-ease);
+}
+
+/* Notifications come in from the side, and their icon follows. */
+[data-omega-motion] .sigma-ui-toast-card {
+  animation: omega-toast-in var(--omega-time) var(--omega-ease);
+}
+
+[data-omega-motion] .sigma-ui-toast-card__icon {
+  animation: omega-toast-icon-in var(--omega-time) var(--omega-ease) calc(var(--omega-time) * 0.4) backwards;
+}
+
+@keyframes omega-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(70px) scale(0.92);
+  }
+}
+
+@keyframes omega-toast-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3) rotate(-50deg);
+  }
+}
+
+/* Light runs along progress bars while something is going on. */
+[data-omega-motion] :is(.sigma-ui-toast-progress__bar-fill, .status-center-operation-row__progress-bar) {
+  animation: omega-progress calc(var(--omega-time) * 5) linear infinite;
+  background-image: linear-gradient(100deg, transparent 35%, hsl(var(--foreground) / 65%) 50%, transparent 65%);
+  background-size: 220% 100%;
+  box-shadow: 0 0 9px hsl(var(--primary) / 80%);
+}
+
+@keyframes omega-progress {
+  from { background-position: 160% 0; }
+
+  to { background-position: -60% 0; }
 }

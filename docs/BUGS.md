@@ -5,11 +5,12 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.4.0
+Version: 1.4.1
 -->
 
 # Bugs and gotchas
 
+- [Internal] **The trash icon ignored the mouse** — Symptom: the icon did not tilt on hover. Root cause: Lucide names it `lucide-trash-2` and `lucide-trash2-icon`, not `lucide-trash-2-icon`. Fix: use `.lucide-trash-2`. File: src/omega/motion/motion.css.
 - [Internal] **Saved paths ignored a drive letter change** — Symptom: after a portable copy got another drive letter,
   favorites and tabs still pointed to the old one. Root cause: Windows resolves the data folder to a path that starts with
   `\\?\`, so neither the disk nor the saved paths were recognized. Fix: remove the prefix before comparing.
