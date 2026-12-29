@@ -8,21 +8,18 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 2.0.0
 
-import type { getCurrentMotion } from './current-motion';
+import type { CurrentMotion } from './current-motion';
 import type { Box } from './entry-changes';
 import { getCenter } from './flight-targets';
-
-type CurrentMotion = NonNullable<ReturnType<typeof getCurrentMotion>>;
+import { getFlightKeyframes } from './keyframes';
 
 const PICTURE_SELECTOR = '.omega-visual, .file-browser-grid-card__preview, svg, img';
 /** More files than this fly as a group, so the last ones don't keep anyone waiting. */
 export const MAX_FLIGHTS = 12;
 /** A flight is longer than the other movements, because the eye has to follow it. */
 const FLIGHT_FACTOR = 2.4;
-/** Pixels that a file jumps up before it flies away. */
-const JUMP = 46;
 /** Large previews fly as something that can be told apart from its folder. */
 const MAX_PICTURE_SIZE = 96;
 
@@ -64,36 +61,20 @@ export async function flyTo(pictures: Picture[], target: Box, current: CurrentMo
     const size = Math.min(1, MAX_PICTURE_SIZE / Math.max(box.width, box.height));
     const options: KeyframeAnimationOptions = {
       delay: index * current.stagger * 2,
-      duration: current.duration * FLIGHT_FACTOR,
+      duration: current.duration * FLIGHT_FACTOR * (current.flight.time ?? 1),
       fill: 'both',
     };
     rise.append(element.cloneNode(true));
     flyer.append(rise);
     showAbove(flyer, box, 'omega-flight');
-    // Sideways and downwards have their own speed, which bends the path.
-    flyer.animate([{}, { transform: `translateX(${goal.x - start.x}px)` }], {
-      ...options,
-      easing: 'cubic-bezier(0.45, 0, 0.75, 0.75)',
-    });
+    const { sideways, upAndDown } = getFlightKeyframes(current.flight, {
+      x: goal.x - start.x,
+      y: goal.y - start.y,
+    }, size);
+    flyer.animate(sideways, options);
 
     try {
-      await rise.animate([
-        {
-          opacity: 1,
-          transform: `scale(${size})`,
-          easing: 'ease-out',
-        },
-        {
-          offset: 0.3,
-          opacity: 1,
-          transform: `translateY(${-JUMP}px) scale(${size * 1.15}) rotate(-6deg)`,
-          easing: 'cubic-bezier(0.5, 0, 0.8, 0.6)',
-        },
-        {
-          opacity: 0.35,
-          transform: `translateY(${goal.y - start.y}px) scale(${size * 0.25}) rotate(10deg)`,
-        },
-      ], options).finished;
+      await rise.animate(upAndDown, options).finished;
     }
     finally {
       flyer.remove();
@@ -104,19 +85,5 @@ export async function flyTo(pictures: Picture[], target: Box, current: CurrentMo
 export function lightUp(box: Box, current: CurrentMotion) {
   const ring = document.createElement('div');
   showAbove(ring, box, 'omega-ring');
-  ring.animate([
-    {
-      opacity: 0,
-      transform: 'scale(0.97)',
-    },
-    {
-      offset: 0.3,
-      opacity: 1,
-      transform: 'none',
-    },
-    { opacity: 0 },
-  ], {
-    duration: current.duration * FLIGHT_FACTOR,
-    easing: 'ease-out',
-  }).finished.catch(() => {}).finally(() => ring.remove());
+  current.play(ring, 'arrive')?.finished.catch(() => {}).finally(() => ring.remove());
 }

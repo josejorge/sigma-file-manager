@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 export const themeStudioMessages = {
   title: 'Theme studio',
@@ -39,15 +39,16 @@ export const themeStudioMessages = {
     animationSpeed: 'Animation speed: {n}%',
   },
   choices: {
-    motionStyle: 'Motion style',
+    motionStyle: 'Motion pack',
     folderTransition: 'When a folder opens',
     fileEntrance: 'How files come in',
+    panesMotion: 'Tabs and panes',
+    windowsMotion: 'Menus, dialogs and pages',
+    filesMotion: 'Files that change or fly',
     hoverEffect: 'Under the mouse',
   },
   options: {
-    calm: 'Calm',
-    snappy: 'Snappy',
-    bouncy: 'Bouncy',
+    pack: 'From the pack',
     none: 'None',
     fade: 'Fade',
     slide: 'Slide',

@@ -8,20 +8,19 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 2.0.0
 
 import { computed, nextTick, watch } from 'vue';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
 import { usePanesStore } from '@/omega/panes/store';
 import { getCurrentMotion } from './current-motion';
+import type { CurrentMotion } from './current-motion';
 import { lightUp } from './flight';
 import { getTabChanges } from './tab-changes';
 
 const TAB_SELECTOR = '.tab-bar .tab';
 const PANES_SELECTOR = '.navigator-page__panes';
 const PANE_SELECTOR = '.navigator-page__pane';
-/** Pixels that the panes come from the side of the new tab. */
-const SWITCH_DISTANCE = 56;
 
 /** Call once, in the main window. */
 export function useWorkspaceMotion() {
@@ -43,7 +42,7 @@ export function useWorkspaceMotion() {
 
   // Runs before the page changes, so the old tabs can still be measured.
   watch(() => tabIds.value.join('|'), async (_key, oldKey) => {
-    const current = getCurrentMotion();
+    const current = getCurrentMotion('panes');
     const oldElements = getTabElements(oldKey ? oldKey.split('|') : []);
 
     if (!current || !oldElements || oldElements.size === 0) {
@@ -72,13 +71,10 @@ export function useWorkspaceMotion() {
         elements.get(id)?.animate([{ transform: `translateX(${offset}px)` }, {}], options);
       }
       else if (kind === 'added') {
-        elements.get(id)?.animate([{
-          opacity: 0,
-          transform: 'translateY(14px) scale(0.7)',
-        }, {}], options);
+        current.play(elements.get(id), 'tabIn');
       }
       else {
-        removeCopy(copies.get(id)!, options);
+        removeCopy(copies.get(id)!, current);
       }
     }
   }, { flush: 'pre' });
@@ -87,7 +83,7 @@ export function useWorkspaceMotion() {
   function removeCopy({ copy, box }: {
     copy: HTMLElement;
     box: DOMRect;
-  }, options: KeyframeAnimationOptions) {
+  }, current: CurrentMotion) {
     copy.inert = true;
     Object.assign(copy.style, {
       position: 'fixed',
@@ -99,50 +95,33 @@ export function useWorkspaceMotion() {
       pointerEvents: 'none',
     });
     document.body.append(copy);
-    copy.animate([{}, {
-      opacity: 0,
-      transform: 'translateY(22px) scale(0.75) rotate(-5deg)',
-    }], {
-      ...options,
-      easing: 'ease-in',
-    }).finished.catch(() => {}).finally(() => copy.remove());
+    current.play(copy, 'tabOut')?.finished.catch(() => {}).finally(() => copy.remove());
   }
 
   watch([currentId, paneCount], async ([id, count], [oldId, oldCount]) => {
-    const current = getCurrentMotion();
-    const direction = tabIds.value.indexOf(id ?? '') < tabIds.value.indexOf(oldId ?? '') ? -1 : 1;
+    const current = getCurrentMotion('panes');
+    const isMirrored = tabIds.value.indexOf(id ?? '') < tabIds.value.indexOf(oldId ?? '');
     await nextTick();
 
     if (!current || !oldId) {
       return;
     }
 
-    const options = {
-      duration: current.duration,
-      easing: current.easing,
-    };
-
     if (id !== oldId) {
-      document.querySelector(PANES_SELECTOR)?.animate([{
-        opacity: 0,
-        transform: `translateX(${direction * SWITCH_DISTANCE}px)`,
-      }, {}], options);
+      current.play(document.querySelector(PANES_SELECTOR), 'tabSwitch', { isMirrored });
     }
     else if (count > oldCount) {
-      document.querySelectorAll(PANE_SELECTOR)[1]?.animate([{
-        opacity: 0,
-        transform: 'translate(30%, 0) scale(0.94)',
-      }, {}], options);
+      current.play(document.querySelectorAll(PANE_SELECTOR)[1], 'paneIn');
     }
     else if (count < oldCount) {
-      document.querySelector(PANE_SELECTOR)?.animate([{ transform: 'scale(0.96)' }, {}], options);
+      current.play(document.querySelector(PANE_SELECTOR), 'paneStay');
     }
   }, { flush: 'pre' });
 
   const panesStore = usePanesStore();
 
   watch(() => panesStore.settings.stacked, async () => {
-    const current = getCurrentMotion();
+    const current = getCurrentMotion('panes');
     const panes = [...document.querySelectorAll<HTMLElement>(PANE_SELECTOR)];
     const oldBoxes = panes.map(pane => pane.getBoundingClientRect());
     await nextTick();
@@ -166,7 +145,7 @@ export function useWorkspaceMotion() {
 
   watch(() => workspacesStore.currentSplitViewMode, async (mode) => {
     await nextTick();
-    const current = getCurrentMotion();
+    const current = getCurrentMotion('panes');
 
     if (current && mode === 'linked') {
       document.querySelectorAll(PANE_SELECTOR).forEach(pane => lightUp(pane.getBoundingClientRect(), current));

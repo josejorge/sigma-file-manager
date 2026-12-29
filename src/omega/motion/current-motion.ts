@@ -8,26 +8,54 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 2.0.0
 
 import { useThemeStudioStore } from '@/omega/theme-studio/store';
 import { motion } from '@/utils/motion';
-import { MOTION_STYLES } from './styles';
+import { getEasing, getKeyframes } from './keyframes';
+import { getActionMotion, getPackOf } from './motion-packs';
+import { DEFAULT_FLIGHT } from './pack-format';
+import type { Action, MotionGroup } from './pack-format';
 
-/** Null when nothing should move: animations or the Theme studio are off. */
-export function getCurrentMotion() {
+export type CurrentMotion = NonNullable<ReturnType<typeof getCurrentMotion>>;
+
+/** How a group of things moves in the shown look. Null when nothing should move: animations or the Theme studio are off. */
+export function getCurrentMotion(group: MotionGroup) {
   const store = useThemeStudioStore();
 
   if (!store.isLoaded || !store.settings.enabled || motion.value.layout === 0) {
     return null;
   }
 
-  const { easing, factor } = MOTION_STYLES[store.shownLook.motionStyle];
+  const look = store.shownLook;
+  const { ease, time, flight } = getPackOf(look, group);
+
+  /** Nothing when the look has no movement for this action. */
+  function play(element: Element | null | undefined, action: Action, {
+    isMirrored = false,
+    index = 0,
+  } = {}) {
+    const actionMotion = getActionMotion(look, action);
+
+    if (!element || !actionMotion) {
+      return undefined;
+    }
+
+    const { move } = actionMotion;
+
+    return element.animate(getKeyframes(action, move, actionMotion.ease, { isMirrored }), {
+      delay: index * motion.value.stagger * time * (move.stagger ?? 1),
+      duration: motion.value.layout * actionMotion.time,
+      fill: 'backwards',
+    });
+  }
 
   return {
-    easing,
-    duration: motion.value.layout * factor,
-    stagger: motion.value.stagger * factor,
-    fileEntrance: store.shownLook.fileEntrance,
+    /** For things that go from one place to another. */
+    easing: getEasing(ease),
+    duration: motion.value.layout * time,
+    stagger: motion.value.stagger * time,
+    flight: flight ?? DEFAULT_FLIGHT,
+    play,
   };
 }

@@ -1,0 +1,11 @@
+{
+  "name": "Calm",
+  "description": "Slow and soft, without any surprise.",
+  "ease": [
+    0.33,
+    0,
+    0.15,
+    1
+  ],
+  "time": 1.9
+}

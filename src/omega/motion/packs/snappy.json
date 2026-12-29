@@ -1,0 +1,11 @@
+{
+  "name": "Snappy",
+  "description": "Quick to start and gentle to stop.",
+  "ease": [
+    0.16,
+    1,
+    0.3,
+    1
+  ],
+  "time": 1.25
+}

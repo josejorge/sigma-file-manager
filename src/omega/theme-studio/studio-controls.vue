@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 2.0.0
 -->
 
 <script setup lang="ts">
@@ -21,7 +21,9 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
 import { arePathsEquivalent } from '@/utils/file-operation-paths';
+import { getMotionPack, MOTION_PACKS } from '@/omega/motion/motion-packs';
 import { getPathDisplayName } from '@/utils/normalize-path';
+import MotionPackCard from './motion-pack-card.vue';
 import { findFolderLook, LOOK_CHOICES, LOOK_LIMITS } from './settings';
 import type { LookNumber, SavedLook } from './settings';
 import { useThemeStudioStore } from './store';
@@ -32,6 +34,9 @@ const props = defineProps<{
 }>();
 
 const LOOK_NUMBERS = Object.keys(LOOK_LIMITS) as LookNumber[];
+const BUTTON_CHOICES = ['folderTransition', 'fileEntrance', 'hoverEffect'] as const;
+/** Parts of the app that can move like another pack. */
+const PACK_CHOICES = ['panesMotion', 'windowsMotion', 'filesMotion'] as const;
 
 const { t } = useI18n();
 const store = useThemeStudioStore();
@@ -67,6 +72,18 @@ function isCurrent({ look, background }: SavedLook) {
   return JSON.stringify(look) === JSON.stringify(store.settings.look)
     && background.effect === current.effect
     && background.colors.join() === current.colors.join();
+}
+
+/** A new pack is used for everything. Mixing starts from there. */
+function usePack(pack: string) {
+  store.changeLook({
+    motionStyle: pack,
+    folderTransition: 'pack',
+    fileEntrance: 'pack',
+    panesMotion: 'pack',
+    windowsMotion: 'pack',
+    filesMotion: 'pack',
+  });
 }
 
 function save() {
@@ -212,8 +229,48 @@ function save() {
         />
       </div>
 
+      <div class="studio-controls__packs">
+        <span>{{ t('omega.themeStudio.choices.motionStyle') }}</span>
+        <div
+          role="radiogroup"
+          :aria-label="t('omega.themeStudio.choices.motionStyle')"
+        >
+          <MotionPackCard
+            v-for="pack in MOTION_PACKS"
+            :key="pack"
+            :pack="pack"
+            :is-chosen="store.settings.look.motionStyle === pack"
+            @choose="usePack(pack)"
+          />
+        </div>
+      </div>
+
+      <label
+        v-for="choice in PACK_CHOICES"
+        :key="choice"
+        class="studio-controls__row"
+      >
+        <span>{{ t(`omega.themeStudio.choices.${choice}`) }}</span>
+        <select
+          class="studio-controls__select"
+          :value="store.settings.look[choice]"
+          @change="store.changeLook({ [choice]: ($event.target as HTMLSelectElement).value })"
+        >
+          <option value="pack">
+            {{ t('omega.themeStudio.options.pack') }}
+          </option>
+          <option
+            v-for="pack in MOTION_PACKS"
+            :key="pack"
+            :value="pack"
+          >
+            {{ getMotionPack(pack).name }}
+          </option>
+        </select>
+      </label>
+
       <div
-        v-for="(options, choice) in LOOK_CHOICES"
+        v-for="choice in BUTTON_CHOICES"
         :key="choice"
         class="studio-controls__choices"
       >
@@ -223,7 +280,7 @@ function save() {
           :aria-label="t(`omega.themeStudio.choices.${choice}`)"
         >
           <button
-            v-for="option in options"
+            v-for="option in LOOK_CHOICES[choice]"
             :key="option"
             type="button"
             role="radio"
@@ -426,6 +483,18 @@ function save() {
 .studio-controls__accent input::-webkit-color-swatch {
   border: 1px solid hsl(var(--foreground) / 20%);
   border-radius: 50%;
+}
+
+.studio-controls__packs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.studio-controls__packs > div {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
 }
 
 .studio-controls__choices {

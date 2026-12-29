@@ -5,10 +5,13 @@
  * Company: Parlee Conseiller, Inc.
  * Date: 2026-12-29
  * Last edit date: 2026-12-29
- * Version: 2.0.0
+ * Version: 3.0.0
  */
 
-/* apply-theme.ts sets data-omega-motion only while animations are on, plus --omega-ease and --omega-time. */
+/*
+ * apply-theme.ts sets data-omega-motion only while animations are on. The keyframes and the times come from the
+ * motion pack, see getMotionCss in motion-packs.ts.
+ */
 
 /* Menus grow out of what was clicked, and their items follow. */
 [data-omega-motion] :is(
@@ -19,7 +22,7 @@
   .sigma-ui-context-menu-content,
   .sigma-ui-context-menu-sub-content
 )[data-state="open"] {
-  animation: omega-menu-in var(--omega-time) var(--omega-ease);
+  animation: omega-menu var(--omega-menu-time);
 }
 
 [data-omega-motion] :is(
@@ -28,8 +31,8 @@
   .sigma-ui-context-menu-content,
   .sigma-ui-context-menu-sub-content
 )[data-state="open"] [role="menuitem"] {
-  animation: omega-item-in var(--omega-time) var(--omega-ease) backwards;
-  animation-delay: calc(var(--motion-stagger) * 2 * var(--omega-step, 0));
+  animation: omega-menu-item var(--omega-menu-item-time) backwards;
+  animation-delay: calc(var(--motion-stagger) * 2 * var(--omega-menu-item-stagger, 1) * var(--omega-step, 0));
 }
 
 [data-omega-motion] [role="menuitem"]:nth-child(2) { --omega-step: 1; }
@@ -45,51 +48,16 @@
 [data-omega-motion] [role="menuitem"]:nth-child(n + 7) { --omega-step: 6; }
 
 [data-omega-motion] .sigma-ui-dialog-content[data-state="open"] {
-  animation: omega-dialog-in var(--omega-time) var(--omega-ease);
+  animation: omega-dialog var(--omega-dialog-time);
 }
 
 [data-omega-motion] .sigma-ui-tooltip-content:not([data-state="closed"]) {
-  animation: omega-tooltip-in var(--omega-time) var(--omega-ease);
+  animation: omega-tooltip var(--omega-tooltip-time);
 }
 
 /* Pages of the app. */
 [data-omega-motion] .app-layout__router-view-wrapper > * {
-  animation: omega-page-in var(--omega-time) var(--omega-ease);
-}
-
-@keyframes omega-menu-in {
-  from {
-    opacity: 0;
-    transform: scale(0.86);
-  }
-}
-
-@keyframes omega-item-in {
-  from {
-    opacity: 0;
-    transform: translateX(-12px);
-  }
-}
-
-@keyframes omega-dialog-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -44%) scale(0.88);
-  }
-}
-
-@keyframes omega-tooltip-in {
-  from {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-}
-
-@keyframes omega-page-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.985);
-  }
+  animation: omega-page var(--omega-page-time);
 }
 
 /* Switches, and buttons that give in when pressed. */
@@ -226,11 +194,7 @@
 
 /* What was just selected answers with its icon. */
 [data-omega-motion] :is(.file-browser-list-view__entry, .file-browser-grid-card)[data-selected] :is(.omega-visual, .file-browser-list-view__entry-icon, .file-browser-grid-card__icon) {
-  animation: omega-selected var(--omega-time) var(--motion-ease);
-}
-
-@keyframes omega-selected {
-  40% { scale: 1.22; }
+  animation: omega-select var(--omega-select-time);
 }
 
 /* Side panels move like the rest. */
@@ -240,25 +204,11 @@
 
 /* Notifications come in from the side, and their icon follows. */
 [data-omega-motion] .sigma-ui-toast-card {
-  animation: omega-toast-in var(--omega-time) var(--omega-ease);
+  animation: omega-toast var(--omega-toast-time);
 }
 
 [data-omega-motion] .sigma-ui-toast-card__icon {
-  animation: omega-toast-icon-in var(--omega-time) var(--omega-ease) calc(var(--omega-time) * 0.4) backwards;
-}
-
-@keyframes omega-toast-in {
-  from {
-    opacity: 0;
-    transform: translateX(70px) scale(0.92);
-  }
-}
-
-@keyframes omega-toast-icon-in {
-  from {
-    opacity: 0;
-    transform: scale(0.3) rotate(-50deg);
-  }
+  animation: omega-toast-icon var(--omega-toast-icon-time) calc(var(--omega-toast-time) * 0.4) backwards;
 }
 
 /* Light runs along progress bars while something is going on. */

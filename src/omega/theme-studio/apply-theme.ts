@@ -8,13 +8,13 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 import { computed, nextTick, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useMutationObserver } from '@vueuse/core';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
-import { MOTION_STYLES } from '@/omega/motion/styles';
+import { getMotionCss } from '@/omega/motion/motion-packs';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
 import { motion, setMotionSpeed } from '@/utils/motion';
@@ -41,7 +41,8 @@ export function useThemeStudio() {
   const route = useRoute();
   const root = document.documentElement;
   const styleSheet = new CSSStyleSheet();
-  document.adoptedStyleSheets.push(styleSheet);
+  const motionStyleSheet = new CSSStyleSheet();
+  document.adoptedStyleSheets.push(styleSheet, motionStyleSheet);
 
   /** Tints the colors of the chosen theme, so light, dark and extension themes all work. */
   function applyLook() {
@@ -77,8 +78,7 @@ export function useThemeStudio() {
   /** For motion.css. Nothing moves while the app's animations are off, not even under the mouse. */
   function applyMotionStyle() {
     const isMoving = store.isLoaded && store.settings.enabled && motion.value.layout > 0;
-    const { motionStyle, hoverEffect } = store.shownLook;
-    const { easing, factor } = MOTION_STYLES[motionStyle];
+    const { hoverEffect } = store.shownLook;
     root.toggleAttribute('data-omega-motion', isMoving);
 
     if (isMoving && hoverEffect !== 'none') {
@@ -87,10 +87,11 @@ export function useThemeStudio() {
     else {
       delete root.dataset.omegaHover;
     }
-
-    root.style.setProperty('--omega-ease', easing);
-    root.style.setProperty('--omega-time', `calc(var(--motion-layout) * ${factor})`);
   }
+
+  // Only when it changes, so moving a slider doesn't start the movements of open menus again.
+  const motionCss = computed(() => getMotionCss(store.shownLook));
+  watch(motionCss, css => motionStyleSheet.replaceSync(css), { immediate: true });
 
   watch(
     [() => store.isLoaded, () => store.settings.enabled, () => store.shownLook, motion],

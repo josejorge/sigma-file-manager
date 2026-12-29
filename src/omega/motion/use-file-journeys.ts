@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { useCopyMoveJobsStore } from '@/stores/runtime/copy-move-jobs';
 import { useDeleteJobsStore } from '@/stores/runtime/delete-jobs';
@@ -61,7 +61,7 @@ function getPictures(paths: string[]) {
 
 /** Copies stay where they are, so nothing in the list tells that they were sent. */
 async function sendCopies(sourcePaths: string[], destinationPath: string) {
-  const current = getCurrentMotion();
+  const current = getCurrentMotion('files');
   const pictures = getPictures(sourcePaths);
   const target = findFolderBox(destinationPath, pictures[0]?.box);
 
@@ -96,7 +96,7 @@ export function useFileJourneys() {
     after(async (result) => {
       forget();
       await flight;
-      const current = getCurrentMotion();
+      const current = getCurrentMotion('files');
       const target = findFolderBox(destinationPath);
 
       if (result.success && current && target && !staysInFolder && !lightsUpLater) {

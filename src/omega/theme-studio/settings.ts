@@ -8,16 +8,14 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 import { LIVE_BACKGROUND_PRESETS, parseLiveBackground } from '@/omega/live-background/settings';
 import type { LiveBackgroundColors, LiveBackgroundSettings } from '@/omega/live-background/settings';
-import { FILE_ENTRANCES, HOVER_EFFECTS, MOTION_STYLE_IDS } from '@/omega/motion/styles';
-import type { FileEntrance, HoverEffect, MotionStyle } from '@/omega/motion/styles';
+import { MOTION_PACKS } from '@/omega/motion/motion-packs';
+import { FILE_ENTRANCES, FOLDER_TRANSITIONS, HOVER_EFFECTS } from '@/omega/motion/styles';
+import type { FileEntrance, FolderTransition, HoverEffect } from '@/omega/motion/styles';
 import { isUnderAnyPath } from '@/omega/sidebar-groups/groups';
-
-export const FOLDER_TRANSITIONS = ['none', 'fade', 'slide', 'zoom', 'flip', 'dream'] as const;
-export type FolderTransition = (typeof FOLDER_TRANSITIONS)[number];
 
 export type ThemeLook = {
   /** `background` follows the colors of the live background, also of pictures and videos. */
@@ -33,17 +31,25 @@ export type ThemeLook = {
   /** Percentages. */
   glow: number;
   animationSpeed: number;
+  /** The motion pack for everything. The next ones can choose something else for a part of it. */
+  motionStyle: string;
   folderTransition: FolderTransition;
-  motionStyle: MotionStyle;
   fileEntrance: FileEntrance;
+  /** The name of a pack, or `pack` for the one above. */
+  panesMotion: string;
+  windowsMotion: string;
+  filesMotion: string;
   hoverEffect: HoverEffect;
 };
 
 /** The parts of a look that are picked from a list, in the order the studio shows them. */
 export const LOOK_CHOICES = {
-  motionStyle: MOTION_STYLE_IDS,
+  motionStyle: MOTION_PACKS,
   folderTransition: FOLDER_TRANSITIONS,
   fileEntrance: FILE_ENTRANCES,
+  panesMotion: ['pack', ...MOTION_PACKS],
+  windowsMotion: ['pack', ...MOTION_PACKS],
+  filesMotion: ['pack', ...MOTION_PACKS],
   hoverEffect: HOVER_EFFECTS,
 } as const;
 export type LookChoice = keyof typeof LOOK_CHOICES;
@@ -122,6 +128,9 @@ export function createDefaultLook(): ThemeLook {
     folderTransition: 'zoom',
     motionStyle: 'snappy',
     fileEntrance: 'cascade',
+    panesMotion: 'pack',
+    windowsMotion: 'pack',
+    filesMotion: 'pack',
     hoverEffect: 'spotlight',
   };
 }

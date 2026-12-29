@@ -8,29 +8,86 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 2.0.0
 
-/** How things move. `factor` stretches the normal time, because a bounce needs longer to read. */
-export const MOTION_STYLES = {
-  calm: {
-    easing: 'cubic-bezier(0.33, 0, 0.15, 1)',
-    factor: 1.9,
+import type { Move } from './pack-format';
+
+/** Choices for one thing alone, next to those of the motion packs. */
+export const FOLDER_MOVES = {
+  fade: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+    }],
   },
-  snappy: {
-    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-    factor: 1.25,
+  slide: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      x: 64,
+    }],
   },
-  // A spring that goes past its target and settles.
-  bouncy: {
-    easing: 'linear(0, 0.23 8%, 0.68 19%, 0.98 29%, 1.1 38%, 1.11 44%, 1.05 56%, 0.99 68%, 0.98 77%, 1)',
-    factor: 2.3,
+  zoom: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      scale: 0.93,
+    }],
   },
-} as const;
-export type MotionStyle = keyof typeof MOTION_STYLES;
-export const MOTION_STYLE_IDS = Object.keys(MOTION_STYLES) as MotionStyle[];
+  flip: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      tiltY: 24,
+      x: 40,
+    }],
+  },
+  dream: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      blur: 16,
+      scale: 1.04,
+    }],
+  },
+} satisfies Record<string, Move>;
 
 /** How the files of a folder come in. */
-export const FILE_ENTRANCES = ['none', 'cascade', 'slide', 'pop', 'unfold'] as const;
+export const FILE_MOVES = {
+  cascade: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      y: 18,
+    }],
+  },
+  slide: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      x: -36,
+    }],
+  },
+  pop: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      scale: 0.82,
+    }],
+  },
+  unfold: {
+    frames: [{
+      at: 0,
+      opacity: 0,
+      tiltX: -75,
+    }],
+  },
+} satisfies Record<string, Move>;
+
+/** `pack` uses the movement of the motion pack. */
+export const FOLDER_TRANSITIONS = ['pack', 'none', 'fade', 'slide', 'zoom', 'flip', 'dream'] as const;
+export type FolderTransition = (typeof FOLDER_TRANSITIONS)[number];
+export const FILE_ENTRANCES = ['pack', 'none', 'cascade', 'slide', 'pop', 'unfold'] as const;
 export type FileEntrance = (typeof FILE_ENTRANCES)[number];
 
 export const HOVER_EFFECTS = ['none', 'spotlight', 'lift', 'tilt', 'shine'] as const;

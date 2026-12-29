@@ -8,13 +8,14 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { nextTick, onScopeDispose, watch } from 'vue';
 import type { Ref } from 'vue';
 import { useFileBrowserContext } from '@/modules/navigator/components/file-browser/composables/use-file-browser-context';
 import { getParentPath } from '@/utils/normalize-path';
 import { getCurrentMotion } from './current-motion';
+import type { CurrentMotion } from './current-motion';
 import { getEntryChanges } from './entry-changes';
 import type { Box, ListedEntry } from './entry-changes';
 import { addOpenFolder, findFolderBox, findRecycleBinBox } from './flight-targets';
@@ -87,10 +88,10 @@ export function useEntryMotion(
 
   // Runs before the page changes, so the old rows can still be measured.
   watch(virtualRows, async () => {
-    const before = getCurrentMotion() && takeSnapshot(lastEntries);
+    const before = getCurrentMotion('files') && takeSnapshot(lastEntries);
     lastEntries = getAllEntries() ?? [];
     await nextTick();
-    const current = getCurrentMotion();
+    const current = getCurrentMotion('files');
     const after = current && before && takeSnapshot(lastEntries);
 
     // Another folder has its own transition.
@@ -101,7 +102,7 @@ export function useEntryMotion(
     play(before, after, current);
   }, { flush: 'pre' });
 
-  function play(before: Snapshot, after: Snapshot, current: NonNullable<ReturnType<typeof getCurrentMotion>>) {
+  function play(before: Snapshot, after: Snapshot, current: CurrentMotion) {
     const options: KeyframeAnimationOptions = {
       duration: current.duration,
       easing: current.easing,
@@ -153,10 +154,7 @@ export function useEntryMotion(
         element?.animate([{ opacity: 0 }, {}], options);
       }
       else if (change.kind === 'added') {
-        element?.animate([{
-          opacity: 0,
-          transform: 'scale(0.8)',
-        }, {}], options);
+        current.play(element, 'entryIn');
         lightUpInView(after.boxes.get(change.path)!);
       }
       else {
@@ -177,7 +175,7 @@ export function useEntryMotion(
           leaving.set(key, group);
         }
 
-        dissolve(before.elements.get(change.path)!, box, after.view, options, journey?.kind === 'nowhere');
+        dissolve(before.elements.get(change.path)!, box, after.view, current, journey?.kind === 'nowhere');
       }
     }
 
@@ -191,7 +189,7 @@ export function useEntryMotion(
     element: HTMLElement,
     box: Box,
     view: HTMLElement,
-    options: KeyframeAnimationOptions,
+    current: CurrentMotion,
     isForever: boolean,
   ) {
     const copy = element.cloneNode(true) as HTMLElement;
@@ -213,18 +211,7 @@ export function useEntryMotion(
       clipPath: `inset(${cutTop}px 0 ${cutBottom}px)`,
     });
     view.append(copy);
-    copy.animate([{}, isForever
-      ? {
-          filter: 'blur(10px) saturate(3)',
-          opacity: 0,
-          transform: 'scale(1.04, 0.3)',
-        }
-      : {
-          opacity: 0,
-          transform: 'scale(0.94)',
-        }], {
-      ...options,
-      easing: 'ease-in',
-    }).finished.catch(() => {}).finally(() => copy.remove());
+    current.play(copy, isForever ? 'entryErase' : 'entryOut')
+      ?.finished.catch(() => {}).finally(() => copy.remove());
   }
 }
