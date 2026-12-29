@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 2.0.0
+Version: 2.0.1
 -->
 
 <script setup lang="ts">
@@ -67,7 +67,7 @@ function getCardStyle({ look, background }: SavedLook) {
 }
 
 function isCurrent({ look, background }: SavedLook) {
-  const current = liveBackgroundStore.settings;
+  const current = liveBackgroundStore.current;
 
   return JSON.stringify(look) === JSON.stringify(store.settings.look)
     && background.effect === current.effect

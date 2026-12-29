@@ -8,11 +8,11 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 export const liveBackgroundMessages = {
   title: 'Live background',
-  searchTags: 'live, animated, background, wallpaper, aurora, nebula, particles, waves, matrix, silk, banner, video, gif, glass, transparency, shader, omega',
+  searchTags: 'live, animated, background, wallpaper, aurora, nebula, particles, waves, matrix, silk, banner, playlist, shuffle, time of day, schedule, video, gif, glass, transparency, shader, omega',
   resetToDefaults: 'Reset to defaults',
   effect: 'Effect',
   effects: {
@@ -47,5 +47,26 @@ export const liveBackgroundMessages = {
   liveBanner: 'Live home banner',
   reactToMouse: 'React to the mouse',
   reactToNavigation: 'Pulse when opening folders and pages',
+  reactToFiles: 'Send a wave when files are copied, moved or deleted',
+  schedule: 'Change by itself',
+  schedules: {
+    off: 'Off',
+    playlist: 'Playlist',
+    dayTime: 'Time of day',
+  },
+  scheduleHint: 'Set up a background above, then save it here. Folders with their own look keep theirs.',
+  playlistMinutes: 'Next one after: {n} min',
+  shuffle: 'Shuffle',
+  showNext: 'Next',
+  addScene: 'Add this one',
+  removeScene: 'Remove from the playlist',
+  saveScene: 'Use this one',
+  dayStart: '{part} starts at',
+  dayParts: {
+    morning: 'Morning',
+    day: 'Day',
+    evening: 'Evening',
+    night: 'Night',
+  },
   pauseWhenIdle: 'Pause when I am idle (saves power)',
 };

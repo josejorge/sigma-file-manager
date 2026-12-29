@@ -8,11 +8,14 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 /** Effects drawn by a shader. Each one has a `vec4 effect(vec2 uv, vec2 p)` function below. */
 export const SHADER_EFFECTS = ['aurora', 'nebula', 'particles', 'waves', 'matrix', 'silk'] as const;
 export type ShaderEffect = (typeof SHADER_EFFECTS)[number];
+
+/** Rings on screen at the same time. */
+export const MAX_RIPPLES = 4;
 
 export const VERTEX_SHADER = `#version 300 es
 // One triangle that covers the whole screen. Needs no vertex data.
@@ -24,10 +27,13 @@ void main() {
 /** Shared by all effects: inputs, noise and the final mix with the theme's color. */
 const FRAGMENT_HEADER = `#version 300 es
 precision highp float;
+#define MAX_RIPPLES ${MAX_RIPPLES}
 uniform vec2 uResolution;
 uniform float uTime;      // Seconds, already multiplied by the speed.
 uniform vec2 uMouse;      // 0 to 1, already smoothed.
 uniform float uPulse;     // Jumps to 1 on navigation, then fades to 0.
+uniform vec4 uRipples[MAX_RIPPLES];      // Position, progress from 0 to 1 (below 0 when unused) and force.
+uniform vec3 uRippleColors[MAX_RIPPLES];
 uniform float uIntensity;
 uniform vec3 uBase;       // Follows the light or dark theme.
 uniform vec3 uColorA;
@@ -234,8 +240,26 @@ export function buildFragmentShader(effect: ShaderEffect): string {
 void main() {
   vec2 uv = gl_FragCoord.xy / uResolution;
   vec2 p = gl_FragCoord.xy / uResolution.y;
-  vec4 light = effect(uv, p);
+  // Rings from file operations bend the effect like a lens and leave some of their color.
+  vec2 push = vec2(0.0);
+  vec4 glow = vec4(0.0);
+  for (int i = 0; i < MAX_RIPPLES; i++) {
+    vec4 ripple = uRipples[i];
+    if (ripple.z < 0.0) continue;
+    vec2 away = p - ripple.xy;
+    float distance = length(away);
+    float rest = 1.0 - ripple.z;
+    // Growing rings start fast and closing ones end fast.
+    float radius = ripple.w > 0.0 ? (1.0 - rest * rest) * 1.5 : (1.0 - ripple.z * ripple.z) * 0.8;
+    float fade = smoothstep(0.0, 0.12, ripple.z) * smoothstep(1.0, 0.55, ripple.z);
+    float ring = exp(-pow((distance - radius) * 9.0, 2.0)) * fade;
+    push -= away / max(distance, 0.001) * ring * 0.07 * ripple.w;
+    float strength = ring * (0.5 + 0.12 * abs(ripple.w));
+    glow += vec4(uRippleColors[i] * strength, strength);
+  }
+  vec4 light = effect(uv + push * vec2(uResolution.y / uResolution.x, 1.0), p + push);
   vec3 color = mix(uBase, light.rgb, clamp(light.a * uIntensity, 0.0, 1.0));
+  color = mix(color, glow.rgb / max(glow.a, 0.001), min(glow.a, 0.7));
   // A little grain hides the color bands of smooth gradients.
   outColor = vec4(color + (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 128.0, 1.0);
 }`;

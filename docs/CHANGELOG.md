@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.16.0
+Version: 1.17.0
 -->
 
 # Omega Explorer changelog
@@ -31,6 +31,14 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - A look for a folder and everything inside it. The window fades from one look to the other.
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
+- **Backgrounds that change by themselves**, in Settings > UI appearance > Live background:
+  - A playlist with your own effects, colors, pictures and videos, in order or shuffled, every 1 to 120 minutes.
+  - Or one background each for morning, day, evening and night, with adjustable hours.
+  - Changing something starts from what is on screen and stays until the next one's turn. Folders with a look keep theirs.
+- **Backgrounds fade into each other**, also between effects and videos, and the colors of the app go along.
+- **Waves for file operations**: copied and moved files send a ring from their folder, the recycle bin draws one together,
+  deleting forever sends a shock wave, and errors a red ring. Drawn effects bend like a lens. Can be switched off.
+- Effects are prepared in the background, so the app no longer stops for up to 0.65 seconds when one starts.
 - **Motion packs** (`src/omega/motion/packs/*.json`): how folders, files, tabs, panes, menus, dialogs, pages, notifications and
   flying files move is now data. Calm, Snappy and Bouncy were there before. **Liquid**, **Cinematic**, **Glitch** and
   **Paper** are new, each with its own idea for all 20 movements.

@@ -8,8 +8,9 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
+import { react } from '@/omega/live-background/reactions';
 import { useCopyMoveJobsStore } from '@/stores/runtime/copy-move-jobs';
 import { useDeleteJobsStore } from '@/stores/runtime/delete-jobs';
 import { arePathsEquivalent, normalizePathForComparison } from '@/utils/file-operation-paths';
@@ -99,6 +100,10 @@ export function useFileJourneys() {
       const current = getCurrentMotion('files');
       const target = findFolderBox(destinationPath);
 
+      if (!result.cancelled) {
+        react(result.success ? 'arrive' : 'fail', target);
+      }
+
       if (result.success && current && target && !staysInFolder && !lightsUpLater) {
         lightUp(target, current);
       }
@@ -113,7 +118,15 @@ export function useFileJourneys() {
 
     const [paths, useTrash] = args;
     const forget = remember(paths, { kind: useTrash ? 'recycleBin' : 'nowhere' });
-    after(forget);
+    // Read now, because the files are gone afterwards.
+    const box = findFolderBox(paths[0]) ?? findFolderBox(getParentPath(paths[0]) ?? '');
+    after(({ success, cancelled }) => {
+      forget();
+
+      if (!cancelled) {
+        react(success ? useTrash ? 'trash' : 'erase' : 'fail', box);
+      }
+    });
     onError(forget);
   });
 }

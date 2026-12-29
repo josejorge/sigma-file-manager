@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.6.0
+Version: 1.7.0
 -->
 
 # Bugs and gotchas
@@ -40,3 +40,4 @@ Version: 1.6.0
 - [Internal] **Mirrored movements turned around the wrong edge** — Symptom: a page that folds around its left edge would swing towards the viewer when going back. Root cause: mirroring changed positions and angles, but not the turning point. Fix: `getKeyframes` mirrors `origin` too. File: `src/omega/motion/keyframes.ts`.
 - [Internal] **The flash limit of motion packs counted one flash too few** — Symptom: a pack with four quick flashes could pass the check. Root cause: only the frames in the file were counted, without the frame at rest that is added at the start or end. Fix: the check counts the completed frames, and also color and saturation. File: `src/omega/motion/check-motion-pack.ts`.
 - [External] **Vue errors after a live reload of `app.vue`** — Symptom: `Cannot read properties of null (reading 'emitsOptions')` when splitting panes in the development app. Root cause: Vite replaces components while a JSON pack is saved. Workaround: reload the page before testing; it doesn't happen in a build or without file changes. File: none.
+- [Internal] **The app stopped for a moment when an effect started** — Symptom: a pause of up to 0.65 seconds when choosing an effect for the first time. Root cause: asking a shader for its compile status makes the browser wait for the graphics driver. Fix: `KHR_parallel_shader_compile` tells when it is complete, and only then the renderer asks. File: `src/omega/live-background/renderer.ts`.

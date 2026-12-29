@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 import { SHADER_EFFECTS } from './effects';
 
@@ -31,6 +31,7 @@ export type LiveBackgroundSettings = {
   maxFps: number;
   reactToMouse: boolean;
   reactToNavigation: boolean;
+  reactToFiles: boolean;
   /** Saving power is always opt-in. */
   pauseWhenIdle: boolean;
   /** Draws the home page banner live instead of showing a picture. */
@@ -120,6 +121,7 @@ export function createDefaultLiveBackground(): LiveBackgroundSettings {
     maxFps: 60,
     reactToMouse: true,
     reactToNavigation: true,
+    reactToFiles: true,
     pauseWhenIdle: false,
     liveBanner: true,
     mediaId: 'Starry Sky by Andreas.mp4',
@@ -141,7 +143,7 @@ export function parseLiveBackground(saved: unknown): LiveBackgroundSettings {
 
   const values = saved as Partial<Record<keyof LiveBackgroundSettings, unknown>>;
 
-  for (const key of ['enabled', 'reactToMouse', 'reactToNavigation', 'pauseWhenIdle', 'liveBanner'] as const) {
+  for (const key of ['enabled', 'reactToMouse', 'reactToNavigation', 'reactToFiles', 'pauseWhenIdle', 'liveBanner'] as const) {
     if (typeof values[key] === 'boolean') {
       settings[key] = values[key];
     }

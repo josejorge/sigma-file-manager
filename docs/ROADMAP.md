@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.16.0
+Version: 1.17.0
 -->
 
 # Omega Explorer roadmap
@@ -55,8 +55,8 @@ plays depends on the codecs WebView2 supports.
 - [x] A live home banner instead of the default picture.
 - [x] Panels that let the background show through, with tint and background blur to adjust.
 - [x] Reactions to the mouse and to navigation.
-- [ ] Reactions to file operations.
-- [ ] Smooth crossfade between effects (media already has it), playlists, and different backgrounds by time of day or folder.
+- [x] Reactions to file operations.
+- [x] Smooth crossfade between effects, playlists, and different backgrounds by time of day or folder (with folder looks).
 - [x] Power saving, always optional and off by default: pause when idle, render quality, frame rate limit.
 
 ## 3. Miller columns

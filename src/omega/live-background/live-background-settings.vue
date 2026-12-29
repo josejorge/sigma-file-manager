@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 2.0.0
 -->
 
 <script setup lang="ts">
@@ -23,7 +23,9 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { SettingsItem } from '@/modules/settings';
+import EffectCard from './effect-card.vue';
 import { createLiveBackgroundMediaTarget } from './media-target';
+import SceneSettings from './scene-settings.vue';
 import {
   LIVE_BACKGROUND_EFFECTS,
   LIVE_BACKGROUND_LIMITS,
@@ -42,22 +44,22 @@ const store = useLiveBackgroundStore();
 const mediaTarget = createLiveBackgroundMediaTarget();
 const isMediaManagerOpen = ref(false);
 
-const isMedia = computed(() => store.settings.effect === 'media');
+const isMedia = computed(() => store.current.effect === 'media');
 const numbers = computed(() => (isMedia.value ? SHARED_NUMBERS : [...SHARED_NUMBERS, ...SHADER_NUMBERS]));
 const switches = computed(() => (isMedia.value
-  ? ['pauseWhenIdle'] as const
-  : [...SHADER_SWITCHES, 'pauseWhenIdle'] as const));
+  ? ['reactToFiles', 'pauseWhenIdle'] as const
+  : [...SHADER_SWITCHES, 'reactToFiles', 'pauseWhenIdle'] as const));
 
 function getGradient(colors: LiveBackgroundColors) {
   return `linear-gradient(120deg, ${colors.join(', ')})`;
 }
 
 function isActivePreset(colors: LiveBackgroundColors) {
-  return colors.every((color, index) => color === store.settings.colors[index]);
+  return colors.every((color, index) => color === store.current.colors[index]);
 }
 
 function setColor(index: number, event: Event) {
-  const colors = [...store.settings.colors] as LiveBackgroundColors;
+  const colors = [...store.current.colors] as LiveBackgroundColors;
   colors[index] = (event.target as HTMLInputElement).value;
   store.update({ colors });
 }
@@ -98,25 +100,15 @@ function setColor(index: number, event: Event) {
           role="radiogroup"
           :aria-label="t('omega.liveBackground.effect')"
         >
-          <button
+          <EffectCard
             v-for="effect in LIVE_BACKGROUND_EFFECTS"
             :key="effect"
-            type="button"
-            role="radio"
-            class="live-background-settings__effect"
-            :class="`live-background-settings__effect--${effect}`"
-            :aria-checked="store.settings.effect === effect"
-            :style="{
-              '--color-a': store.settings.colors[0],
-              '--color-b': store.settings.colors[1],
-              '--color-c': store.settings.colors[2],
-            }"
+            :effect="effect"
+            :colors="store.current.colors"
+            :label="t(`omega.liveBackground.effects.${effect}`)"
+            :is-chosen="store.current.effect === effect"
             @click="store.update({ effect })"
-          >
-            <span class="live-background-settings__effect-name">
-              {{ t(`omega.liveBackground.effects.${effect}`) }}
-            </span>
-          </button>
+          />
         </div>
 
         <div
@@ -151,7 +143,7 @@ function setColor(index: number, event: Event) {
               @click="store.update({ colors: [...preset.colors] })"
             />
             <input
-              v-for="(color, index) in store.settings.colors"
+              v-for="(color, index) in store.current.colors"
               :key="index"
               type="color"
               class="live-background-settings__color"
@@ -167,10 +159,10 @@ function setColor(index: number, event: Event) {
           :key="name"
           class="live-background-settings__row"
         >
-          <span>{{ t(`omega.liveBackground.numbers.${name}`, { n: store.settings[name] }) }}</span>
+          <span>{{ t(`omega.liveBackground.numbers.${name}`, { n: store.current[name] }) }}</span>
           <Slider
             class="live-background-settings__slider"
-            :model-value="[store.settings[name]]"
+            :model-value="[store.current[name]]"
             :min="LIVE_BACKGROUND_LIMITS[name].min"
             :max="LIVE_BACKGROUND_LIMITS[name].max"
             :step="LIVE_BACKGROUND_LIMITS[name].step"
@@ -185,11 +177,13 @@ function setColor(index: number, event: Event) {
         >
           <span>{{ t(`omega.liveBackground.${name}`) }}</span>
           <Switch
-            :model-value="store.settings[name]"
+            :model-value="store.current[name]"
             :aria-label="t(`omega.liveBackground.${name}`)"
             @update:model-value="store.update({ [name]: $event })"
           />
         </div>
+
+        <SceneSettings />
       </div>
 
       <BackgroundManagerDialog
@@ -234,80 +228,8 @@ function setColor(index: number, event: Event) {
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
 }
 
-/* Each card is a small animated sketch of its effect, in the current colors. */
-.live-background-settings__effect {
-  position: relative;
-  overflow: hidden;
-  height: 84px;
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
-  animation: live-background-card-drift 9s ease-in-out infinite alternate;
-  background-color: #060812;
-  background-size: 200% 200%;
-  transition: transform var(--motion-standard) var(--motion-ease), box-shadow var(--motion-standard) var(--motion-ease);
-}
-
-.live-background-settings__effect:hover {
-  transform: translateY(-2px) scale(1.02);
-}
-
-.live-background-settings__effect[aria-checked="true"] {
-  box-shadow: 0 0 0 2px var(--color-b), 0 6px 24px -6px var(--color-b);
-}
-
-.live-background-settings__effect:focus-visible,
 .live-background-settings__preset:focus-visible {
   box-shadow: 0 0 0 3px hsl(var(--ring));
-}
-
-.live-background-settings__effect--aurora {
-  background-image: linear-gradient(100deg, transparent 10%, var(--color-a) 32%, transparent 45%, var(--color-b) 62%, transparent 74%, var(--color-c) 90%);
-}
-
-.live-background-settings__effect--nebula {
-  background-image:
-    radial-gradient(circle at 25% 30%, var(--color-a), transparent 38%),
-    radial-gradient(circle at 70% 65%, var(--color-b), transparent 42%),
-    radial-gradient(circle at 85% 15%, var(--color-c), transparent 30%);
-}
-
-.live-background-settings__effect--particles {
-  background-image:
-    radial-gradient(circle, var(--color-a) 1.5px, transparent 3px),
-    radial-gradient(circle, var(--color-b) 2px, transparent 4px),
-    radial-gradient(circle, var(--color-c) 1px, transparent 2px);
-  background-size: 31px 29px, 47px 43px, 19px 23px;
-}
-
-.live-background-settings__effect--waves {
-  background-image: repeating-radial-gradient(ellipse at 50% 160%, transparent 0 9px, var(--color-a) 10px, transparent 12px 20px, var(--color-c) 21px, transparent 23px);
-}
-
-.live-background-settings__effect--matrix {
-  background-image:
-    repeating-linear-gradient(0deg, #060812 0 3px, transparent 3px 7px),
-    repeating-linear-gradient(90deg, #060812 0 5px, var(--color-a) 5px 8px, #060812 8px 14px, var(--color-b) 14px 17px);
-  background-size: auto;
-}
-
-.live-background-settings__effect--silk {
-  background-image: repeating-linear-gradient(115deg, var(--color-a) 0, #060812 22px, var(--color-b) 44px, #060812 62px, var(--color-c) 84px, var(--color-a) 106px);
-}
-
-.live-background-settings__effect--media {
-  background-image: linear-gradient(135deg, var(--color-a), var(--color-b), var(--color-c));
-}
-
-.live-background-settings__effect-name {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: 1rem 0.625rem 0.375rem;
-  background: linear-gradient(transparent, rgb(0 0 0 / 75%));
-  color: #ffffff;
-  font-weight: 600;
-  text-align: left;
 }
 
 .live-background-settings__colors {
@@ -342,17 +264,5 @@ function setColor(index: number, event: Event) {
 
 .live-background-settings__preset[aria-pressed="true"] {
   box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--foreground));
-}
-
-@keyframes live-background-card-drift {
-  from { background-position: 0% 0%; }
-
-  to { background-position: 100% 60%; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .live-background-settings__effect {
-    animation: none;
-  }
 }
 </style>
