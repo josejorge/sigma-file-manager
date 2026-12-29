@@ -5,13 +5,16 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.2.0
 -->
 
 # Making an animated icon pack
 
 A pack is **one file**, `src/omega/icon-packs/packs/<id>.json`. The id is 2 to 20 lowercase letters and dashes. The app
 finds the file by itself: nothing else has to change. A pack contains only data, no code and no CSS.
+
+**Without a new build:** put the file into the folder that opens with Settings > UI appearance > Icon theme > **Your own packs** >
+**Open folder**, then press **Read again**. The app does the same check and lists the mistakes.
 
 ## Check and look
 

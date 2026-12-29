@@ -11,7 +11,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-01-10
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.2.0
 -->
 
 <script setup lang="ts">
@@ -21,6 +21,7 @@ import { BaseCombobox } from '@/components/base';
 import { SettingsItem } from '@/modules/settings';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useExtensionsStore } from '@/stores/runtime/extensions';
+import OwnPacks from '@/omega/own-packs/own-packs.vue';
 import IconPackOptions from '@/omega/icon-packs/icon-pack-options.vue';
 import { ImageIcon } from '@lucide/vue';
 import {
@@ -137,6 +138,7 @@ const selectedFileIconTheme = computed({
           />
         </div>
         <IconPackOptions />
+        <OwnPacks kind="icons" />
       </div>
     </template>
   </SettingsItem>

@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2025-12-15
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 mod app_dirs;
 mod app_updater;
@@ -526,9 +526,12 @@ pub fn run() {
             image_thumbnails::generate_shell_thumbnail,
             omega::entry_looks::omega_program_details,
             omega::entry_looks::omega_folder_covers,
+            omega::own_packs::omega_own_packs_folder,
+            omega::own_packs::omega_read_own_packs,
             omega::settings_archive::omega_export_settings,
             omega::settings_archive::omega_import_settings,
             omega::settings_archive::omega_restart,
+            omega::video_converter::omega_convert_video,
             image_thumbnails::has_shell_thumbnail_handler,
             image_thumbnails::get_image_dimensions,
             media_details::get_media_details,

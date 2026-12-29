@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 # Motion packs
@@ -13,6 +13,9 @@ Version: 1.0.0
 A motion pack says how everything in the app moves: folders, files, tabs, panes, menus, dialogs, notifications and flying
 files. It is one JSON file in `src/omega/motion/packs`, and the name of the file is its id. There is no code and no CSS in it.
 The Theme studio lists every pack, and people can mix them, such as the menus of one with the panes of another.
+
+**Without a new build:** put the file into the folder that opens with **Your own packs** > **Open folder** in the Theme studio,
+then press **Read again**. The app does the same check and lists the mistakes.
 
 ## Check and look
 

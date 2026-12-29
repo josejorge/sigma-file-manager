@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.17.0
+Version: 1.18.0
 -->
 
 # Omega Explorer changelog
@@ -31,6 +31,14 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - A look for a folder and everything inside it. The window fades from one look to the other.
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
+- **Videos that can't be played say so and offer to convert them** to MP4, with the converter of Windows. The original stays.
+  Also found: videos whose sound plays but whose picture doesn't.
+- **Lottie animations** (`.json` and `.lottie`) as backgrounds, played in a worker. The app takes its colors from them too.
+- **Your own icon packs and motion packs** from a folder next to the settings, without a new build. Mistakes are listed.
+  Exported settings include them.
+- "Pause when I am idle" now also stops GIF, animated WebP, APNG and AVIF pictures.
+- **Documentation**: front page, user guide, configuration, architecture, testing, troubleshooting, credits, operations guide,
+  executive overview, and a `module.md` for every module.
 - **Backgrounds that change by themselves**, in Settings > UI appearance > Live background:
   - A playlist with your own effects, colors, pictures and videos, in order or shuffled, every 1 to 120 minutes.
   - Or one background each for morning, day, evening and night, with adjustable hours.

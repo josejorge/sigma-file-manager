@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.2.0
+// Version: 1.3.0
 
 import { LIVE_BACKGROUND_PRESETS, parseLiveBackground } from '@/omega/live-background/settings';
 import type { LiveBackgroundColors, LiveBackgroundSettings } from '@/omega/live-background/settings';
@@ -42,14 +42,25 @@ export type ThemeLook = {
   hoverEffect: HoverEffect;
 };
 
+/** Packs of the user are added after this file was loaded, so the lists are made when they are read. */
+function getPartPacks() {
+  return ['pack', ...MOTION_PACKS];
+}
+
 /** The parts of a look that are picked from a list, in the order the studio shows them. */
 export const LOOK_CHOICES = {
   motionStyle: MOTION_PACKS,
   folderTransition: FOLDER_TRANSITIONS,
   fileEntrance: FILE_ENTRANCES,
-  panesMotion: ['pack', ...MOTION_PACKS],
-  windowsMotion: ['pack', ...MOTION_PACKS],
-  filesMotion: ['pack', ...MOTION_PACKS],
+  get panesMotion() {
+    return getPartPacks();
+  },
+  get windowsMotion() {
+    return getPartPacks();
+  },
+  get filesMotion() {
+    return getPartPacks();
+  },
   hoverEffect: HOVER_EFFECTS,
 } as const;
 export type LookChoice = keyof typeof LOOK_CHOICES;

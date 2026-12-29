@@ -53,6 +53,7 @@
   },
   "dependencies": {
     "@crabnebula/tauri-plugin-drag": "^2.1.0",
+    "@lottiefiles/dotlottie-web": "^0.86.0",
     "@lucide/vue": "^1.23.0",
     "@tauri-apps/api": "^2.12.5",
     "@tauri-apps/plugin-autostart": "~2.5.1",

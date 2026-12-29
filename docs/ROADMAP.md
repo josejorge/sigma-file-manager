@@ -5,12 +5,14 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.17.0
+Version: 1.18.0
 -->
 
 # Omega Explorer roadmap
 
 In priority order. Looks come first: every feature should be animated and customizable.
+
+**Everything on this roadmap is done.** New ideas can be added below as new sections.
 
 ## 0. Own identity (done)
 
@@ -44,13 +46,13 @@ opacity, noise and blend modes. Videos keep playing unless the power saving swit
 **Omega's live background** (`src/omega/live-background`) lies behind all panels: six shader effects or your own media.
 Its settings are in Settings > UI appearance > Live background.
 
-Custom backgrounds can be JPG, PNG, APNG, GIF, WebP, AVIF, SVG, MP4, M4V, WebM, OGG, OGV, MOV, AVI or MKV files. Whether a MOV, AVI or MKV file
-plays depends on the codecs WebView2 supports.
+Custom backgrounds can be JPG, PNG, APNG, GIF, WebP, AVIF, SVG, MP4, M4V, WebM, OGG, OGV, MOV, AVI, MKV, JSON or LOTTIE files.
+Whether a MOV, AVI or MKV file plays depends on the codecs WebView2 supports. The others can be converted.
 
 - [x] More formats: AVIF, animated PNG (`.apng`), SVG and M4V.
-- [ ] Lottie animations.
-- [ ] Make the optional pause cover GIF and animated WebP too. Today it only covers videos.
-- [ ] Clear message when a video's codec is not supported, with an offer to convert it.
+- [x] Lottie animations.
+- [x] The optional pause also covers GIF and animated WebP.
+- [x] Clear message when a video's codec is not supported, with an offer to convert it.
 - [x] Live shader backgrounds, such as aurora, particles, nebula, waves and matrix, with colors and speed to adjust.
 - [x] A live home banner instead of the default picture.
 - [x] Panels that let the background show through, with tint and background blur to adjust.
@@ -89,7 +91,7 @@ plays depends on the codecs WebView2 supports.
 - [x] Icon packs as data files: colors, gradients, shapes, drawings and movements of their own.
 - [x] A pipeline in which several agents each make a different pack: one style guide, one file per agent, an automatic check
   and a contact sheet. First four: Pixel, Origami, Steampunk and Hologram.
-- [ ] Icon packs from a folder next to the settings, without a new build.
+- [x] Icon packs, and motion packs too, from a folder next to the settings, without a new build.
 - [x] Moments and turning points for the parts of an icon, so that figures of several colors can move as one.
 - [x] A second round of packs: Art Deco, Executive, Circuit and Jewel.
 

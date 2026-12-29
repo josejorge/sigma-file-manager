@@ -8,9 +8,11 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.2
+// Version: 1.0.3
 
 pub mod entry_looks;
+pub mod own_packs;
 pub mod portable_location;
 pub mod settings_archive;
 pub mod startup_check;
+pub mod video_converter;

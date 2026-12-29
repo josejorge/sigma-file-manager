@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.2.0
 -->
 
 # Developing Omega Explorer
@@ -72,3 +72,15 @@ OMEGA_PORTABLE_DIR='D:\Apps\OmegaExplorer'
 
 Only the executable and the license are replaced. The copy's settings, in `omega-explorer-data`, are kept. Close Omega
 Explorer first, including its tray icon: Windows can't replace a running executable.
+
+When memory is short, close other programs and put `CARGO_BUILD_JOBS=2` in front of the command.
+
+## Documentation
+
+`/README.md`, `/CHANGELOG.md` and `/SECURITY.md` belong to Sigma and stay unchanged, so that merges are easy. GitHub shows
+`.github/README.md` first, which is Omega's. All other documents are listed in [README.md](README.md). With every change:
+
+- `docs/CHANGELOG.md` always.
+- `docs/USER_GUIDE.md` when users see something new, and `docs/CONFIGURATION.md` for new files or settings.
+- `module.md` when files of a module get another task, and `docs/ARCHITECTURE.md` for new modules.
+- `docs/BUGS.md` for every surprise, and the technical memory for every decision with a reason.

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+File: executive_overview.html
+Description: What Omega Explorer is for, without technical words. Made for printing.
+Author: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-12-29
+Last edit date: 2026-12-29
+Version: 1.0.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega Explorer: executive overview</title>
+<style>
+:root { --ink: #1d2333; --soft: #5b6478; --line: #d9deea; --tint: #f4f6fc; --accent: #5b4bdb; --second: #0e8f7e; }
+* { box-sizing: border-box; }
+body { max-width: 860px; margin: 0 auto; padding: 48px 28px; color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 34px; line-height: 1.2; }
+h2 { margin: 40px 0 10px; font-size: 22px; break-after: avoid; }
+.lead { margin: 0 0 24px; color: var(--soft); font-size: 19px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+th, td { padding: 9px 12px; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { background: var(--tint); }
+tr { break-inside: avoid; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--tint); font: 0.9em Consolas, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); font: 14px/1.5 Consolas, monospace; }
+pre code { padding: 0; }
+li { margin: 4px 0; }
+.flow { display: flex; align-items: stretch; gap: 10px; margin: 18px 0; }
+.flow div { flex: 1; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--tint); break-inside: avoid; }
+.flow span { align-self: center; color: var(--accent); font-size: 24px; }
+.flow strong { display: block; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cards div { padding: 16px; border: 1px solid var(--line); border-inline-start: 4px solid var(--second); border-radius: 8px; break-inside: avoid; }
+.cards strong { display: block; margin-bottom: 2px; }
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+@media (max-width: 620px) { .flow { flex-direction: column; } .flow span { transform: rotate(90deg); } .cards { grid-template-columns: 1fr; } }
+@media print { body { max-width: none; padding: 0; font-size: 11pt; } h1 { font-size: 24pt; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<h1>Omega Explorer</h1>
+<p class="lead">A file manager that is a pleasure to look at and quick to work with</p>
+<h2>What it solves</h2>
+<p>People spend a good part of the day finding, comparing and moving files. The tools for it are either plain and limited, or powerful and unpleasant. Omega Explorer brings both sides together: several folders in view at once, and a workspace that everyone can make their own.</p>
+<h2>How it works</h2>
+<div class="flow"><div><strong>1. Copy the folder</strong>No installation. It also runs from a USB disk.</div><span>→</span><div><strong>2. Make it yours</strong>Choose a background, colors, icons and movements.</div><span>→</span><div><strong>3. Work with files</strong>See parent folders, previews and two places at once. Drag between them.</div><span>→</span><div><strong>4. Take it along</strong>One file or folder holds all your settings.</div></div>
+<h2>Key benefits</h2>
+<div class="cards">
+<div><strong>Less searching</strong>The path, the content of folders and previews are visible without opening anything.</div>
+<div><strong>Clear feedback</strong>Copied files fly to their folder and deleted ones leave a wave, so it is obvious what happened.</div>
+<div><strong>Personal</strong>Backgrounds that change with the time of day, and a look of its own for every project folder.</div>
+<div><strong>Portable</strong>Nothing to install, and settings stay with the app.</div>
+<div><strong>Private</strong>Files and settings stay on the computer unless you choose to share them.</div>
+<div><strong>Free to extend</strong>Open source. New icons and movements are simple files, without programming.</div>
+</div>
+<h2>Good to know</h2>
+<ul><li>It runs on Windows and builds on the open-source Sigma File Manager.</li><li>It is a personal project: new versions are installed by hand, and there is no support contract.</li><li>Rich effects use some power. They can be reduced or paused.</li></ul>
+<footer>Author: Jose-Jorge HERNANDEZ · Parlee Conseiller, Inc. · 2026-12-29 · Omega Explorer is a fork of Sigma File Manager by Aleksey Hoffman (GPL-3.0-or-later)</footer>
+</body>
+</html>

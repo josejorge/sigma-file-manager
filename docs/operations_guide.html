@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+File: operations_guide.html
+Description: Installing, updating, backing up and checking Omega Explorer. Made for printing.
+Author: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-12-29
+Last edit date: 2026-12-29
+Version: 1.0.0
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omega Explorer: operations guide</title>
+<style>
+:root { --ink: #1d2333; --soft: #5b6478; --line: #d9deea; --tint: #f4f6fc; --accent: #5b4bdb; --second: #0e8f7e; }
+* { box-sizing: border-box; }
+body { max-width: 860px; margin: 0 auto; padding: 48px 28px; color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 34px; line-height: 1.2; }
+h2 { margin: 40px 0 10px; font-size: 22px; break-after: avoid; }
+.lead { margin: 0 0 24px; color: var(--soft); font-size: 19px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+th, td { padding: 9px 12px; border: 1px solid var(--line); text-align: start; vertical-align: top; }
+th { background: var(--tint); }
+tr { break-inside: avoid; }
+code { padding: 1px 5px; border-radius: 4px; background: var(--tint); font: 0.9em Consolas, monospace; overflow-wrap: anywhere; }
+pre { overflow-x: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); font: 14px/1.5 Consolas, monospace; }
+pre code { padding: 0; }
+li { margin: 4px 0; }
+.flow { display: flex; align-items: stretch; gap: 10px; margin: 18px 0; }
+.flow div { flex: 1; padding: 16px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--tint); break-inside: avoid; }
+.flow span { align-self: center; color: var(--accent); font-size: 24px; }
+.flow strong { display: block; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cards div { padding: 16px; border: 1px solid var(--line); border-inline-start: 4px solid var(--second); border-radius: 8px; break-inside: avoid; }
+.cards strong { display: block; margin-bottom: 2px; }
+footer { margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14px; }
+@media (max-width: 620px) { .flow { flex-direction: column; } .flow span { transform: rotate(90deg); } .cards { grid-template-columns: 1fr; } }
+@media print { body { max-width: none; padding: 0; font-size: 11pt; } h1 { font-size: 24pt; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+<h1>Omega Explorer</h1>
+<p class="lead">Operations and maintenance guide</p>
+<h2>System description</h2>
+<p>Omega Explorer is a file manager for Windows. It is one program, <code>omega-explorer.exe</code>, with a data folder next to it. There is no server, no database and no service. The window is drawn by Microsoft Edge WebView2, which is part of Windows 11.</p>
+<h2>Prerequisites</h2>
+<table>
+<tr><th>To run it</th><td>64-bit Windows with WebView2, and a folder where the user may write. A graphics card with WebGL 2 for the drawn backgrounds.</td></tr>
+<tr><th>To build it</th><td>Node 24.16 or later, Rust 1.92 or later, Visual Studio C++ build tools, and several GB of free memory and disk space.</td></tr>
+</table>
+<h2>Install</h2>
+<ol><li>Copy the <code>OmegaExplorer</code> folder, or unpack its zip file, to the place of your choice.</li><li>Start <code>omega-explorer.exe</code>.</li></ol>
+<h2>Start, stop and check</h2>
+<table>
+<tr><th>Start</th><td>Open <code>omega-explorer.exe</code>. A second start brings the open window to the front.</td></tr>
+<tr><th>Stop</th><td>Close the window. If its icon is still in the tray, right-click it and quit.</td></tr>
+<tr><th>Check</th><td>In Task Manager, <code>omega-explorer.exe</code> is running with several WebView2 processes below it. The version is in Settings &gt; About.</td></tr>
+</table>
+<h2>Update</h2>
+<ol><li>Quit the app, also in the tray.</li><li>Copy <code>omega-explorer.exe</code> to another place, to be able to go back.</li><li>Build with the command below, or copy the new <code>omega-explorer.exe</code> over the old one. Leave <code>omega-explorer-data</code> alone.</li><li>Start the app and check that your settings are there.</li></ol>
+<pre><code>npm run omega:portable</code></pre>
+<p>The command also updates the installed copy named by <code>OMEGA_PORTABLE_DIR</code> in <code>.env.local</code>. If memory runs out while building, close other programs and set <code>CARGO_BUILD_JOBS=2</code>.</p>
+<h2>Back up and restore</h2>
+<table>
+<tr><th>Settings only</th><td>Settings &gt; General &gt; Export and import settings. Includes backgrounds and own packs, but not extensions.</td></tr>
+<tr><th>Everything</th><td>Quit the app and copy the whole <code>OmegaExplorer</code> folder. The copy works on its own.</td></tr>
+<tr><th>Restore</th><td>Import the file and restart, or put the copied folder back.</td></tr>
+<tr><th>Move</th><td>Move the folder, also to another drive. Saved paths inside the app's own drive or folder are updated at the next start.</td></tr>
+</table>
+<h2>Logs</h2>
+<p>The finished app writes no log files. Problems are shown as messages in the app. To see more, run a development build: <code>npm run tauri:dev</code> prints everything in its terminal. Windows records crashes in Event Viewer &gt; Windows Logs &gt; Application.</p>
+<h2>Configuration</h2>
+<table>
+<tr><th>In omega-explorer-data\user-data</th><th>Content</th></tr>
+<tr><td><code>user-settings.json</code></td><td>General settings</td></tr>
+<tr><td><code>omega-settings.json</code></td><td>Backgrounds, looks, panes, columns and groups</td></tr>
+<tr><td><code>user-workspaces.json</code></td><td>Tabs and panes</td></tr>
+<tr><td><code>user-stats.json</code></td><td>Favorites, tags and history</td></tr>
+<tr><td><code>media</code></td><td>Own backgrounds, icon packs and motion packs</td></tr>
+</table>
+<h2>Troubleshooting</h2>
+<table>
+<tr><th>Problem</th><th>Solution</th></tr>
+<tr><td>WebView2 is missing</td><td>Install the Evergreen WebView2 Runtime from Microsoft.</td></tr>
+<tr><td>The folder can't be written to</td><td>Move the folder to a place where you can create files.</td></tr>
+<tr><td>The program can't be replaced</td><td>It is still running. Quit it in the tray.</td></tr>
+<tr><td>Slow, or much power used</td><td>Lower render quality and frame rate of the live background, or switch on "Pause when I am idle".</td></tr>
+<tr><td>A video background can't be played</td><td>Press Convert in the background manager.</td></tr>
+<tr><td>Settings are damaged</td><td>Quit, rename <code>user-data</code>, and start again. Import an export if there is one.</td></tr>
+</table>
+<footer>Author: Jose-Jorge HERNANDEZ · Parlee Conseiller, Inc. · 2026-12-29 · Omega Explorer is a fork of Sigma File Manager by Aleksey Hoffman (GPL-3.0-or-later)</footer>
+</body>
+</html>

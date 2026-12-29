@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.7.0
+Version: 1.8.0
 -->
 
 # Bugs and gotchas
@@ -41,3 +41,7 @@ Version: 1.7.0
 - [Internal] **The flash limit of motion packs counted one flash too few** — Symptom: a pack with four quick flashes could pass the check. Root cause: only the frames in the file were counted, without the frame at rest that is added at the start or end. Fix: the check counts the completed frames, and also color and saturation. File: `src/omega/motion/check-motion-pack.ts`.
 - [External] **Vue errors after a live reload of `app.vue`** — Symptom: `Cannot read properties of null (reading 'emitsOptions')` when splitting panes in the development app. Root cause: Vite replaces components while a JSON pack is saved. Workaround: reload the page before testing; it doesn't happen in a build or without file changes. File: none.
 - [Internal] **The app stopped for a moment when an effect started** — Symptom: a pause of up to 0.65 seconds when choosing an effect for the first time. Root cause: asking a shader for its compile status makes the browser wait for the graphics driver. Fix: `KHR_parallel_shader_compile` tells when it is complete, and only then the renderer asks. File: `src/omega/live-background/renderer.ts`.
+- [Internal] **Lottie animations were taken for pictures in a portable copy** — Symptom: "Can't be displayed" for a good file. Root cause: the name was cut at the first `?`, and Windows reports portable paths as `//?/D:/…`. Fix: only a question mark after the file name starts a parameter. File: `src/omega/background-media/lottie.ts`.
+- [External] **Some videos load without an error and stay black** — Symptom: a video background with no picture. Root cause: when only the sound can be decoded, WebView2 plays just that. Fix: a video with a width of 0 counts as one that can't be played. File: `src/components/ui/media-crossfade/media-crossfade-layer.vue`.
+- [External] **npm removes `libc` lines from the lock file** — Symptom: adding a package changed dozens of unrelated lines. Root cause: another npm version than the one that wrote the file. Workaround: restore the file and add only the new package. File: `package-lock.json`.
+- [External] **The release build can run out of memory** — Symptom: the build was stopped while other programs used most of the 16 GB. Workaround: close them and set `CARGO_BUILD_JOBS=2`. File: `scripts/omega-portable.mjs`.

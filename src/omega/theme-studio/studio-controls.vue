@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 2.0.1
+Version: 2.1.0
 -->
 
 <script setup lang="ts">
@@ -23,6 +23,7 @@ import { useLiveBackgroundStore } from '@/omega/live-background/store';
 import { arePathsEquivalent } from '@/utils/file-operation-paths';
 import { getMotionPack, MOTION_PACKS } from '@/omega/motion/motion-packs';
 import { getPathDisplayName } from '@/utils/normalize-path';
+import OwnPacks from '@/omega/own-packs/own-packs.vue';
 import MotionPackCard from './motion-pack-card.vue';
 import { findFolderLook, LOOK_CHOICES, LOOK_LIMITS } from './settings';
 import type { LookNumber, SavedLook } from './settings';
@@ -244,6 +245,8 @@ function save() {
           />
         </div>
       </div>
+
+      <OwnPacks kind="motion" />
 
       <label
         v-for="choice in PACK_CHOICES"

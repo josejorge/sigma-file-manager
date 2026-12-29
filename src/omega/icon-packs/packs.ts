@@ -8,8 +8,9 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 2.0.0
+// Version: 2.1.0
 
+import { shallowReactive } from 'vue';
 import type { PackFile } from './pack-format';
 
 /** The name of the file without its ending. */
@@ -22,13 +23,30 @@ const files = import.meta.glob<PackFile>('./packs/*.json', {
   import: 'default',
 });
 
-/** Checked by the tests, so the app doesn't check them again. */
-const packs = new Map(Object.entries(files).map(([path, pack]) => [
+/** The built-in ones are checked by the tests, so the app doesn't check them again. */
+const packs = shallowReactive(new Map(Object.entries(files).map(([path, pack]) => [
   path.replace(/^.*\/|\.json$/g, ''),
   pack,
-]));
+])));
+const builtIn = [...packs.keys()];
 
-export const ICON_PACKS: IconPack[] = [...packs.keys()];
+/** The built-in ones first. */
+export const ICON_PACKS: IconPack[] = shallowReactive([...builtIn]);
+
+/** Replaces the packs of the user, which must be checked already. Returns the names that are taken. */
+export function setOwnIconPacks(own: Map<IconPack, PackFile>): IconPack[] {
+  const added = [...own.keys()].filter(pack => !builtIn.includes(pack));
+
+  for (const old of ICON_PACKS.slice(builtIn.length)) {
+    if (!added.includes(old)) {
+      packs.delete(old);
+    }
+  }
+
+  added.forEach(pack => packs.set(pack, own.get(pack)!));
+  ICON_PACKS.splice(builtIn.length, Infinity, ...added);
+  return [...own.keys()].filter(pack => builtIn.includes(pack));
+}
 
 export function getPackFile(pack: IconPack): PackFile {
   return packs.get(pack)!;

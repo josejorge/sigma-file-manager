@@ -8,8 +8,9 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
+import { drawLottieStill, isLottie } from '@/omega/background-media/lottie';
 import { pickPalette } from './colors';
 
 /** Small on purpose: the main colors survive, and it takes no noticeable time. */
@@ -44,10 +45,18 @@ function loadVideoFrame(url: string): Promise<HTMLVideoElement> {
   });
 }
 
+function loadMedia(url: string, isVideo: boolean) {
+  if (isLottie(url)) {
+    return drawLottieStill(url, SAMPLE_SIZE);
+  }
+
+  return isVideo ? loadVideoFrame(url) : loadImage(url);
+}
+
 /** Undefined when the picture can't be read or has hardly any color. */
 export async function readMediaPalette(url: string, isVideo: boolean): Promise<[string, string, string] | undefined> {
   try {
-    const media = isVideo ? await loadVideoFrame(url) : await loadImage(url);
+    const media = await loadMedia(url, isVideo);
     const canvas = new OffscreenCanvas(SAMPLE_SIZE, SAMPLE_SIZE);
     const context = canvas.getContext('2d');
     context?.drawImage(media, 0, 0, SAMPLE_SIZE, SAMPLE_SIZE);

@@ -9,15 +9,17 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2021-05-25
 // Last edit date: 2026-12-29
-// Version: 1.5.2
+// Version: 1.6.0
 
 import { shallowRef } from 'vue';
 import en from './messages/en.json';
 import type { LocalizationLanguage } from '@/types/user-settings';
 import { rebrandMessages } from '@/omega/branding';
+import { backgroundMediaMessages } from '@/omega/background-media/messages';
 import { iconPackMessages } from '@/omega/icon-packs/messages';
 import { liveBackgroundMessages } from '@/omega/live-background/messages';
 import { millerMessages } from '@/omega/miller/messages';
+import { ownPackMessages } from '@/omega/own-packs/messages';
 import { paneMessages } from '@/omega/panes/messages';
 import { sidebarGroupMessages } from '@/omega/sidebar-groups/messages';
 import { settingsArchiveMessages } from '@/omega/settings-archive/messages';
@@ -36,6 +38,8 @@ const pendingLocaleMessageLoads = new Map<string, Promise<LocaleMessages | undef
 export const englishMessages = {
   ...rebrandMessages(en),
   omega: {
+    backgroundMedia: backgroundMediaMessages,
+    ownPacks: ownPackMessages,
     liveBackground: liveBackgroundMessages,
     miller: millerMessages,
     panes: paneMessages,

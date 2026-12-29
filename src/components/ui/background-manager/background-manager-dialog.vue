@@ -3,13 +3,13 @@ License: GNU GPLv3 or later. See the license file in the project root for more i
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
 File: background-manager-dialog.vue
-Description: Dialog for choosing, adding and deleting background images and videos.
+Description: Dialog for choosing, adding, converting and deleting background images, videos and Lottie animations.
 Author: Aleksey Hoffman
 Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-02-15
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 2.0.0
 -->
 
 <script setup lang="ts">
@@ -48,7 +48,11 @@ import { useDeleteItems } from '@/composables/use-delete-items';
 import { useVirtualFilesDrag } from '@/composables/use-virtual-files-drag';
 import DeleteConfirmDialog from '@/modules/navigator/components/file-browser/delete-confirm-dialog.vue';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
-import { BACKGROUND_IMAGE_EXTENSIONS, BACKGROUND_VIDEO_EXTENSIONS } from '@/omega/media-formats';
+import { canConvert, conversions, convertVideo, getConversionErrorKey } from '@/omega/background-media/convert-video';
+import { isLottie } from '@/omega/background-media/lottie';
+import LottieMedia from '@/omega/background-media/lottie-media.vue';
+import { BACKGROUND_EXTENSIONS } from '@/omega/media-formats';
+import { getFileName } from '@/utils/remote-file';
 
 const props = defineProps<{
   open: boolean;
@@ -163,6 +167,43 @@ function handlePreviewError(item: CustomMediaItem) {
   backgroundMediaStore.markMediaUnusable(getMediaPreview(item).url);
 }
 
+function handleVideoPreview(item: CustomMediaItem, event: Event) {
+  // Only the sound can be played.
+  if ((event.target as HTMLVideoElement).videoWidth === 0) {
+    handlePreviewError(item);
+  }
+}
+
+async function handleConvert(item: CustomMediaItem) {
+  const previousMediaId = currentMediaId.value;
+
+  try {
+    const newPath = await convertVideo(item.path);
+
+    if (!newPath) {
+      return;
+    }
+
+    const name = getFileName(newPath);
+    await backgroundMediaStore.refreshCustomBackgrounds();
+    toast.success(t('omega.backgroundMedia.converted'), {
+      description: t('omega.backgroundMedia.convertedDescription', { name }),
+    });
+    const newItem = customMediaItems.value.find(other => getFileName(other.path) === name);
+
+    // Not when something else was chosen meanwhile.
+    if (newItem && currentMediaId.value === previousMediaId) {
+      await handleSelect(newItem);
+    }
+  }
+  catch (error) {
+    const key = getConversionErrorKey(error);
+    toast.error(t('omega.backgroundMedia.failed'), {
+      description: key ? t(key) : String(error),
+    });
+  }
+}
+
 function showAddError(error: unknown) {
   toast.error(t('backgroundManager.addFailed'), {
     description: error instanceof Error ? error.message : String(error),
@@ -219,8 +260,7 @@ async function handleDropZoneClick() {
 let unlistenDrop: (() => void) | null = null;
 
 onMounted(() => {
-  const imageExts = new Set(BACKGROUND_IMAGE_EXTENSIONS);
-  const videoExts = new Set(BACKGROUND_VIDEO_EXTENSIONS);
+  const mediaExtensions = new Set(BACKGROUND_EXTENSIONS);
 
   getCurrentWebview()
     .onDragDropEvent(async (event) => {
@@ -240,7 +280,7 @@ onMounted(() => {
         const paths = (event.payload.paths as string[]) ?? [];
         const filtered = paths.filter((path) => {
           const ext = path.split('.').pop()?.toLowerCase() ?? '';
-          return imageExts.has(ext) || videoExts.has(ext);
+          return mediaExtensions.has(ext);
         });
 
         if (filtered.length === 0) {
@@ -356,6 +396,12 @@ onUnmounted(() => {
                   >
                     <ImageOffIcon :size="24" />
                   </div>
+                  <LottieMedia
+                    v-else-if="isLottie(item.path)"
+                    :src="getMediaPreview(item).url"
+                    class="background-manager__item-media"
+                    @error="handlePreviewError(item)"
+                  />
                   <img
                     v-else-if="item.type === 'image'"
                     :src="getMediaPreview(item).url"
@@ -370,6 +416,7 @@ onUnmounted(() => {
                     class="background-manager__item-media"
                     muted
                     preload="metadata"
+                    @loadedmetadata="handleVideoPreview(item, $event)"
                     @error="handlePreviewError(item)"
                   />
                 </div>
@@ -379,7 +426,7 @@ onUnmounted(() => {
                     <span class="background-manager__item-name">{{ getItemDisplayName(item) }}</span>
                     <span class="background-manager__item-type">
                       <template v-if="getMediaAvailability(item) === 'unavailable'">
-                        {{ t('backgroundManager.cannotDisplay') }}
+                        {{ t(canConvert(item.path) ? 'omega.backgroundMedia.cannotPlay' : 'backgroundManager.cannotDisplay') }}
                       </template>
                       <template v-else>
                         {{ t(item.type === 'image' ? 'common.image' : 'common.video') }}
@@ -387,6 +434,19 @@ onUnmounted(() => {
                     </span>
                   </div>
                 </div>
+
+                <Button
+                  v-if="getMediaAvailability(item) === 'unavailable' && canConvert(item.path)"
+                  size="sm"
+                  class="background-manager__item-convert"
+                  :title="t('omega.backgroundMedia.convertHint')"
+                  :disabled="conversions.has(item.path)"
+                  @click.stop="handleConvert(item)"
+                >
+                  {{ conversions.has(item.path)
+                    ? t('omega.backgroundMedia.converting', { percent: conversions.get(item.path) })
+                    : t('omega.backgroundMedia.convert') }}
+                </Button>
 
                 <div class="background-manager__item-actions">
                   <Tooltip>
@@ -660,6 +720,13 @@ onUnmounted(() => {
 
 .background-manager__item--unusable {
   cursor: default;
+}
+
+.background-manager__item-convert {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
 }
 
 .background-manager__item-skeleton {

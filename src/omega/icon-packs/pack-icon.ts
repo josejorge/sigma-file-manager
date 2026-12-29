@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 2.1.0
+// Version: 2.2.0
 
 import { defineComponent, h, useId } from 'vue';
 import type { Component } from 'vue';
@@ -63,8 +63,7 @@ function drawGradient(id: string, { angle, stops }: Gradient) {
   })));
 }
 
-function createIcon(packId: IconPack, icon: ResolvedIcon) {
-  const pack = getPackFile(packId);
+function createIcon(packId: IconPack, pack: PackFile, icon: ResolvedIcon) {
   const hue = getHue(icon, pack);
   const shapes = {
     ...DEFAULT_SHAPES,
@@ -161,32 +160,42 @@ function createIcon(packId: IconPack, icon: ResolvedIcon) {
   });
 }
 
-const icons = new Map<string, Component>();
-const styledPacks = new Set<IconPack>();
+/** By the content of the pack, because the user can change a pack and read it again. */
+const icons = new WeakMap<PackFile, Map<string, Component>>();
+const styles = new Map<IconPack, {
+  pack: PackFile;
+  element: HTMLStyleElement;
+}>();
 
-/** Adds the styles of a pack when it is first used. */
-function addPackStyle(pack: IconPack) {
-  if (styledPacks.has(pack) || typeof document === 'undefined') {
+/** Adds the styles of a pack when it is first used, and again after it was changed. */
+function addPackStyle(packId: IconPack, pack: PackFile) {
+  if (styles.get(packId)?.pack === pack || typeof document === 'undefined') {
     return;
   }
 
-  styledPacks.add(pack);
-  const style = document.createElement('style');
-  style.dataset.omegaIconPack = pack;
-  style.textContent = getPackCss(pack, getPackFile(pack));
-  document.head.append(style);
+  const element = styles.get(packId)?.element ?? document.createElement('style');
+  element.dataset.omegaIconPack = packId;
+  element.textContent = getPackCss(packId, pack);
+  document.head.append(element);
+  styles.set(packId, {
+    pack,
+    element,
+  });
 }
 
 /** Always returns the same component for the same icon, so that Vue keeps it while a list scrolls. */
-export function getPackIcon(pack: IconPack, target: IconTarget) {
+export function getPackIcon(packId: IconPack, target: IconTarget) {
+  const pack = getPackFile(packId);
   const icon = resolveIconKind(target);
-  const key = `${pack}/${icon.isFolder}/${icon.id}`;
-  let component = icons.get(key);
-  addPackStyle(pack);
+  const key = `${packId}/${icon.isFolder}/${icon.id}`;
+  const ownIcons = icons.get(pack) ?? new Map<string, Component>();
+  let component = ownIcons.get(key);
+  icons.set(pack, ownIcons);
+  addPackStyle(packId, pack);
 
   if (!component) {
-    component = createIcon(pack, icon);
-    icons.set(key, component);
+    component = createIcon(packId, pack, icon);
+    ownIcons.set(key, component);
   }
 
   return component;
