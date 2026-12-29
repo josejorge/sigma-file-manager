@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 # Developing Omega Explorer
@@ -55,3 +55,20 @@ Needs Node 24.16 or later, Rust 1.92 or later and the Visual Studio C++ build to
 npm ci
 npm run tauri:dev
 ```
+
+## Building the portable app
+
+```sh
+npm run omega:portable                   # build, pack and update the installed copy
+npm run omega:portable -- --skip-build   # same, with the last release build
+```
+
+The folder and the zip go to `src-tauri/target/portable`. To also keep an installed copy up to date, set its folder in
+`.env.local`, which git ignores:
+
+```sh
+OMEGA_PORTABLE_DIR='D:\Apps\OmegaExplorer'
+```
+
+Only the executable and the license are replaced. The copy's settings, in `omega-explorer-data`, are kept. Close Omega
+Explorer first, including its tray icon: Windows can't replace a running executable.

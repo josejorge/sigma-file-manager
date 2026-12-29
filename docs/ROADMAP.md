@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 # Omega Explorer roadmap
@@ -23,7 +23,7 @@ Portable is the main way to run Omega Explorer; an installer is optional.
 **Already in Sigma:** an experimental portable build (`npm run tauri:build:portable`). It keeps its data in
 `omega-explorer-data` next to the executable, and each copy has its own single-instance lock.
 
-- [ ] One command that builds a ready-to-copy folder or zip.
+- [x] One command that builds a ready-to-copy folder and zip, and updates an installed copy (`npm run omega:portable`).
 - [ ] Check that a portable run leaves nothing in `%APPDATA%`, `%LOCALAPPDATA%` or the registry, and list any exceptions.
 - [ ] Survive a drive letter change: favorites, tabs, tags and backgrounds on the app's own drive are stored relative to it.
 - [ ] Keep custom backgrounds, themes and extensions inside the data folder.

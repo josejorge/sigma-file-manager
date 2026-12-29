@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 # Omega Explorer changelog
@@ -17,6 +17,7 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
 ### Added
 
 - `src/omega/branding.ts`: product name, updater switch and translation rebranding in one place.
+- `npm run omega:portable`: builds the portable app as a folder and a zip, and updates an installed copy.
 
 ### Changed
 
