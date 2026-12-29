@@ -1,0 +1,182 @@
+{
+  "name": "Paper",
+  "description": "Sheets that fold open, unroll, flutter down and crumple.",
+  "ease": [0.2, 0.8, 0.3, 1],
+  "time": 1.9,
+  "moves": {
+    "folder": {
+      "time": 1.1,
+      "origin": [50, 100],
+      "frames": [
+        { "at": 0, "opacity": 0, "xPart": 12, "rotate": 4, "ease": [0.2, 0.5, 0.5, 1] },
+        { "at": 45, "opacity": 1, "xPart": -0.8, "rotate": -0.8, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "file": {
+      "time": 0.8,
+      "stagger": 1.1,
+      "origin": [50, 0],
+      "frames": [
+        { "at": 0, "opacity": 0, "tiltX": -88, "ease": [0.3, 0.5, 0.6, 1] },
+        { "at": 60, "opacity": 1, "tiltX": 24, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "tabIn": {
+      "time": 1,
+      "origin": [50, 100],
+      "frames": [
+        { "at": 0, "opacity": 0, "yPart": 70, "rotate": -24, "tiltX": 80, "ease": [0.3, 0.5, 0.6, 1] },
+        { "at": 42, "opacity": 1, "yPart": -22, "rotate": 9, "tiltX": -30, "ease": [0.4, 0, 0.6, 1] },
+        { "at": 72, "rotate": -4, "tiltX": 22, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "tabOut": {
+      "time": 1.4,
+      "frames": [
+        { "at": 25, "x": 16, "y": 14, "rotate": 14, "tiltX": 20, "ease": [0.4, 0.2, 0.6, 0.8] },
+        { "at": 50, "x": -14, "y": 36, "rotate": -16, "tiltX": -35, "opacity": 0.95, "ease": [0.4, 0.2, 0.6, 0.8] },
+        { "at": 76, "x": 14, "y": 62, "rotate": 13, "tiltX": 40, "opacity": 0.7, "ease": [0.4, 0.2, 0.6, 0.8] },
+        { "at": 100, "x": -6, "y": 88, "rotate": -10, "tiltX": -50, "opacity": 0 }
+      ],
+      "ease": [0.3, 0, 0.6, 0.8]
+    },
+    "tabSwitch": {
+      "time": 1.2,
+      "frames": [
+        { "at": 0, "opacity": 0, "xPart": 16, "tiltY": 38, "scale": 0.86, "clip": [0, 0, 0, 60], "ease": [0.3, 0.4, 0.5, 1] },
+        { "at": 45, "opacity": 1, "xPart": 2, "tiltY": 12, "scale": 0.97, "clip": [0, 0, 0, 0], "ease": [0.2, 0.5, 0.4, 1] }
+      ]
+    },
+    "paneIn": {
+      "time": 1.35,
+      "origin": [0, 50],
+      "frames": [
+        { "at": 0, "opacity": 0, "tiltY": 86, "ease": [0.3, 0.5, 0.5, 1] },
+        { "at": 62, "opacity": 1, "tiltY": -3, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "paneStay": {
+      "time": 1.1,
+      "frames": [
+        { "at": 0, "tiltY": 12, "scaleX": 0.97, "ease": [0.3, 0.2, 0.6, 1] },
+        { "at": 45, "tiltY": -6, "scaleX": 0.99, "ease": [0.4, 0, 0.6, 1] },
+        { "at": 74, "tiltY": 2.5, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "menu": {
+      "time": 0.9,
+      "frames": [
+        { "at": 0, "opacity": 0, "clip": [0, 0, 92, 0], "ease": [0.3, 0.4, 0.5, 1] },
+        { "at": 14, "opacity": 1, "clip": [0, 0, 72, 0], "ease": [0.3, 0.4, 0.5, 1] },
+        { "at": 62, "clip": [0, 0, 0, 0], "scaleY": 1.05, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "menuItem": {
+      "time": 0.6,
+      "stagger": 0.7,
+      "origin": [0, 50],
+      "frames": [
+        { "at": 0, "opacity": 0, "tiltY": 80, "ease": [0.3, 0.5, 0.5, 1] },
+        { "at": 65, "opacity": 1, "tiltY": -14, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "dialog": {
+      "time": 1.6,
+      "frames": [
+        { "at": 0, "opacity": 0, "y": 50, "rotate": -5, "clip": [34, 0, 34, 0], "ease": [0.2, 0.6, 0.4, 1] },
+        { "at": 12, "opacity": 1, "rotate": -2, "tiltX": 14, "clip": [34, 0, 34, 0], "ease": [0.4, 0, 0.5, 1] },
+        { "at": 28, "tiltX": -28, "clip": [34, 0, 0, 0], "ease": [0.4, 0, 0.5, 1] },
+        { "at": 46, "tiltX": 24, "clip": [0, 0, 0, 0], "ease": [0.4, 0, 0.6, 1] },
+        { "at": 72, "tiltX": -8, "clip": [-10, -10, -10, -10], "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "tooltip": {
+      "time": 0.8,
+      "frames": [
+        { "at": 0, "opacity": 0, "tiltX": -70, "rotate": 14, "ease": [0.3, 0.5, 0.6, 1] },
+        { "at": 40, "opacity": 1, "tiltX": 20, "rotate": -8, "ease": [0.4, 0, 0.6, 1] },
+        { "at": 72, "rotate": 4, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "page": {
+      "time": 1.45,
+      "origin": [50, 0],
+      "frames": [
+        { "at": 0, "opacity": 0, "tiltX": -80, "ease": [0.3, 0.5, 0.5, 1] },
+        { "at": 58, "opacity": 1, "tiltX": 2.5, "ease": [0.4, 0, 0.6, 1] },
+        { "at": 80, "tiltX": -2, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "toast": {
+      "time": 1.6,
+      "origin": [100, 100],
+      "frames": [
+        { "at": 0, "opacity": 0, "yPart": 92, "clip": [0, 0, 92, 0], "ease": [0.3, 0.2, 0.3, 1] },
+        { "at": 20, "yPart": 52, "clip": [0, 0, 52, 0], "ease": [0.5, 0, 0.3, 1] },
+        { "at": 42, "yPart": 0, "clip": [0, 0, 0, 0], "ease": [0.5, 0, 0.6, 1] },
+        { "at": 62, "y": -14, "rotate": 5, "clip": [-10, -10, -10, -10], "ease": [0.4, 0, 0.6, 1] },
+        { "at": 82, "y": -2, "rotate": -1.5, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "toastIcon": {
+      "time": 1.1,
+      "frames": [
+        { "at": 0, "opacity": 0, "scale": 1.7, "rotate": -28, "ease": [0.5, 0, 0.9, 0.6] },
+        { "at": 42, "opacity": 1, "scale": 0.82, "rotate": 6, "ease": [0.3, 0, 0.6, 1] },
+        { "at": 62, "scale": 0.86, "rotate": 6, "ease": [0.3, 0, 0.3, 1] }
+      ]
+    },
+    "entryIn": {
+      "time": 1.5,
+      "frames": [
+        { "at": 0, "opacity": 0, "y": -54, "x": -16, "rotate": -5, "tiltX": 55, "ease": [0.3, 0.2, 0.6, 0.9] },
+        { "at": 26, "opacity": 1, "y": -32, "x": 14, "rotate": 3.5, "tiltX": -50, "ease": [0.4, 0.1, 0.6, 0.9] },
+        { "at": 52, "y": -12, "x": -8, "rotate": -2, "tiltX": 38, "ease": [0.4, 0.1, 0.6, 0.9] },
+        { "at": 76, "y": 0, "x": 2, "rotate": 0.6, "tiltX": -20, "ease": [0.4, 0, 0.4, 1] }
+      ]
+    },
+    "entryOut": {
+      "time": 1.1,
+      "origin": [100, 100],
+      "frames": [
+        { "at": 28, "x": -8, "rotate": 3, "ease": [0.5, 0, 0.8, 0.7] },
+        { "at": 100, "opacity": 0, "xPart": 60, "y": -20, "rotate": 6 }
+      ],
+      "ease": [0.3, 0, 0.5, 1]
+    },
+    "entryErase": {
+      "time": 1.65,
+      "frames": [
+        { "at": 13, "skewX": 24, "skewY": -3, "scaleX": 0.78, "scaleY": 0.95, "ease": [0.3, 0, 0.3, 1] },
+        { "at": 26, "skewX": -32, "skewY": 5, "rotate": 5, "scaleX": 0.52, "scaleY": 0.86, "ease": [0.3, 0, 0.3, 1] },
+        { "at": 39, "skewX": 34, "skewY": -14, "rotate": 4, "scaleX": 0.32, "scaleY": 0.94, "bright": 0.9, "ease": [0.3, 0, 0.3, 1] },
+        { "at": 52, "skewX": -20, "skewY": 14, "rotate": -6, "scaleX": 0.17, "scaleY": 0.92, "y": -12, "bright": 0.85, "ease": [0.4, 0, 0.7, 0.6] },
+        { "at": 84, "skewX": -20, "skewY": 14, "rotate": 100, "scaleX": 0.16, "scaleY": 0.86, "y": 66, "x": 22, "opacity": 0.9, "bright": 0.8, "ease": [0.3, 0.3, 0.7, 0.7] },
+        { "at": 100, "opacity": 0, "skewX": -20, "skewY": 14, "rotate": 160, "scaleX": 0.15, "scaleY": 0.8, "y": 125, "x": 32, "bright": 0.75 }
+      ],
+      "ease": [0.3, 0, 0.3, 1]
+    },
+    "select": {
+      "time": 1.05,
+      "origin": [50, 0],
+      "frames": [
+        { "at": 30, "tiltX": 58, "scale": 1.12, "ease": [0.4, 0, 0.6, 1] },
+        { "at": 58, "tiltX": -40, "rotate": -5, "scale": 1.06, "ease": [0.4, 0, 0.6, 1] },
+        { "at": 80, "tiltX": 20, "rotate": 2, "ease": [0.4, 0, 0.4, 1] }
+      ],
+      "ease": [0.3, 0, 0.6, 1]
+    },
+    "arrive": {
+      "time": 2.4,
+      "ease": [0.4, 0, 0.4, 1],
+      "frames": [
+        { "at": 0, "opacity": 0, "clip": [-20, 100, -20, -20] },
+        { "at": 8, "opacity": 1, "clip": [-20, 85, -20, -20] },
+        { "at": 42, "opacity": 1 },
+        { "at": 62, "opacity": 1 },
+        { "at": 100, "opacity": 0 }
+      ]
+    }
+  },
+  "flight": { "jump": 64, "grow": 1.05, "lean": -24, "spin": 20, "shrink": 0.32, "fade": 0.5, "time": 1.35 }
+}

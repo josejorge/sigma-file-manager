@@ -133,6 +133,26 @@ describe('getKeyframes', () => {
     expect(first.clipPath).toBe('inset(0% 0% 0% 100%)');
   });
 
+  it('mirrors the turning point, and comes from below in stacked panes', () => {
+    const move = {
+      frames: [{
+        at: 0,
+        xPart: 30,
+        clip: [0, 100, 0, 0] as [number, number, number, number],
+      }],
+      origin: [0, 50] as [number, number],
+    };
+    const [mirrored] = getKeyframes('tabSwitch', move, EASE, { isMirrored: true });
+    const [stacked] = getKeyframes('paneIn', move, EASE, { isStacked: true });
+
+    expect(mirrored.transformOrigin).toBe('100% 50%');
+    expect(stacked).toMatchObject({
+      transform: 'translate(calc(0px + 0%), calc(0px + 30%))',
+      transformOrigin: '50% 0%',
+      clipPath: 'inset(0% 0% 100% 0%)',
+    });
+  });
+
   it('writes CSS', () => {
     expect(getKeyframesCss('test', [{
       offset: 0,

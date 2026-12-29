@@ -58,8 +58,8 @@ const PICTURES = [
 ];
 const FLIGHT_MOMENTS = [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 1];
 const FLIGHT_DISTANCE = {
-  x: 2050,
-  y: 70,
+  x: 2950,
+  y: 20,
 };
 
 const [outputFolder, ...packIds] = process.argv.slice(2);
@@ -169,7 +169,7 @@ function drawPicture(name, pack, actions, format, keyframes) {
     .toast { width: 340px; padding: 18px; border-radius: 12px; background: #4a5963; } .toast .row { background: none; } .small { display: flex; width: 180px; align-items: center; gap: 14px; }
     .entries { display: grid; width: 440px; gap: 10px; } .ringed { position: relative; } .ring { position: absolute; inset: 0; border-radius: 8px; box-shadow: inset 0 0 0 3px #3ddc97, inset 0 0 22px #3ddc9780, 0 0 18px #3ddc9780; }
     .icon { width: 56px; height: 56px; border-radius: 12px; background: linear-gradient(135deg, #3ddc97 50%, #ffd166 50%); }
-    .flyer { position: absolute; top: 90px; left: 100px; zoom: 0.5; }
+    .flyer { position: absolute; top: 180px; left: 140px; zoom: 0.35; }
   </style><h1>${pack.name}: ${pack.description}</h1>${strips.join('')}<script>
     function show(element, frames, time, duration) {
       const animation = element.animate(frames, { duration, fill: 'both' });

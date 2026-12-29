@@ -102,6 +102,11 @@ its time. `flight` shows one file at nine moments in one picture.
 1.8) and turns by `lean` degrees, then down into the target, where it has `shrink` times its size (0.1 to 1), `fade` opacity
 (0 to 1) and `spin` degrees (-720 to 720). `time` is 0.5 to 1.5.
 
+**Mirrored** movements turn around `x`, `xPart`, `rotate`, `tiltY`, `skewX`, the sides of `clip` and the `origin`. For `folder`
+`scale` is turned around too: 0.9 becomes 1.1. `scaleX` and `scaleY` stay as they are. When the panes are stacked, `paneIn`
+and `paneStay` come from below instead of from the right, with everything turned to fit. The strips show none of this, and
+draw `folder` and `file`, and `menu` and `menuItem`, apart although they play together.
+
 ## The frames
 
 At most 9 per move. `at` is the time in percent. Everything that is left out is as it is at rest, also in the middle.
@@ -124,5 +129,5 @@ At most 9 per move. `at` is the time in percent. Everything that is left out is 
   `[0, 50]` the left edge. Not for `menu` and `tooltip`, which grow out of what was clicked.
 - Pages, folders and panes are large: 10 degrees or 5 percent is a lot there, and a blur is slow to draw. Tabs, icons and
   notifications are small and can take much more.
-- **Flashes**: opacity and brightness can turn around three times at most. Quick flashes can be harmful to people with
+- **Flashes**: opacity, `bright`, `saturate` and `hue` can turn around three times at most, with the added ends. Quick flashes can be harmful to people with
   epilepsy, so this limit is not a matter of taste.

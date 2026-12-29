@@ -33,6 +33,7 @@ export function getCurrentMotion(group: MotionGroup) {
   /** Nothing when the look has no movement for this action. */
   function play(element: Element | null | undefined, action: Action, {
     isMirrored = false,
+    isStacked = false,
     index = 0,
   } = {}) {
     const actionMotion = getActionMotion(look, action);
@@ -43,7 +44,10 @@ export function getCurrentMotion(group: MotionGroup) {
 
     const { move } = actionMotion;
 
-    return element.animate(getKeyframes(action, move, actionMotion.ease, { isMirrored }), {
+    return element.animate(getKeyframes(action, move, actionMotion.ease, {
+      isMirrored,
+      isStacked,
+    }), {
       delay: index * motion.value.stagger * time * (move.stagger ?? 1),
       duration: motion.value.layout * actionMotion.time,
       fill: 'backwards',

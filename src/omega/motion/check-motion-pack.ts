@@ -10,6 +10,7 @@
 // Last edit date: 2026-12-29
 // Version: 1.0.0
 
+import { completeFrames } from './keyframes';
 import { ACTIONS, DEFAULT_FLIGHT, getActionInfo } from './pack-format';
 import type { Action, MotionFrame } from './pack-format';
 
@@ -53,7 +54,13 @@ const MAX_TOTAL_TIME = 4.5;
 const MAX_FLASH_TIME = 8;
 /** Quick flashes can be harmful to people with epilepsy. */
 const MAX_FLASHES = 3;
-const FLASH_SIZE = 0.3;
+/** How large a change is a flash, and the value at rest. */
+const FLASHES = {
+  opacity: [0.3, 1],
+  bright: [0.3, 1],
+  saturate: [1, 1],
+  hue: [40, 0],
+} as const;
 
 /** Everything that is wrong, in words. Empty when the pack is good. */
 export function checkMotionPack(value: unknown): string[] {
@@ -114,16 +121,17 @@ export function checkMotionPack(value: unknown): string[] {
   }
 
   function checkFlashes(frames: MotionFrame[], place: string) {
-    for (const name of ['opacity', 'bright'] as const) {
-      const values = frames.map(frame => frame[name] ?? 1);
-      let turn = values[0];
+    for (const name of Object.keys(FLASHES) as (keyof typeof FLASHES)[]) {
+      const [size, rest] = FLASHES[name];
+      const values = frames.map(frame => frame[name] ?? rest);
+      let turn: number = values[0];
       let direction = 0;
       let flashes = 0;
 
       for (const item of values) {
         const step = Math.sign(item - turn);
 
-        if (Math.abs(item - turn) >= FLASH_SIZE && step !== direction) {
+        if (Math.abs(item - turn) >= size && step !== direction) {
           flashes += direction === 0 ? 0 : 1;
           direction = step;
           turn = item;
@@ -224,7 +232,7 @@ export function checkMotionPack(value: unknown): string[] {
       problems.push(`${place} moves many things at the same time, so it can't use ${SLOW_VALUES.join(', ')}`);
     }
 
-    checkFlashes(frames, place);
+    checkFlashes(completeFrames(action, frames), place);
   }
 
   const pack = getData(value, 'pack', ['name', 'description', 'ease', 'time', 'moves', 'flight']);

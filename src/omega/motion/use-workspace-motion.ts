@@ -25,6 +25,7 @@ const PANE_SELECTOR = '.navigator-page__pane';
 /** Call once, in the main window. */
 export function useWorkspaceMotion() {
   const workspacesStore = useWorkspacesStore();
+  const panesStore = usePanesStore();
   const tabIds = computed(() => (workspacesStore.currentWorkspace?.tabGroups ?? []).map(group => group[0]?.id ?? ''));
   const currentId = computed(() => workspacesStore.currentTabGroup?.[0]?.id);
   const paneCount = computed(() => workspacesStore.currentTabGroup?.length ?? 0);
@@ -107,18 +108,18 @@ export function useWorkspaceMotion() {
       return;
     }
 
+    const isStacked = panesStore.settings.stacked;
+
     if (id !== oldId) {
       current.play(document.querySelector(PANES_SELECTOR), 'tabSwitch', { isMirrored });
     }
     else if (count > oldCount) {
-      current.play(document.querySelectorAll(PANE_SELECTOR)[1], 'paneIn');
+      current.play(document.querySelectorAll(PANE_SELECTOR)[1], 'paneIn', { isStacked });
     }
     else if (count < oldCount) {
-      current.play(document.querySelector(PANE_SELECTOR), 'paneStay');
+      current.play(document.querySelector(PANE_SELECTOR), 'paneStay', { isStacked });
     }
   }, { flush: 'pre' });
-
-  const panesStore = usePanesStore();
 
   watch(() => panesStore.settings.stacked, async () => {
     const current = getCurrentMotion('panes');

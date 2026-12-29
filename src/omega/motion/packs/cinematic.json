@@ -1,0 +1,610 @@
+{
+  "name": "Cinematic",
+  "description": "A film camera: slow dollies, focus that pulls, light that comes up and bars that open.",
+  "ease": [
+    0.2,
+    0.6,
+    0.15,
+    1
+  ],
+  "time": 2,
+  "moves": {
+    "folder": {
+      "time": 1.35,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scale": 0.8,
+          "blur": 6,
+          "bright": 0.4,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "scale": 0.94,
+          "blur": 0.5,
+          "bright": 0.85,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "file": {
+      "time": 0.95,
+      "stagger": 0.6,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "y": 40,
+          "scale": 0.9
+        }
+      ]
+    },
+    "tabIn": {
+      "time": 0.95,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "clip": [
+            0,
+            50,
+            0,
+            50
+          ],
+          "scale": 1.25,
+          "bright": 0.4,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "clip": [
+            0,
+            10,
+            0,
+            10
+          ],
+          "scale": 1.08,
+          "bright": 1.12,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "tabOut": {
+      "time": 0.75,
+      "frames": [
+        {
+          "at": 75,
+          "opacity": 0.9,
+          "clip": [
+            36,
+            0,
+            36,
+            0
+          ],
+          "bright": 0.5
+        },
+        {
+          "at": 100,
+          "opacity": 0,
+          "clip": [
+            50,
+            0,
+            50,
+            0
+          ],
+          "bright": 0.3
+        }
+      ],
+      "ease": [
+        0.35,
+        0.25,
+        0.75,
+        0.75
+      ]
+    },
+    "tabSwitch": {
+      "time": 1.35,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "x": 240,
+          "tiltY": 18,
+          "bright": 0.5,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "x": 44,
+          "tiltY": 5,
+          "bright": 0.85,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "paneIn": {
+      "time": 1.4,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0.4,
+          "clip": [
+            0,
+            0,
+            0,
+            100
+          ],
+          "x": 90,
+          "bright": 0.4,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "clip": [
+            0,
+            0,
+            0,
+            6
+          ],
+          "x": 20,
+          "bright": 0.88,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "paneStay": {
+      "time": 1.2,
+      "frames": [
+        {
+          "at": 0,
+          "scale": 1.09,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "scale": 1.027,
+          "bright": 0.84,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "menu": {
+      "time": 0.8,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scale": 0.88,
+          "clip": [
+            34,
+            0,
+            34,
+            0
+          ],
+          "bright": 0.4,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "scale": 0.965,
+          "clip": [
+            2,
+            0,
+            2,
+            0
+          ],
+          "bright": 0.92,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "menuItem": {
+      "time": 0.65,
+      "stagger": 0.5,
+      "origin": [
+        0,
+        50
+      ],
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scale": 0.8
+        }
+      ]
+    },
+    "dialog": {
+      "time": 1.5,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scale": 1.35,
+          "blur": 20,
+          "bright": 0.4,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "scale": 1.1,
+          "blur": 2.5,
+          "bright": 0.9,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "tooltip": {
+      "time": 0.65,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scaleX": 1.4,
+          "blur": 6
+        }
+      ]
+    },
+    "page": {
+      "time": 1.5,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "clip": [
+            44,
+            0,
+            44,
+            0
+          ],
+          "scale": 1.12,
+          "bright": 0.3,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "clip": [
+            7,
+            0,
+            7,
+            0
+          ],
+          "scale": 1.036,
+          "bright": 0.9,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "toast": {
+      "time": 1.4,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "x": 170,
+          "scale": 1.2,
+          "blur": 12,
+          "bright": 1.8,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "x": 51,
+          "scale": 1.06,
+          "blur": 1.5,
+          "bright": 1.15,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "toastIcon": {
+      "time": 1.2,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scale": 1.9,
+          "rotate": -120,
+          "blur": 8,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "scale": 1.27,
+          "rotate": -36,
+          "blur": 1.5,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "entryIn": {
+      "time": 1.35,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "clip": [
+            0,
+            100,
+            0,
+            0
+          ],
+          "bright": 0.3,
+          "ease": [
+            0.3,
+            0.35,
+            0.6,
+            0.8
+          ]
+        },
+        {
+          "at": 35,
+          "opacity": 1,
+          "clip": [
+            0,
+            16,
+            0,
+            0
+          ],
+          "bright": 1.4,
+          "ease": [
+            0.2,
+            0.43,
+            0.3,
+            1
+          ]
+        }
+      ]
+    },
+    "entryOut": {
+      "time": 1,
+      "frames": [
+        {
+          "at": 100,
+          "opacity": 0,
+          "scale": 0.8,
+          "blur": 6,
+          "bright": 0.4
+        }
+      ],
+      "ease": [
+        0.4,
+        0.15,
+        0.8,
+        0.8
+      ]
+    },
+    "entryErase": {
+      "time": 1.75,
+      "frames": [
+        {
+          "at": 25,
+          "bright": 1.5,
+          "saturate": 1.2,
+          "scale": 1.01,
+          "clip": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ease": [
+            0.4,
+            0.2,
+            0.7,
+            0.8
+          ]
+        },
+        {
+          "at": 65,
+          "bright": 1,
+          "saturate": 0,
+          "scale": 1.02,
+          "clip": [
+            29,
+            0,
+            29,
+            0
+          ],
+          "blur": 0.5,
+          "ease": [
+            0.4,
+            0.4,
+            0.7,
+            1
+          ]
+        },
+        {
+          "at": 100,
+          "opacity": 0,
+          "bright": 0.3,
+          "saturate": 0,
+          "scale": 1.03,
+          "clip": [
+            46,
+            0,
+            46,
+            0
+          ],
+          "blur": 6
+        }
+      ]
+    },
+    "select": {
+      "time": 0.9,
+      "ease": [
+        0.4,
+        0,
+        0.4,
+        1
+      ],
+      "frames": [
+        {
+          "at": 25,
+          "scale": 0.88,
+          "blur": 2.5,
+          "bright": 0.75
+        },
+        {
+          "at": 58,
+          "scale": 1.2,
+          "bright": 1.15
+        }
+      ]
+    },
+    "arrive": {
+      "time": 3,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scaleX": 1.14,
+          "scaleY": 2,
+          "blur": 8,
+          "ease": [
+            0.35,
+            0.3,
+            0.3,
+            1
+          ]
+        },
+        {
+          "at": 42,
+          "opacity": 1,
+          "ease": [
+            0.4,
+            0,
+            0.8,
+            0.6
+          ]
+        },
+        {
+          "at": 100,
+          "opacity": 0,
+          "scaleX": 1.015,
+          "scaleY": 1.15,
+          "blur": 6
+        }
+      ]
+    }
+  },
+  "flight": {
+    "jump": 64,
+    "grow": 1.45,
+    "lean": -4,
+    "spin": 0,
+    "shrink": 0.22,
+    "fade": 0.3,
+    "time": 1.35
+  }
+}

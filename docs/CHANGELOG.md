@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.15.0
+Version: 1.16.0
 -->
 
 # Omega Explorer changelog
@@ -31,6 +31,14 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - A look for a folder and everything inside it. The window fades from one look to the other.
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
+- **Motion packs** (`src/omega/motion/packs/*.json`): how folders, files, tabs, panes, menus, dialogs, pages, notifications and
+  flying files move is now data. Calm, Snappy and Bouncy were there before. **Liquid**, **Cinematic**, **Glitch** and
+  **Paper** are new, each with its own idea for all 20 movements.
+  - The Theme studio shows every pack as a tiny window that moves. Tabs and panes, menus and dialogs, and files can each use
+    another pack, and the folder transition and the entrance of files still have their own choices.
+  - A second pane comes from below when the panes are stacked.
+  - Choosing a pack uses it for everything. Saved looks keep what they had.
+  - `scripts/motion-packs.mjs` checks packs and draws them as film strips; `docs/MOTION_PACKS.md` explains how to make one.
 - **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
 - **Miller columns do more than open folders**: select with Ctrl and Shift, right-click for the full menu, and drag files out
   of and into every column, also between the two panes.

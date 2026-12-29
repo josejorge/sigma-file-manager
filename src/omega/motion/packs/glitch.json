@@ -1,0 +1,1023 @@
+{
+  "name": "Glitch",
+  "description": "A digital signal that tears, shifts its colors and then locks on.",
+  "ease": [
+    0.1,
+    0.9,
+    0.2,
+    1
+  ],
+  "time": 1.25,
+  "moves": {
+    "folder": {
+      "time": 1.4,
+      "frames": [
+        {
+          "at": 0,
+          "x": 40,
+          "skewX": -3,
+          "hue": 45,
+          "saturate": 1.3,
+          "clip": [
+            0,
+            0,
+            62,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 11,
+          "x": -24,
+          "skewX": 2,
+          "hue": 45,
+          "saturate": 1.3,
+          "clip": [
+            0,
+            0,
+            28,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 23,
+          "x": 14,
+          "skewX": -1,
+          "clip": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 37,
+          "x": -6
+        }
+      ]
+    },
+    "file": {
+      "time": 1,
+      "stagger": 1.2,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "x": -30,
+          "clip": [
+            0,
+            0,
+            60,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 8,
+          "x": -22,
+          "clip": [
+            0,
+            0,
+            50,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 22,
+          "x": 16,
+          "clip": [
+            35,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 36,
+          "x": -12,
+          "ease": "jump"
+        },
+        {
+          "at": 54,
+          "x": 4
+        }
+      ]
+    },
+    "tabIn": {
+      "time": 1.1,
+      "frames": [
+        {
+          "at": 0,
+          "clip": [
+            0,
+            47,
+            0,
+            47
+          ],
+          "bright": 1.6,
+          "ease": "jump"
+        },
+        {
+          "at": 12,
+          "x": -12,
+          "skewX": 24,
+          "hue": 100,
+          "clip": [
+            0,
+            0,
+            50,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 26,
+          "x": 10,
+          "skewX": -24,
+          "hue": -90,
+          "clip": [
+            40,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 42,
+          "x": -4,
+          "skewX": 10,
+          "hue": 40,
+          "ease": "jump"
+        },
+        {
+          "at": 58,
+          "x": 2,
+          "skewX": -4
+        }
+      ]
+    },
+    "tabOut": {
+      "time": 1,
+      "ease": "jump",
+      "frames": [
+        {
+          "at": 6,
+          "x": 7,
+          "skewX": -22,
+          "hue": 90,
+          "ease": "jump"
+        },
+        {
+          "at": 20,
+          "x": -7,
+          "skewX": 16,
+          "hue": -90,
+          "clip": [
+            0,
+            0,
+            45,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 33,
+          "hue": 60,
+          "ease": [
+            0.5,
+            0,
+            0.8,
+            0.6
+          ]
+        },
+        {
+          "at": 68,
+          "scaleX": 0.04,
+          "bright": 1.6,
+          "ease": [
+            0.7,
+            0,
+            0.9,
+            0.5
+          ]
+        },
+        {
+          "at": 100,
+          "scaleX": 0.04,
+          "scaleY": 0,
+          "opacity": 0,
+          "bright": 1.6
+        }
+      ]
+    },
+    "tabSwitch": {
+      "time": 1.4,
+      "frames": [
+        {
+          "at": 0,
+          "x": 70,
+          "hue": -45,
+          "saturate": 1.3,
+          "clip": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 10,
+          "x": 36,
+          "hue": -45,
+          "saturate": 1.3,
+          "clip": [
+            0,
+            0,
+            0,
+            24
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 21,
+          "x": -26,
+          "skewX": 3,
+          "ease": "jump"
+        },
+        {
+          "at": 36,
+          "x": 12,
+          "skewX": -1.5,
+          "ease": "jump"
+        },
+        {
+          "at": 52,
+          "x": -5
+        }
+      ]
+    },
+    "paneIn": {
+      "time": 1.7,
+      "frames": [
+        {
+          "at": 0,
+          "xPart": 22,
+          "skewX": -4,
+          "hue": 60,
+          "saturate": 1.4,
+          "clip": [
+            60,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 11,
+          "xPart": 10,
+          "skewX": 3,
+          "hue": 60,
+          "saturate": 1.4,
+          "clip": [
+            26,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 22,
+          "xPart": -5,
+          "skewX": -2,
+          "hue": -30,
+          "ease": "jump"
+        },
+        {
+          "at": 36,
+          "xPart": 3,
+          "skewX": 1,
+          "ease": "jump"
+        },
+        {
+          "at": 50,
+          "xPart": -1
+        }
+      ]
+    },
+    "paneStay": {
+      "time": 1.2,
+      "frames": [
+        {
+          "at": 0,
+          "scaleX": 0.93,
+          "skewX": 3,
+          "hue": 35,
+          "ease": "jump"
+        },
+        {
+          "at": 18,
+          "scaleX": 1.02,
+          "skewX": -2,
+          "ease": "jump"
+        },
+        {
+          "at": 38,
+          "scaleX": 0.98,
+          "skewX": 1,
+          "ease": "jump"
+        },
+        {
+          "at": 56,
+          "scaleX": 1.006
+        }
+      ]
+    },
+    "menu": {
+      "time": 0.95,
+      "frames": [
+        {
+          "at": 0,
+          "scaleY": 0.05,
+          "bright": 1.4,
+          "ease": "jump"
+        },
+        {
+          "at": 10,
+          "x": 12,
+          "skewX": -14,
+          "scaleY": 0.5,
+          "hue": 70,
+          "saturate": 1.3,
+          "ease": "jump"
+        },
+        {
+          "at": 25,
+          "x": -6,
+          "skewX": 5,
+          "scaleY": 1.05,
+          "hue": -35,
+          "ease": "jump"
+        },
+        {
+          "at": 42,
+          "x": 3,
+          "skewX": -2,
+          "scaleY": 0.98
+        }
+      ]
+    },
+    "menuItem": {
+      "time": 0.9,
+      "stagger": 0.6,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "clip": [
+            0,
+            90,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 8,
+          "clip": [
+            0,
+            78,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 20,
+          "clip": [
+            0,
+            45,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 33,
+          "x": 9,
+          "ease": "jump"
+        },
+        {
+          "at": 56,
+          "x": -3
+        }
+      ]
+    },
+    "dialog": {
+      "time": 2,
+      "frames": [
+        {
+          "at": 0,
+          "scaleX": 0.05,
+          "clip": [
+            49,
+            0,
+            49,
+            0
+          ],
+          "bright": 2,
+          "ease": [
+            0.05,
+            0.9,
+            0.1,
+            1
+          ]
+        },
+        {
+          "at": 14,
+          "scaleX": 1.1,
+          "clip": [
+            49,
+            0,
+            49,
+            0
+          ],
+          "bright": 2,
+          "ease": "jump"
+        },
+        {
+          "at": 18,
+          "x": 22,
+          "skewX": -8,
+          "hue": 90,
+          "saturate": 1.8,
+          "clip": [
+            28,
+            0,
+            28,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 28,
+          "x": -18,
+          "skewX": 6,
+          "hue": -70,
+          "saturate": 1.8,
+          "ease": "jump"
+        },
+        {
+          "at": 38,
+          "x": 10,
+          "skewX": -2,
+          "hue": 35,
+          "ease": "jump"
+        },
+        {
+          "at": 48,
+          "x": -5,
+          "ease": "jump"
+        },
+        {
+          "at": 58,
+          "x": 2
+        }
+      ]
+    },
+    "tooltip": {
+      "time": 0.9,
+      "frames": [
+        {
+          "at": 0,
+          "x": 14,
+          "skewX": -28,
+          "hue": 90,
+          "clip": [
+            0,
+            0,
+            45,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 14,
+          "x": -10,
+          "skewX": 20,
+          "hue": -80,
+          "clip": [
+            30,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 28,
+          "x": 6,
+          "skewX": -10,
+          "hue": 30,
+          "ease": "jump"
+        },
+        {
+          "at": 44,
+          "x": -3
+        }
+      ]
+    },
+    "page": {
+      "time": 1.9,
+      "frames": [
+        {
+          "at": 0,
+          "saturate": 0,
+          "clip": [
+            0,
+            50,
+            50,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 10,
+          "x": 16,
+          "saturate": 0,
+          "clip": [
+            0,
+            0,
+            50,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 20,
+          "x": -12,
+          "skewX": 1,
+          "saturate": 0,
+          "clip": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 33,
+          "x": 8,
+          "skewX": -1,
+          "saturate": 1.7,
+          "hue": 25,
+          "ease": "jump"
+        },
+        {
+          "at": 46,
+          "x": -4,
+          "saturate": 1.4
+        }
+      ]
+    },
+    "toast": {
+      "time": 1.7,
+      "frames": [
+        {
+          "at": 0,
+          "x": 330,
+          "skewX": -40,
+          "scaleY": 0.3,
+          "hue": 90,
+          "ease": [
+            0.05,
+            0.9,
+            0.1,
+            1
+          ]
+        },
+        {
+          "at": 20,
+          "x": -26,
+          "skewX": 24,
+          "hue": 90,
+          "saturate": 2,
+          "ease": "jump"
+        },
+        {
+          "at": 30,
+          "x": 20,
+          "skewX": -14,
+          "hue": -90,
+          "saturate": 2,
+          "clip": [
+            0,
+            0,
+            42,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 40,
+          "x": -10,
+          "skewX": 6,
+          "hue": 40,
+          "ease": "jump"
+        },
+        {
+          "at": 52,
+          "x": 4
+        }
+      ]
+    },
+    "toastIcon": {
+      "time": 2,
+      "frames": [
+        {
+          "at": 0,
+          "scale": 0.3,
+          "hue": 150,
+          "ease": "jump"
+        },
+        {
+          "at": 12,
+          "scale": 1.4,
+          "x": -4,
+          "hue": 120,
+          "saturate": 2,
+          "clip": [
+            0,
+            0,
+            50,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 24,
+          "scale": 1.4,
+          "x": 4,
+          "hue": -120,
+          "saturate": 2,
+          "clip": [
+            50,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 36,
+          "scaleX": 0.4,
+          "scaleY": 1.5,
+          "hue": 70,
+          "saturate": 2,
+          "ease": "jump"
+        },
+        {
+          "at": 48,
+          "scaleX": 1.4,
+          "scaleY": 0.6,
+          "ease": "jump"
+        },
+        {
+          "at": 60,
+          "scale": 1.12
+        }
+      ]
+    },
+    "entryIn": {
+      "time": 1.8,
+      "frames": [
+        {
+          "at": 0,
+          "clip": [
+            0,
+            95,
+            0,
+            0
+          ],
+          "bright": 1.7,
+          "ease": "jump"
+        },
+        {
+          "at": 9,
+          "clip": [
+            0,
+            68,
+            0,
+            0
+          ],
+          "bright": 1.7,
+          "ease": "jump"
+        },
+        {
+          "at": 18,
+          "clip": [
+            0,
+            36,
+            0,
+            0
+          ],
+          "bright": 1.7,
+          "ease": "jump"
+        },
+        {
+          "at": 27,
+          "x": 16,
+          "skewX": -20,
+          "hue": 90,
+          "saturate": 1.8,
+          "ease": "jump"
+        },
+        {
+          "at": 38,
+          "x": -12,
+          "skewX": 14,
+          "hue": -80,
+          "saturate": 1.8,
+          "clip": [
+            0,
+            0,
+            35,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 49,
+          "x": 6,
+          "skewX": -5,
+          "ease": "jump"
+        },
+        {
+          "at": 60,
+          "x": -3
+        }
+      ]
+    },
+    "entryOut": {
+      "time": 1.2,
+      "ease": "jump",
+      "frames": [
+        {
+          "at": 8,
+          "x": 10,
+          "skewX": -18,
+          "hue": 50,
+          "ease": "jump"
+        },
+        {
+          "at": 22,
+          "x": -8,
+          "skewX": 12,
+          "clip": [
+            0,
+            0,
+            0,
+            25
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 36,
+          "x": 24,
+          "hue": -50,
+          "clip": [
+            0,
+            0,
+            0,
+            50
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 50,
+          "x": 40,
+          "clip": [
+            0,
+            0,
+            0,
+            62
+          ],
+          "ease": [
+            0.7,
+            0,
+            0.9,
+            0.5
+          ]
+        },
+        {
+          "at": 100,
+          "x": 160,
+          "clip": [
+            30,
+            0,
+            30,
+            90
+          ],
+          "opacity": 0
+        }
+      ]
+    },
+    "entryErase": {
+      "time": 2.6,
+      "ease": "jump",
+      "frames": [
+        {
+          "at": 5,
+          "x": -16,
+          "skewX": 24,
+          "hue": 100,
+          "saturate": 2.5,
+          "ease": "jump"
+        },
+        {
+          "at": 15,
+          "x": 20,
+          "skewX": -30,
+          "hue": -100,
+          "saturate": 2.5,
+          "clip": [
+            0,
+            0,
+            40,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 25,
+          "x": -10,
+          "skewX": 14,
+          "hue": 160,
+          "saturate": 2.5,
+          "clip": [
+            35,
+            0,
+            0,
+            0
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 33,
+          "scaleY": 1.2,
+          "bright": 1.4,
+          "ease": [
+            0.7,
+            0,
+            0.9,
+            0.5
+          ]
+        },
+        {
+          "at": 49,
+          "scaleX": 1.06,
+          "scaleY": 0.12,
+          "bright": 2,
+          "ease": [
+            0.7,
+            0,
+            0.8,
+            0.4
+          ]
+        },
+        {
+          "at": 82,
+          "scaleX": 0.03,
+          "scaleY": 0.12,
+          "bright": 2
+        },
+        {
+          "at": 100,
+          "scaleX": 0.01,
+          "scaleY": 0.02,
+          "opacity": 0,
+          "bright": 2
+        }
+      ]
+    },
+    "select": {
+      "time": 1.1,
+      "ease": "jump",
+      "frames": [
+        {
+          "at": 4,
+          "x": -5,
+          "skewX": 14,
+          "hue": 70,
+          "saturate": 1.4,
+          "ease": "jump"
+        },
+        {
+          "at": 22,
+          "x": 5,
+          "skewX": -10,
+          "scale": 1.14,
+          "hue": -45,
+          "saturate": 1.4,
+          "ease": "jump"
+        },
+        {
+          "at": 40,
+          "x": -2,
+          "scale": 1.14,
+          "ease": "jump"
+        },
+        {
+          "at": 58,
+          "scale": 1.08,
+          "ease": [
+            0.05,
+            0.9,
+            0.1,
+            1
+          ]
+        }
+      ]
+    },
+    "arrive": {
+      "time": 3,
+      "frames": [
+        {
+          "at": 0,
+          "opacity": 0,
+          "scaleX": 1.12,
+          "scaleY": 1.6,
+          "ease": "jump"
+        },
+        {
+          "at": 4,
+          "scaleX": 1.12,
+          "scaleY": 1.6,
+          "hue": 90,
+          "clip": [
+            -20,
+            55,
+            -20,
+            -20
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 12,
+          "scaleX": 1.06,
+          "scaleY": 1.3,
+          "hue": -80,
+          "clip": [
+            -20,
+            -20,
+            -20,
+            55
+          ],
+          "ease": "jump"
+        },
+        {
+          "at": 20,
+          "scaleX": 0.97,
+          "scaleY": 0.86,
+          "hue": 40,
+          "ease": "jump"
+        },
+        {
+          "at": 27,
+          "ease": "jump"
+        },
+        {
+          "at": 62,
+          "ease": [
+            0.4,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "at": 100,
+          "opacity": 0,
+          "scaleY": 0.9
+        }
+      ]
+    }
+  },
+  "flight": {
+    "jump": 16,
+    "grow": 0.8,
+    "lean": 0,
+    "spin": 0,
+    "shrink": 0.12,
+    "fade": 0.9,
+    "time": 0.75
+  }
+}

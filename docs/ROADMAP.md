@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.15.0
+Version: 1.16.0
 -->
 
 # Omega Explorer roadmap
@@ -111,3 +111,5 @@ controls all of them, and turning animations off must keep working.
 - [x] Hover effects: files, folders, tabs, cards and buttons that lift, tilt, glow or shine under the mouse, icons that
   move, and folders that open a little.
 - [x] A choice of motion styles, such as calm, snappy and bouncy, as part of a look.
+- [x] Motion packs as data files, to use whole or mixed, with a style guide, an automatic check and film strips.
+- [x] Four more motion packs: Liquid, Cinematic, Glitch and Paper.

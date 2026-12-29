@@ -68,6 +68,7 @@ function mirror(frame: MotionFrame, isFolder: boolean): MotionFrame {
     result.clip = [top, left, bottom, right];
   }
 
+  // Not scaleX and scaleY: those are the shape of something, not how far away it is.
   if (isFolder && result.scale !== undefined) {
     result.scale = round(2 - result.scale);
   }
@@ -75,8 +76,31 @@ function mirror(frame: MotionFrame, isFolder: boolean): MotionFrame {
   return result;
 }
 
+/** Turns a movement from the right into the same one from below, for stacked panes. */
+function stack(frame: MotionFrame): MotionFrame {
+  const { x, y, xPart, yPart, scaleX, scaleY, rotate, tiltX, tiltY, skewX, skewY, clip, ...others } = frame;
+  const [top, right, bottom, left] = clip ?? [];
+  const turned = {
+    ...others,
+    x: y,
+    y: x,
+    xPart: yPart,
+    yPart: xPart,
+    scaleX: scaleY,
+    scaleY: scaleX,
+    skewX: skewY,
+    skewY: skewX,
+    rotate: rotate && -rotate,
+    tiltX: tiltY && -tiltY,
+    tiltY: tiltX && -tiltX,
+    clip: clip && [left, bottom, right, top],
+  };
+
+  return Object.fromEntries(Object.entries(turned).filter(([, value]) => value !== undefined)) as unknown as MotionFrame;
+}
+
 /** The frames with their start and end at rest, where the kind of movement has those. */
-function completeFrames(action: Action, frames: MotionFrame[]): MotionFrame[] {
+export function completeFrames(action: Action, frames: MotionFrame[]): MotionFrame[] {
   const { kind } = getActionInfo(action);
   const start = kind === 'leave' || kind === 'pulse' ? [{ at: 0 }] : [];
   const end = kind === 'enter' || kind === 'pulse' ? [{ at: 100 }] : [];
@@ -84,14 +108,26 @@ function completeFrames(action: Action, frames: MotionFrame[]): MotionFrame[] {
   return [...start, ...frames, ...end];
 }
 
-/** `isMirrored` is for going back. `before` is a transform that the element has anyway. */
+/** `isMirrored` is for going back, and `isStacked` for panes above each other. `before` is a transform that the element has anyway. */
 export function getKeyframes(action: Action, move: Move, packEase: Ease, {
   isMirrored = false,
+  isStacked = false,
   before = '',
 } = {}): Keyframe[] {
   const ease = move.ease ?? (getActionInfo(action).kind === 'leave' ? LEAVE_EASE : packEase);
   const frames = completeFrames(action, move.frames)
+    .map(frame => (isStacked ? stack(frame) : frame))
     .map(frame => (isMirrored ? mirror(frame, action === 'folder') : frame));
+  let origin = move.origin;
+
+  if (origin && isStacked) {
+    origin = [origin[1], origin[0]];
+  }
+
+  if (origin && isMirrored) {
+    origin = [100 - origin[0], origin[1]];
+  }
+
   const used = new Set(frames.flatMap(frame => Object.keys(frame) as ValueName[]));
 
   // Every frame lists the same functions, or the browser could not turn one into the other smoothly.
@@ -112,7 +148,7 @@ export function getKeyframes(action: Action, move: Move, packEase: Ease, {
 
     if (transforms.length > 0) {
       keyframe.transform = [before, ...transforms].filter(Boolean).join(' ');
-      keyframe.transformOrigin = move.origin?.map(value => `${value}%`).join(' ');
+      keyframe.transformOrigin = origin?.map(value => `${value}%`).join(' ');
     }
 
     if (filters.length > 0) {
