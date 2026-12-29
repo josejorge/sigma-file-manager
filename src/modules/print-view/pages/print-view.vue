@@ -2,6 +2,16 @@
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 -->
+<!--
+File: print-view.vue
+Description: Page of the print window.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-05-14
+Last edit date: 2026-12-29
+Version: 1.0.0
+-->
 
 <script setup lang="ts">
 import {
@@ -28,6 +38,7 @@ import {
   PRINT_VIEW_WINDOW_READY_EVENT,
   releaseAuxiliaryWindow,
 } from '@/utils/auxiliary-windows';
+import { APP_NAME } from '@/omega/branding';
 
 const PRINT_ROOT_CLASS = 'sfm-print-view-active';
 
@@ -407,7 +418,7 @@ async function loadPrintFile(path: string) {
 
   currentFilePath.value = path;
 
-  await currentWindow.setTitle(`Sigma File Manager | Print - ${getFileName(path)}`);
+  await currentWindow.setTitle(`${APP_NAME} | Print - ${getFileName(path)}`);
 
   if (requestId !== loadPrintRequestId) {
     awaitingMediaForPrint = false;

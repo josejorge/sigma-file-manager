@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: quick-view.ts
+// Description: Opens and controls the Quick View and print windows.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-01-26
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { defineStore } from 'pinia';
 import { ref, computed, markRaw, shallowRef } from 'vue';
@@ -22,6 +31,7 @@ import {
 import { centerWindowIfOutOfReach } from '@/utils/window-reach';
 import { isInsideArchive } from '@/utils/archive-paths';
 import { getPathsOnDisk } from '@/utils/archive-temp-copies';
+import { APP_NAME } from '@/omega/branding';
 
 export type QuickViewFileType = 'image' | 'video' | 'audio' | 'pdf' | 'text' | 'unsupported';
 
@@ -242,7 +252,7 @@ export const useQuickViewStore = defineStore('quickView', () => {
 
     const opened = await runAuxiliaryWindowTask('quick-view', async ({ window: quickWindow, isCurrent }) => {
       return runAuxiliaryWindowSteps(isCurrent, [
-        () => quickWindow.setTitle(`Sigma File Manager | Quick View - ${getFileName(path)}`),
+        () => quickWindow.setTitle(`${APP_NAME} | Quick View - ${getFileName(path)}`),
         () => emitAuxiliaryWindowEvent('quick-view', QUICK_VIEW_LOAD_FILE_EVENT, {
           path,
           siblingPaths:
@@ -278,7 +288,7 @@ export const useQuickViewStore = defineStore('quickView', () => {
 
     const opened = await runAuxiliaryWindowTask('print-view', async ({ window: printWindow, isCurrent }) => {
       return runAuxiliaryWindowSteps(isCurrent, [
-        () => printWindow.setTitle(`Sigma File Manager | Print - ${getFileName(path)}`),
+        () => printWindow.setTitle(`${APP_NAME} | Print - ${getFileName(path)}`),
         () => printWindow.center(),
         () => printWindow.show(),
         () => printWindow.setFocus(),

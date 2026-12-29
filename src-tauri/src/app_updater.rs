@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: app_updater.rs
+// Description: Finds, downloads and opens new releases. Turned off in Omega Explorer.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-02-16
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 use std::fs;
 use std::io::{Read, Write};
@@ -22,6 +31,9 @@ const GITHUB_RELEASES_API_URL: &str =
 const RELEASES_URL: &str = "https://github.com/aleksey-hoffman/sigma-file-manager/releases";
 const MAX_INSTALLER_DOWNLOAD_BYTES: u64 = 512 * 1024 * 1024;
 const MAX_RELEASE_REDIRECTS: usize = 10;
+/// Off in Omega Explorer: the releases above are the official Sigma ones, and installing one
+/// would replace this app. The frontend has the same switch in src/omega/branding.ts.
+const IN_APP_UPDATES_ENABLED: bool = false;
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -238,12 +250,17 @@ pub fn app_updates_managed_externally() -> bool {
         || crate::windows_installation::is_windows_store_installation()
 }
 
+/// True when the app must not look for or download releases by itself.
+fn in_app_updates_unavailable() -> bool {
+    !IN_APP_UPDATES_ENABLED || app_updates_managed_externally()
+}
+
 #[tauri::command]
 pub async fn check_for_updates(
     app_handle: tauri::AppHandle,
     updater: State<'_, Updater>,
 ) -> Result<Option<UpdateInfo>, String> {
-    if app_updates_managed_externally() {
+    if in_app_updates_unavailable() {
         return Ok(None);
     }
     let Some(suffix) = installer_suffix(
@@ -340,7 +357,7 @@ fn selected_installer<'a>(
     selected: &'a mut Option<Installer>,
     version: &str,
 ) -> Result<&'a mut Installer, String> {
-    if app_updates_managed_externally() {
+    if in_app_updates_unavailable() {
         return Err("Installer download is not available for this distribution.".into());
     }
     selected

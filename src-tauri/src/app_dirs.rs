@@ -1,13 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: app_dirs.rs
+// Description: Resolves the app's own folders and identifiers.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-10-18
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 //! Single place that resolves the app's own folders (data, config, local data,
 //! cache, logs and the WebView data folder) across installed, portable, and
 //! isolated e2e runs.
 //!
 //! Portable builds keep their folders under the configured portable data root
-//! next to the executable (or in a `sigma-file-manager-data` sidecar folder next
+//! next to the executable (or in a `omega-explorer-data` sidecar folder next
 //! to an AppImage on Linux) and use a per-root application identifier so each
 //! portable copy has its own single-instance lock.
 //!
@@ -37,10 +46,10 @@ pub enum AppDirectoriesOverride {
 #[derive(Debug, Default, PartialEq, Eq, Clone)]
 pub struct AppDirectoryOverrides;
 
-const INSTALLED_IDENTIFIER: &str = "com.sigma-file-manager.app";
-const PORTABLE_IDENTIFIER_PREFIX: &str = "com.sigma-file-manager.portable";
+const INSTALLED_IDENTIFIER: &str = "com.omega-explorer.app";
+const PORTABLE_IDENTIFIER_PREFIX: &str = "com.omega-explorer.portable";
 #[cfg(target_os = "linux")]
-const APPIMAGE_PORTABLE_DATA_DIR_NAME: &str = "sigma-file-manager-data";
+const APPIMAGE_PORTABLE_DATA_DIR_NAME: &str = "omega-explorer-data";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct PortableMode {
@@ -560,7 +569,7 @@ mod portable_tests {
 
     #[test]
     fn portable_root_layout_matches_the_sidecar_directories() {
-        let root = Path::new("/portable/sigma-file-manager-data");
+        let root = Path::new("/portable/omega-explorer-data");
         assert_eq!(portable_dir(root, AppDir::Data), root);
         assert_eq!(portable_dir(root, AppDir::Config), root);
         assert_eq!(portable_dir(root, AppDir::LocalData), root);
@@ -572,13 +581,13 @@ mod portable_tests {
     fn relative_override_resolves_next_to_the_app() {
         let app_dir = std::env::temp_dir().join("sfm-portable-app");
         let mode = resolve_portable_mode(
-            Some(&root_override("./sigma-file-manager-data")),
+            Some(&root_override("./omega-explorer-data")),
             &app_dir,
             false,
         )
         .expect("portable mode");
 
-        assert_eq!(mode.root, app_dir.join("sigma-file-manager-data"));
+        assert_eq!(mode.root, app_dir.join("omega-explorer-data"));
         assert_eq!(mode.app_dir, app_dir);
     }
 
@@ -643,7 +652,7 @@ mod portable_tests {
         assert_eq!(config["identifier"], INSTALLED_IDENTIFIER);
         assert_eq!(
             portable_config["app"]["appDirectoriesOverride"],
-            "./sigma-file-manager-data"
+            "./omega-explorer-data"
         );
     }
 
@@ -651,10 +660,10 @@ mod portable_tests {
     fn portable_identifier_is_stable_and_unique_per_root() {
         let first_root = std::env::temp_dir()
             .join("sfm-portable-copy-a")
-            .join("sigma-file-manager-data");
+            .join("omega-explorer-data");
         let second_root = std::env::temp_dir()
             .join("sfm-portable-copy-b")
-            .join("sigma-file-manager-data");
+            .join("omega-explorer-data");
 
         let first_identifier = portable_identifier(&first_root);
         let second_identifier = portable_identifier(&second_root);
@@ -662,13 +671,13 @@ mod portable_tests {
         assert_eq!(first_identifier, portable_identifier(&first_root));
         assert_ne!(first_identifier, second_identifier);
         assert_ne!(first_identifier, INSTALLED_IDENTIFIER);
-        assert!(first_identifier.starts_with("com.sigma-file-manager.portable-"));
+        assert!(first_identifier.starts_with("com.omega-explorer.portable-"));
     }
 
     #[test]
     fn startup_fails_closed_when_portable_root_cannot_resolve_app_dir() {
         assert!(resolve_portable_mode_for_startup(
-            Some(&root_override("./sigma-file-manager-data")),
+            Some(&root_override("./omega-explorer-data")),
             None,
             false
         )

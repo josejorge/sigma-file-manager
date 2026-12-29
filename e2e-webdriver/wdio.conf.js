@@ -1,3 +1,12 @@
+// File: wdio.conf.js
+// Description: WebDriver e2e configuration.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-04-05
+// Last edit date: 2026-12-29
+// Version: 1.0.0
+
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9,7 +18,7 @@ import { resolveEdgeDriverPath } from './scripts/resolve-edge-driver.mjs';
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 const repoRoot = path.resolve(__dirname, '..');
-const tauriBinaryName = process.platform === 'win32' ? 'sigma-file-manager.exe' : 'sigma-file-manager';
+const tauriBinaryName = process.platform === 'win32' ? 'omega-explorer.exe' : 'omega-explorer';
 const applicationPath = path.join(repoRoot, 'src-tauri', 'target', 'debug', tauriBinaryName);
 const tauriDriverName = process.platform === 'win32' ? 'tauri-driver.exe' : 'tauri-driver';
 const tauriDriverPath = path.join(os.homedir(), '.cargo', 'bin', tauriDriverName);

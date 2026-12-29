@@ -1,8 +1,17 @@
+// File: startup-recovery.js
+// Description: Reloads the app once when its scripts fail to load. Mirrors module-load-recovery.constants.ts.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-06-19
+// Last edit date: 2026-12-29
+// Version: 1.0.0
+
 (function () {
   const recoveryStorageKey = 'sigma-file-manager:module-load-recovery-at';
   const recoveryWindowMs = 30000;
   const reloadDelayMs = 1500;
-  const recoveryMessage = 'Failed to load Sigma File Manager. Please restart the app.';
+  const recoveryMessage = 'Failed to load Omega Explorer. Please restart the app.';
 
   function getLastRecoveryAt() {
     try {

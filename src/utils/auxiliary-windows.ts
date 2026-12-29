@@ -1,12 +1,22 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: auxiliary-windows.ts
+// Description: Creates and tracks the Quick View and print windows.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-06-30
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import type { Window } from '@tauri-apps/api/window';
 import { getAllWindows } from '@tauri-apps/api/window';
 import { emitTo, listen, type UnlistenFn } from '@tauri-apps/api/event';
 import { getCurrentWebviewWindow, WebviewWindow } from '@tauri-apps/api/webviewWindow';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
+import { APP_NAME } from '@/omega/branding';
 
 export type AuxiliaryWindowLabel = 'quick-view' | 'print-view';
 
@@ -22,7 +32,7 @@ const AUXILIARY_WINDOW_READY_EVENTS: Record<AuxiliaryWindowLabel, string> = {
 
 const AUXILIARY_WINDOW_OPTIONS: Record<AuxiliaryWindowLabel, ConstructorParameters<typeof WebviewWindow>[1]> = {
   'quick-view': {
-    title: 'Sigma File Manager | Quick View',
+    title: `${APP_NAME} | Quick View`,
     url: '/quick-view',
     width: 1280,
     height: 720,
@@ -36,7 +46,7 @@ const AUXILIARY_WINDOW_OPTIONS: Record<AuxiliaryWindowLabel, ConstructorParamete
     visible: false,
   },
   'print-view': {
-    title: 'Sigma File Manager | Print',
+    title: `${APP_NAME} | Print`,
     url: '/print-view',
     width: 1280,
     height: 720,

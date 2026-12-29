@@ -2,6 +2,16 @@
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 -->
+<!--
+File: header.vue
+Description: Header of the settings page, with the app name and version.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-15
+Last edit date: 2026-12-29
+Version: 1.0.0
+-->
 
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n';
@@ -31,7 +41,7 @@ async function copyVersionInfo() {
     os,
     osVersion: getOsVersion(),
     arch,
-    updatesManagedExternally: platformStore.appUpdatesManagedExternally,
+    updatesManagedExternally: platformStore.isExternallyPackaged,
     isPortable: platformStore.isPortable,
   });
 

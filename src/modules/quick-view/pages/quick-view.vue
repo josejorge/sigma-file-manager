@@ -2,6 +2,16 @@
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 -->
+<!--
+File: quick-view.vue
+Description: Page of the Quick View window.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-01-26
+Last edit date: 2026-12-29
+Version: 1.0.0
+-->
 
 <script setup lang="ts">
 import {
@@ -59,6 +69,7 @@ import { useImageView } from '@/modules/quick-view/composables/use-image-view';
 import { isRawImageExtension } from '@/modules/navigator/utils/resolve-image-display-src';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { toggleCurrentWindowFullscreen } from '@/utils/window-fullscreen';
+import { APP_NAME } from '@/omega/branding';
 
 const { t } = useI18n();
 const userSettingsStore = useUserSettingsStore();
@@ -733,7 +744,7 @@ async function closeWindow() {
 
 async function setQuickViewWindowTitle(path: string) {
   const quickWindow = getCurrentWindow();
-  await quickWindow.setTitle(`Sigma File Manager | Quick View - ${getFileName(path)}`);
+  await quickWindow.setTitle(`${APP_NAME} | Quick View - ${getFileName(path)}`);
 }
 
 async function ensureResolvedSiblingPaths(): Promise<string[]> {

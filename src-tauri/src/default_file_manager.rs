@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: default_file_manager.rs
+// Description: Registers the app as the Windows default file manager and restores the previous one.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-04-02
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 #[cfg(windows)]
 pub(crate) mod launcher;
@@ -38,11 +47,11 @@ struct EnableRegistryKeys {
 
 #[cfg(windows)]
 const MICROSOFT_STORE_UNAVAILABLE_ERROR: &str =
-    "Setting Sigma File Manager as the default file manager is not available in the Microsoft Store version.";
+    "Setting Omega Explorer as the default file manager is not available in the Microsoft Store version.";
 
 #[cfg(windows)]
 const PORTABLE_UNAVAILABLE_ERROR: &str =
-    "Setting Sigma File Manager as the default file manager is not available in the portable version.";
+    "Setting Omega Explorer as the default file manager is not available in the portable version.";
 
 #[cfg(windows)]
 fn default_file_manager_unavailable_reason_for_installation(
@@ -217,14 +226,14 @@ fn registry_keys_for_enable(
     let original = match existing_snapshot {
         Some(snapshot) if current_keys == snapshot.owned_keys => snapshot.original_keys,
         Some(_) if is_legacy_migration => Err(
-            "Legacy Sigma File Manager registry commands contain changes not recorded in the restore snapshot. Refusing to migrate them automatically.".to_string(),
+            "Legacy Omega Explorer registry commands contain changes not recorded in the restore snapshot. Refusing to migrate them automatically.".to_string(),
         )?,
         None if is_legacy_migration => {
             if current_keys
                 != expected_owned_registry_roots(LauncherRegistryOwner::Legacy)?
             {
                 return Err(
-                    "Legacy Sigma File Manager registry commands contain external values. Refusing to migrate them without a restore snapshot.".to_string(),
+                    "Legacy Omega Explorer registry commands contain external values. Refusing to migrate them without a restore snapshot.".to_string(),
                 );
             }
 
@@ -266,13 +275,13 @@ fn ensure_current_integration(app_handle: &tauri::AppHandle) -> Result<(), Strin
         }
         snapshot_result => {
             if let Err(error) = snapshot_result {
-                eprintln!("Replacing unreadable registry snapshot after validating the active Sigma File Manager registry state: {error}");
+                eprintln!("Replacing unreadable registry snapshot after validating the active Omega Explorer registry state: {error}");
             }
 
             let current_keys = snapshot_registry_roots()?;
             if current_keys != expected_owned_registry_roots(LauncherRegistryOwner::Current)? {
                 return Err(
-                    "Sigma File Manager owns the file manager registry commands, but its restore snapshot is missing or unreadable and the registry contains external values. The launcher was repaired, but the restore snapshot was left unchanged.".to_string(),
+                    "Omega Explorer owns the file manager registry commands, but its restore snapshot is missing or unreadable and the registry contains external values. The launcher was repaired, but the restore snapshot was left unchanged.".to_string(),
                 );
             }
 
@@ -354,7 +363,7 @@ fn restore_with_rollback(
         Ok(()) => Ok(()),
         Err(restore_error) => match restore_registry_roots(rollback_keys) {
             Ok(()) => Err(format!(
-                "Failed to restore the previous default file manager: {restore_error}. Sigma File Manager registry entries were restored."
+                "Failed to restore the previous default file manager: {restore_error}. Omega Explorer registry entries were restored."
             )),
             Err(rollback_error) => Err(format!(
                 "Failed to restore the previous default file manager: {restore_error}; rollback also failed: {rollback_error}. The launcher was retained for recovery."
@@ -375,7 +384,7 @@ fn enable_default_file_manager(app_handle: &tauri::AppHandle) -> Result<bool, St
     let existing_snapshot = match read_snapshot(app_handle) {
         Ok(snapshot) => snapshot,
         Err(error) if registry_owner == Some(LauncherRegistryOwner::Legacy) => {
-            eprintln!("Ignoring unreadable registry snapshot while migrating legacy Sigma File Manager registry keys: {error}");
+            eprintln!("Ignoring unreadable registry snapshot while migrating legacy Omega Explorer registry keys: {error}");
             None
         }
         Err(error) => return Err(error),
@@ -452,7 +461,7 @@ fn disable_default_file_manager(app_handle: &tauri::AppHandle) -> Result<bool, S
 
         if current_keys != snapshot.owned_keys {
             return Err(
-                "Registry entries changed after Sigma File Manager became the default file manager. Refusing to overwrite external changes. Restore the previous default file manager via its own settings, or remove the Sigma File Manager registry entries manually.".to_string(),
+                "Registry entries changed after Omega Explorer became the default file manager. Refusing to overwrite external changes. Restore the previous default file manager via its own settings, or remove the Omega Explorer registry entries manually.".to_string(),
             );
         }
 
@@ -478,7 +487,7 @@ fn disable_default_file_manager(app_handle: &tauri::AppHandle) -> Result<bool, S
     let current_keys = snapshot_registry_roots()?;
     if current_keys != expected_owned_registry_roots(registry_owner)? {
         return Err(
-            "Sigma File Manager owns the file manager registry commands, but no valid restore snapshot exists and the registry contains external values. Refusing to overwrite those values.".to_string(),
+            "Omega Explorer owns the file manager registry commands, but no valid restore snapshot exists and the registry contains external values. Refusing to overwrite those values.".to_string(),
         );
     }
 
@@ -667,7 +676,7 @@ mod tests {
         let snapshot = DefaultFileManagerRegistrySnapshot {
             version: SNAPSHOT_VERSION,
             created_at_unix_seconds: 123,
-            executable_path: "C:\\Program Files\\Sigma File Manager\\sigma-file-manager.exe"
+            executable_path: "C:\\Program Files\\Omega Explorer\\sigma-file-manager.exe"
                 .to_string(),
             original_keys: roots.clone(),
             owned_keys: roots,

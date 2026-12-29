@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: default-file-manager.test.ts
+// Description: Tests for the default file manager setting.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-07-21
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import {
   beforeEach, describe, expect, it, vi,
@@ -52,7 +61,7 @@ describe('default file manager setting', () => {
   it('shows an unavailable badge and disabled switch for Microsoft Store installations', () => {
     const platformStore = usePlatformStore();
     platformStore.currentPlatform = 'windows';
-    platformStore.appUpdatesManagedExternally = true;
+    platformStore.isExternallyPackaged = true;
     platformStore.supportsDefaultFileManager = false;
 
     const wrapper = mount(DefaultFileManager);
@@ -82,7 +91,7 @@ describe('default file manager setting', () => {
   it('keeps the switch interactive for direct Windows installations', async () => {
     const platformStore = usePlatformStore();
     platformStore.currentPlatform = 'windows';
-    platformStore.appUpdatesManagedExternally = false;
+    platformStore.isExternallyPackaged = false;
     platformStore.supportsDefaultFileManager = true;
 
     const wrapper = mount(DefaultFileManager);

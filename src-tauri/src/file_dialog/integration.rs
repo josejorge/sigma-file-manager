@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: integration.rs
+// Description: Installs and registers the Open / Save dialog DLL.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-02
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 //! Registers the dialog DLL per user (HKCU, no admin rights) as the COM server of Windows'
 //! FileOpenDialog and FileSaveDialog classes. Elevated apps ignore per-user COM registrations,
@@ -224,7 +233,7 @@ pub fn set_enabled(enabled: bool) -> Result<IntegrationStatus, String> {
     }
     if let Some(reason) = unavailable_reason() {
         return Err(format!(
-            "Sigma File Manager can't replace the file dialogs here ({reason:?})"
+            "Omega Explorer can't replace the file dialogs here ({reason:?})"
         ));
     }
     if let Some(path) = conflicting_dialog_path() {
@@ -260,7 +269,7 @@ mod tests {
     #[test]
     fn only_dll_names_with_our_prefix_count_as_ours() {
         assert!(is_our_dll(
-            r"C:\Users\a\AppData\Local\x\file-dialog\Sigma-File-Manager-Dialog-0a1b2c.dll"
+            r"C:\Users\a\AppData\Local\x\file-dialog\Omega-Explorer-Dialog-0a1b2c.dll"
         ));
         assert!(!is_our_dll(
             r"C:\Program Files\Other File Manager\other_dialog.dll"

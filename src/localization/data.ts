@@ -1,10 +1,20 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: data.ts
+// Description: Lists the supported languages and loads their messages, rebranded for Omega Explorer.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2021-05-25
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { shallowRef } from 'vue';
 import en from './messages/en.json';
 import type { LocalizationLanguage } from '@/types/user-settings';
+import { rebrandMessages } from '@/omega/branding';
 
 export type LocaleMessages = typeof en;
 
@@ -14,9 +24,9 @@ const localeMessageLoaders = import.meta.glob<LocaleMessages>(
 );
 const pendingLocaleMessageLoads = new Map<string, Promise<LocaleMessages | undefined>>();
 
-export const englishMessages = en;
+export const englishMessages = rebrandMessages(en);
 
-export const loadedLocaleMessages = shallowRef<Record<string, LocaleMessages>>({ en });
+export const loadedLocaleMessages = shallowRef<Record<string, LocaleMessages>>({ en: englishMessages });
 
 export function loadLocaleMessages(locale: string): Promise<LocaleMessages | undefined> {
   const loadedMessages = loadedLocaleMessages.value[locale];
@@ -38,7 +48,9 @@ export function loadLocaleMessages(locale: string): Promise<LocaleMessages | und
   }
 
   const localeMessageLoad = loader()
-    .then((localeMessages) => {
+    .then((upstreamMessages) => {
+      // Rename the app here, so the upstream translation files stay unchanged.
+      const localeMessages = rebrandMessages(upstreamMessages);
       loadedLocaleMessages.value = {
         ...loadedLocaleMessages.value,
         [locale]: localeMessages,

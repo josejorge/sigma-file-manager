@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: windows_installation.rs
+// Description: Facts about how the app is installed on Windows, and its shell integration paths.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-07-03
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 #[cfg(windows)]
 use std::path::PathBuf;
@@ -13,13 +22,13 @@ pub use sfm_default_file_manager_common::{
 };
 
 #[cfg(windows)]
-pub const LEGACY_DEFAULT_FILE_MANAGER_DATA_DIR_NAME: &str = "Sigma File Manager";
+pub const LEGACY_DEFAULT_FILE_MANAGER_DATA_DIR_NAME: &str = "Omega Explorer";
 
 #[cfg(windows)]
-pub const DEFAULT_FILE_MANAGER_LAUNCHER_FILE_NAME: &str = "sigma-file-manager-launcher.exe";
+pub const DEFAULT_FILE_MANAGER_LAUNCHER_FILE_NAME: &str = "omega-explorer-launcher.exe";
 
 #[cfg(windows)]
-pub const APP_EXECUTION_ALIAS_FILE_NAME: &str = "sigma-file-manager.exe";
+pub const APP_EXECUTION_ALIAS_FILE_NAME: &str = "omega-explorer.exe";
 
 #[cfg(windows)]
 pub fn executable_path_indicates_windows_store_install(executable_path: &str) -> bool {

@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: user-settings.ts
+// Description: Store of the user's settings, with their default values.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2024-01-15
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { usePreferredReducedMotion } from '@vueuse/core';
 import { applyMotion, normalizeAnimationMode } from '@/utils/motion';
@@ -224,7 +233,8 @@ export const useUserSettingsStore = defineStore('userSettings', () => {
     showHomeBanner: true,
     homeBannerIndex: 0,
     homeBannerMediaId: DEFAULT_BACKGROUND_FILE_NAME,
-    homeBannerPauseVideoWhenIdle: true,
+    // Omega Explorer keeps videos playing by default. Saving power is opt-in.
+    homeBannerPauseVideoWhenIdle: false,
     customBackgroundMedia: [],
     homeBannerPositions: {},
     driveCard: {
@@ -240,7 +250,8 @@ export const useUserSettingsStore = defineStore('userSettings', () => {
       enabled: true,
       sameSettingsForAllPages: true,
       selectedPageToCustomize: '',
-      pauseVideoWhenIdle: true,
+      // Same as the banner: opt-in.
+      pauseVideoWhenIdle: false,
       pages: {
         '': createDefaultInfusionPageSettings(),
         'home': createDefaultInfusionPageSettingsHome(),

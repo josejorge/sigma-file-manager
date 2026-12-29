@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: window.rs
+// Description: Window that shows the Open / Save picker.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-02
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 use std::ffi::c_void;
 use std::sync::{Mutex, PoisonError};
@@ -22,7 +31,7 @@ use super::remembered;
 
 const MIN_WIDTH: f64 = 560.0;
 const MIN_HEIGHT: f64 = 380.0;
-const DEFAULT_TITLE: &str = "Sigma File Manager";
+const DEFAULT_TITLE: &str = "Omega Explorer";
 
 static CREATION: Mutex<()> = Mutex::new(());
 

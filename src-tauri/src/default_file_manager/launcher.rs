@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: launcher.rs
+// Description: Deploys the small launcher that Windows starts for folders.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-07-03
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 use std::fs;
 use std::io::ErrorKind;
@@ -19,7 +28,7 @@ pub fn application_launch_target() -> Result<String, String> {
 
         if !alias_path.is_file() {
             return Err(format!(
-                "Microsoft Store installation is missing the {} app execution alias. Install the latest Sigma File Manager update from the Microsoft Store, then try again.",
+                "Microsoft Store installation is missing the {} app execution alias. Install the latest Omega Explorer update from the Microsoft Store, then try again.",
                 windows_installation::APP_EXECUTION_ALIAS_FILE_NAME
             ));
         }
@@ -143,7 +152,7 @@ mod tests {
     #[test]
     fn deployment_cleanup_preserves_unowned_install_files() {
         let temporary_directory = tempfile::tempdir().expect("temporary directory");
-        let install_directory = temporary_directory.path().join("Sigma File Manager");
+        let install_directory = temporary_directory.path().join("Omega Explorer");
         fs::create_dir(&install_directory).expect("install directory");
         fs::write(
             install_directory.join(windows_installation::DEFAULT_FILE_MANAGER_LAUNCHER_FILE_NAME),

@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: lib.rs
+// Description: Protocol between the app and its Open / Save dialog DLL.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-02
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 //! What Sigma File Manager and its dialog DLL (loaded into other apps) say to each other over
 //! the file dialog pipe. Each message is a 4-byte little-endian length and that many bytes of
@@ -17,7 +26,7 @@ pub const FILE_SAVE_DIALOG_CLSID: &str = "{C0B4E2F3-BA21-4773-8DBA-335EC946EB8B}
 pub const DIALOG_CLSIDS: [&str; 2] = [FILE_OPEN_DIALOG_CLSID, FILE_SAVE_DIALOG_CLSID];
 
 pub const FILE_DIALOG_DIR_NAME: &str = "file-dialog";
-pub const DLL_FILE_NAME_PREFIX: &str = "sigma-file-manager-dialog-";
+pub const DLL_FILE_NAME_PREFIX: &str = "omega-explorer-dialog-";
 pub const DLL_FILE_EXTENSION: &str = ".dll";
 pub const LAUNCH_TARGET_FILE_NAME: &str = "launch-target.txt";
 pub const LOG_FILE_NAME: &str = "dialog.log";
@@ -40,7 +49,7 @@ pub fn e2e_pipe_name() -> Option<String> {
 
 /// One pipe per user and session, so a second user or a remote session gets its own.
 pub fn pipe_name(session_id: u32, user_sid: &str) -> String {
-    format!("{PIPE_NAME_PREFIX}com.sigma-file-manager.file-dialog-{session_id}-{user_sid}")
+    format!("{PIPE_NAME_PREFIX}com.omega-explorer.file-dialog-{session_id}-{user_sid}")
 }
 
 #[cfg(windows)]
@@ -446,7 +455,7 @@ mod tests {
     fn pipe_name_names_the_session_and_the_user() {
         assert_eq!(
             pipe_name(2, "S-1-5-21-1004336348-1177238915-682003330-1001"),
-            r"\\.\pipe\com.sigma-file-manager.file-dialog-2-S-1-5-21-1004336348-1177238915-682003330-1001"
+            r"\\.\pipe\com.omega-explorer.file-dialog-2-S-1-5-21-1004336348-1177238915-682003330-1001"
         );
     }
 
@@ -459,7 +468,7 @@ mod tests {
         let name = current_pipe_name().unwrap();
         let user_sid = current_user_sid().unwrap();
         assert!(user_sid.starts_with("S-1-"));
-        assert!(name.starts_with(r"\\.\pipe\com.sigma-file-manager.file-dialog-"));
+        assert!(name.starts_with(r"\\.\pipe\com.omega-explorer.file-dialog-"));
         assert!(name.ends_with(&format!("-{user_sid}")));
     }
 }

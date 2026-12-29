@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: server.rs
+// Description: Answers the Open / Save dialog requests of other apps.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-02
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 //! The pipe the dialog DLL connects to from inside other apps. One connection is one dialog:
 //! the request comes in, the answer goes out once the user picked. If the app goes away while
@@ -113,7 +122,7 @@ async fn serve(app: AppHandle) -> Result<(), String> {
         .map_err(|error| format!("Failed to name the file dialog pipe: {error}"))?;
     let security = PipeSecurity::for_current_user()?;
     let mut server = create_instance(&name, &security, true).map_err(|error| {
-        format!("Another Sigma File Manager already answers file dialogs ({error})")
+        format!("Another Omega Explorer already answers file dialogs ({error})")
     })?;
     loop {
         server

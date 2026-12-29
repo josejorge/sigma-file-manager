@@ -1,10 +1,19 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: lib.rs
+// Description: State shared by the app and its default file manager launcher.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-07-16
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 use serde::{Deserialize, Serialize};
 
-pub const DEFAULT_FILE_MANAGER_DATA_DIR_NAME: &str = "com.sigma-file-manager.default-file-manager";
+pub const DEFAULT_FILE_MANAGER_DATA_DIR_NAME: &str = "com.omega-explorer.default-file-manager";
 pub const DEFAULT_FILE_MANAGER_LAUNCH_TARGET_FILE_NAME: &str = "launch-target.txt";
 pub const DEFAULT_FILE_MANAGER_REGISTRY_SNAPSHOT_FILE_NAME: &str = "registry-snapshot.json";
 
