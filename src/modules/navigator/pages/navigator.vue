@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: navigator.vue
+Description: Navigator page: tabs, one or two panes, navigation panel and info panel.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-15
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -64,6 +73,8 @@ import { isFileBrowserFilterTypingInProgress } from '@/modules/navigator/compone
 import { GlobalSearchView } from '@/modules/global-search';
 import type { DirEntry } from '@/types/dir-entry';
 import type { Tab } from '@/types/workspaces';
+import '@/omega/panes/panes.css';
+import { usePanesStore } from '@/omega/panes/store';
 import type { NavigatorFolderSettings, SplitViewMode } from '@/types/user-settings';
 import { persistNavigatorOptions } from '@/modules/navigator/utils/persist-navigator-folder-settings';
 import {
@@ -472,6 +483,7 @@ function handleToggleSplitView() {
   workspacesStore.toggleSplitView();
 }
 
+const panesStore = usePanesStore();
 const isLinkedMode = computed(() => workspacesStore.currentSplitViewMode === 'linked' && isSplitView.value);
 
 function handleToggleLinkedPanesCommand() {
@@ -1441,7 +1453,7 @@ onUnmounted(() => {
                   @update:selected-entries="handleSearchSelectionChange"
                 />
                 <ResizablePanelGroup
-                  direction="horizontal"
+                  :direction="panesStore.settings.stacked ? 'vertical' : 'horizontal'"
                   class="navigator-page__panes"
                 >
                   <template v-if="workspacesStore.currentTabGroup && isSplitView">
@@ -1591,7 +1603,7 @@ onUnmounted(() => {
             @update:selected-entries="handleSearchSelectionChange"
           />
           <ResizablePanelGroup
-            direction="horizontal"
+            :direction="panesStore.settings.stacked ? 'vertical' : 'horizontal'"
             class="navigator-page__panes"
           >
             <template v-if="workspacesStore.currentTabGroup && isSplitView">

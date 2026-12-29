@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.5.0
+Version: 1.6.0
 -->
 
 # Omega Explorer roadmap
@@ -64,10 +64,10 @@ plays depends on the codecs WebView2 supports.
 
 ## 4. OneCommander layout
 
-- [ ] Panes stacked top and bottom as well as side by side.
-- [ ] A preview panel for each pane.
-- [ ] Colored age badges.
-- [ ] Custom sidebar groups.
+- [x] Panes stacked top and bottom as well as side by side.
+- [x] A preview panel for each pane.
+- [x] Colored age badges.
+- [x] Custom sidebar groups.
 
 ## 5. Theme studio
 
@@ -75,3 +75,8 @@ plays depends on the codecs WebView2 supports.
 - [ ] Accent colors taken from the background.
 - [ ] Folder-open transitions and themes per folder.
 - [ ] Omega logo and icon.
+- [ ] Animated file and folder icons. Icon themes already exist (as extensions) and icons are drawn as plain images, so
+  animated SVG, WebP, APNG and GIF should play. To check: that they really do, how smooth a folder with hundreds of them
+  is, and whether they can play only under the mouse, which plain images can't do.
+- [ ] Find out if animated icon packs can be made in batches, for example by agents: one style guide, one set of
+  animations, and an automatic check of every icon.

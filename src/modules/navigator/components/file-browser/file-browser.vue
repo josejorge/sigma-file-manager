@@ -9,7 +9,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2025-12-27
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 <script setup lang="ts">
@@ -37,6 +37,7 @@ import type { AddressBarEditorMode } from './address-bar-editor-utils';
 import type { FileBrowserEntryRank } from './file-browser-entry-groups';
 import MillerBrowser from '@/omega/miller/miller-browser.vue';
 import { useMillerStore } from '@/omega/miller/store';
+import PanePreview from '@/omega/panes/pane-preview.vue';
 import ArchiveEncodingDialog, { type ArchiveEncodingChoice } from './archive-encoding-dialog.vue';
 
 const props = withDefaults(defineProps<{
@@ -358,15 +359,17 @@ defineExpose({
       @reveal="revealAddressBarEntry"
     />
 
-    <MillerBrowser
-      :enabled="canShowColumns"
-      @reveal="revealAddressBarEntry"
-    >
-      <FileBrowserContent
-        :layout="props.layout"
-        :track-relative-time="props.trackRelativeTime"
-      />
-    </MillerBrowser>
+    <PanePreview :enabled="canShowColumns">
+      <MillerBrowser
+        :enabled="canShowColumns"
+        @reveal="revealAddressBarEntry"
+      >
+        <FileBrowserContent
+          :layout="props.layout"
+          :track-relative-time="props.trackRelativeTime"
+        />
+      </MillerBrowser>
+    </PanePreview>
 
     <div
       v-if="!hideStatusBar"

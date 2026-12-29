@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: file-browser-pane-options-menu.test.ts
+// Description: Checks the saved confirmation of the view options menu.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-11-08
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import {
   beforeEach,
@@ -127,7 +136,7 @@ function mountMenu() {
         Collapsible: SlotStub,
         CollapsibleContent: SlotStub,
         NavigatorLayoutSortControls: SlotStub,
-        MillerOptions: SlotStub,
+        OmegaViewOptions: SlotStub,
       },
     },
   });

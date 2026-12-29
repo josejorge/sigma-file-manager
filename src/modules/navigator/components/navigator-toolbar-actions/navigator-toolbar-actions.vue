@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: navigator-toolbar-actions.vue
+Description: Window toolbar buttons of the navigator: split view, pane direction and info panel.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-27
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -17,6 +26,7 @@ import {
   PanelLeftRightDashedIcon,
   PanelRightOpenIcon,
 } from '@lucide/vue';
+import StackPanesButton from '@/omega/panes/stack-panes-button.vue';
 import { useShortcutsStore } from '@/stores/runtime/shortcuts';
 import type { SplitViewMode } from '@/types/user-settings';
 
@@ -39,6 +49,7 @@ const shortcutsStore = useShortcutsStore();
 <template>
   <Teleport to=".window-toolbar-secondary-teleport-target">
     <div class="navigator-toolbar-actions animate-fade-in">
+      <StackPanesButton v-if="props.isSplitView" />
       <Tooltip>
         <TooltipTrigger as-child>
           <Button

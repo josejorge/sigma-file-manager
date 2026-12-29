@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 //! Paths are saved as absolute ones. On every start this compares where the data folder is now
 //! with where it was last time, and updates the saved paths when it moved:
@@ -30,6 +30,8 @@ use crate::utils::write_file_atomically;
 
 /// Remembers the last location, inside the data folder.
 const LOCATION_FILE_NAME: &str = "portable-location.json";
+/// Written by src/omega/settings-section.ts. Holds sidebar groups and the background media.
+const OMEGA_SETTINGS_FILE_NAME: &str = "omega-settings.json";
 /// Same suffix as the backups made in startup_storage_bootstrap.rs.
 const BACKUP_FILE_SUFFIX: &str = ".backup";
 
@@ -194,10 +196,11 @@ fn files_with_paths(data_dir: &Path) -> Vec<PathBuf> {
     let user_data_dir = data_dir.join(&config.user_data_dir_name);
 
     [
-        &config.file_names.user_settings,
-        &config.file_names.workspaces,
-        &config.file_names.user_stats,
-        &config.file_names.extensions,
+        config.file_names.user_settings.as_str(),
+        config.file_names.workspaces.as_str(),
+        config.file_names.user_stats.as_str(),
+        config.file_names.extensions.as_str(),
+        OMEGA_SETTINGS_FILE_NAME,
     ]
     .into_iter()
     .flat_map(|name| {
@@ -411,6 +414,8 @@ mod tests {
         fs::write(&files[0], r#"{"path":"E:/a"}"#).unwrap();
         fs::write(&files[1], r#"{"path":"E:/a"}"#).unwrap();
         fs::write(&files[2], "damaged").unwrap();
+        let omega_settings = files[0].with_file_name(OMEGA_SETTINGS_FILE_NAME);
+        fs::write(&omega_settings, r#"{"path":"E:/a"}"#).unwrap();
         let read = |path: &Path| fs::read_to_string(path).unwrap();
 
         // The first start only remembers the location.
@@ -420,6 +425,7 @@ mod tests {
         follow_location(data_dir, &location("F:/data", USB_DISK)).unwrap();
         assert!(read(&files[0]).contains("F:/a"));
         assert!(read(&files[1]).contains("F:/a"));
+        assert!(read(&omega_settings).contains("F:/a"));
         assert_eq!(read(&files[2]), "damaged");
 
         // A path on another disk that has the old letter now must stay.

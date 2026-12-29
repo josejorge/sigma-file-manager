@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.5.0
+Version: 1.6.0
 -->
 
 # Omega Explorer changelog
@@ -24,6 +24,12 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   adjustable. Effects react to the mouse and to navigation. Pausing when idle is off by default.
 - **Live home banner**: flowing "Liquid silk" in the live background's colors replaces the forest picture as the default.
   Choosing a picture or video replaces it; the banner's gear menu brings it back. Silk is also a background effect.
+- **OneCommander layout** (`src/omega/panes`, `src/omega/sidebar-groups`):
+  - Split view can stack its panes top and bottom, with a button next to the split view button.
+  - A preview in each pane, below the list or beside it in wide panes. Its size can be dragged. Off by default.
+  - Colored age badges on modification dates, from red (last hour) to gray (over a year).
+  - Your own groups in Quick access, with a name and a color. Fill them with "Add to group" in the item menu. They follow
+    items that are renamed, moved, deleted or restored.
 - **Miller columns** (`src/omega/miller`): parent folders as sliding columns with a glowing path, plus a peek column for
   the selected folder. Files can be dropped on any folder in a column. Left and right walk between folders in the list
   layout. Drag a column's edge to resize. Both can be switched off in the folder's view menu.
@@ -31,6 +37,8 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
 
 ### Changed
 
+- Saved paths in Omega's own settings, such as the background video, now also follow a portable copy to another drive
+  letter.
 - Development builds keep much less debugging data (`src-tauri/.cargo/config.toml`), so they need far less disk space.
 - The app is now called **Omega Explorer**: windows, settings, messages, LAN sharing pages and installer.
 - It has its own identity (`com.omega-explorer.app`, `omega-explorer.exe`), so its settings, single-instance

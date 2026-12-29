@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: quick-access-list.vue
+Description: Quick access list: favorites, tagged items and the user's own groups.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-03-04
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script lang="ts">
@@ -23,6 +32,7 @@ import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useUserStatsStore } from '@/stores/storage/user-stats';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
 import { registerDropContainer, unregisterDropContainer } from '@/composables/use-drop-target-registry';
+import SidebarGroups from '@/omega/sidebar-groups/sidebar-groups.vue';
 import type { QuickAccessSectionId } from '@/types/user-settings';
 import type { FavoriteItem, TaggedItem } from '@/types/user-stats';
 import { getOrphanedTaggedItems, getTaggedSections, ORPHANED_TAG_ID } from '@/utils/tagged-sections';
@@ -280,6 +290,10 @@ function handleTaggedItemsReorder(nextItems: TaggedItem[]) {
             </QuickAccessSection>
           </template>
         </SortableList>
+        <SidebarGroups
+          @drag-start="emit('drag-start')"
+          @drag-end="emit('drag-end')"
+        />
       </div>
     </ScrollArea>
   </div>

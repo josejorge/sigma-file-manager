@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: file-browser-list-view-column-cell.vue
+Description: One cell of the list view, for any column except the name.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-06-05
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -9,6 +18,7 @@ import type { ListReorderableColumnId, MediaListColumnId } from '@/types/user-se
 import type { ItemTag } from '@/types/user-stats';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ItemTagsField } from '@/components/ui/tag-selector';
+import { getAgeGroup } from '@/omega/panes/age-group';
 import type { DirEntry } from '@/types/dir-entry';
 import { isMediaListColumnId } from '@/utils/media-details';
 import FileBrowserListSizeSpinner from './file-browser-list-size-spinner.vue';
@@ -92,6 +102,11 @@ const dateDisplay = computed(() => {
   }
 });
 
+/** Panes.css colors the date by this. */
+const ageGroup = computed(() => (
+  props.columnId === 'modified' ? getAgeGroup(props.row.entry.modified_time) : undefined
+));
+
 const mediaText = computed(() => {
   return isMediaListColumnId(props.columnId) ? props.row.mediaTexts[props.columnId] : undefined;
 });
@@ -119,6 +134,7 @@ const tagsColumnInteractionAttrs = computed(() => {
   <span
     role="gridcell"
     :class="columnClass"
+    :data-omega-age="ageGroup"
     v-bind="tagsColumnInteractionAttrs"
   >
     <Skeleton

@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: file-browser-actions-menu.vue
+Description: Menu entries for the selected files and folders.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-01-10
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -64,6 +73,7 @@ import {
   type LinkCreationKind,
 } from '@/utils/link-operations';
 import { useTextDirection } from '@/composables/use-text-direction';
+import AddToGroupSubmenu from '@/omega/sidebar-groups/add-to-group-submenu.vue';
 import { hasVirtualOrTrashedEntry } from '@/utils/entry-action-policy';
 import { isTrashedEntry } from '@/utils/trash-entry';
 
@@ -514,6 +524,10 @@ function handleCreateLink(linkKind: LinkCreationKind) {
     />
     <span>{{ allSelectedAreFavorites ? t('fileBrowser.actions.removeFromFavorites') : t('fileBrowser.actions.addToFavorites') }}</span>
   </component>
+  <AddToGroupSubmenu
+    v-if="isActionVisible('toggle-favorite')"
+    :selected-entries="props.selectedEntries"
+  />
   <component
     :is="menuItemComponent"
     v-if="isActionVisible('toggle-shelf')"
