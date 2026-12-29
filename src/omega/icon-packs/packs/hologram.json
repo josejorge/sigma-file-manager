@@ -1,0 +1,1306 @@
+{
+  "name": "Hologram",
+  "description": "Iridescent foil and doubled light, projected from a dark glass plate.",
+  "colors": {
+    "edge": {
+      "angle": 50,
+      "stops": [
+        {
+          "base": "#38f2ff"
+        },
+        {
+          "base": "icon",
+          "mix": "white",
+          "amount": 25
+        },
+        {
+          "base": "#8a5cff",
+          "mix": "white",
+          "amount": 20
+        },
+        {
+          "base": "#ff5fd2"
+        },
+        {
+          "base": "icon",
+          "mix": "white",
+          "amount": 20
+        }
+      ]
+    },
+    "face": {
+      "angle": 55,
+      "stops": [
+        {
+          "base": "#0a7fa8",
+          "mix": "#160a4a",
+          "amount": 38,
+          "alpha": 95
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 46,
+          "alpha": 95
+        },
+        {
+          "base": "icon",
+          "mix": "#10002a",
+          "amount": 52,
+          "alpha": 95
+        },
+        {
+          "base": "#a02a9c",
+          "mix": "#160a4a",
+          "amount": 24,
+          "alpha": 95
+        }
+      ]
+    },
+    "back": {
+      "angle": 20,
+      "stops": [
+        {
+          "base": "#38f2ff",
+          "mix": "icon",
+          "amount": 45
+        },
+        {
+          "base": "icon"
+        },
+        {
+          "base": "#8a5cff",
+          "mix": "icon",
+          "amount": 25
+        },
+        {
+          "base": "#ff5fd2"
+        }
+      ]
+    },
+    "corner": {
+      "angle": 55,
+      "stops": [
+        {
+          "base": "#38f2ff"
+        },
+        {
+          "base": "icon",
+          "mix": "white",
+          "amount": 25
+        },
+        {
+          "base": "icon"
+        },
+        {
+          "base": "#ff5fd2",
+          "mix": "icon",
+          "amount": 25
+        }
+      ]
+    },
+    "mark": {
+      "angle": 45,
+      "stops": [
+        {
+          "base": "white"
+        },
+        {
+          "base": "white"
+        },
+        {
+          "base": "icon",
+          "mix": "white",
+          "amount": 55
+        },
+        {
+          "base": "icon"
+        }
+      ]
+    },
+    "tint": {
+      "base": "icon",
+      "mix": "white",
+      "amount": 25
+    },
+    "mid": {
+      "base": "icon",
+      "mix": "black",
+      "amount": 15
+    },
+    "ink": {
+      "base": "icon",
+      "mix": "#0a0628",
+      "amount": 82
+    },
+    "echo": {
+      "base": "#ff5fd2",
+      "mix": "#8a5cff",
+      "amount": 25,
+      "alpha": 70
+    },
+    "ghost": {
+      "base": "#38f2ff",
+      "alpha": 45
+    },
+    "shine": {
+      "base": "white",
+      "alpha": 17
+    },
+    "scan": {
+      "base": "white",
+      "mix": "#38f2ff",
+      "amount": 45,
+      "alpha": 65
+    }
+  },
+  "tone": {
+    "lightness": 77,
+    "chroma": 0.19
+  },
+  "line": {
+    "shape": 1.5,
+    "glyph": 3,
+    "cap": "butt",
+    "join": "miter"
+  },
+  "glow": 1.2,
+  "shapes": {
+    "page": [
+      {
+        "d": "M5 5h19l14 14v27H10l-5-5z",
+        "fill": "ghost",
+        "stroke": "none",
+        "motion": "blink"
+      },
+      {
+        "d": "M7.500 3H27l13.500 13.500V45H12.500l-5-5z",
+        "fill": "face"
+      },
+      {
+        "d": "M12 42.300h27.500M25 18.300h.01",
+        "stroke": "scan",
+        "line": 1.6,
+        "motion": "swing"
+      },
+      {
+        "d": "M30.500 2.500L41 13H30.500z",
+        "fill": "corner",
+        "stroke": "none",
+        "motion": "lift"
+      },
+      {
+        "d": "M8.300 27L27 8.300l6 6L8.300 39z",
+        "fill": "shine",
+        "stroke": "none"
+      },
+      {
+        "d": "M9 19.500h30M9 24.500h30M9 29.500h30M9 34.500h30M9 39.500h30",
+        "stroke": "shine",
+        "line": 0.6
+      },
+      {
+        "d": "M11 12V6.500h5.500M37.500 35.500V39H34",
+        "stroke": "scan",
+        "line": 1.6
+      }
+    ],
+    "folderBack": [
+      {
+        "d": "M2 10l4-4h12l4.500 4.500H42l4 4V34H2z",
+        "fill": "back",
+        "stroke": "none"
+      },
+      {
+        "d": "M6 12.500h36V30H6z",
+        "fill": "scan",
+        "stroke": "none",
+        "motion": "blink"
+      }
+    ],
+    "folderFront": [
+      {
+        "d": "M2 17h40l4 4v17l-5 5H6l-4-4z",
+        "fill": "face"
+      },
+      {
+        "d": "M5 39.500h38M24 15.500h.01",
+        "stroke": "scan",
+        "line": 1.6,
+        "motion": "swing"
+      },
+      {
+        "d": "M3 32L17.500 17.800h8.500L3 40z",
+        "fill": "shine",
+        "stroke": "none"
+      },
+      {
+        "d": "M3 22h42M3 27h42M3 32h42M3 37h42",
+        "stroke": "shine",
+        "line": 0.6
+      },
+      {
+        "d": "M5.500 24v-3.500H9M42.500 32.500V36H39",
+        "stroke": "scan",
+        "line": 1.6
+      }
+    ]
+  },
+  "placement": {
+    "page": {
+      "x": 11.7,
+      "y": 16,
+      "size": 24.6
+    },
+    "folder": {
+      "x": 13,
+      "y": 17.8,
+      "size": 22
+    }
+  },
+  "glyphs": {
+    "dots": [
+      {
+        "d": "M8.8 12.5L5.2 16.1L1.6 12.5L5.2 8.9zM16.3 12.5L12.7 16.1L9.1 12.5L12.7 8.9zM23.8 12.5L20.2 16.1L16.6 12.5L20.2 8.9z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M7.3 11.2L3.7 14.8L0.1 11.2L3.7 7.6z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M14.8 11.2L11.2 14.8L7.6 11.2L11.2 7.6z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M22.3 11.2L18.7 14.8L15.1 11.2L18.7 7.6z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      }
+    ],
+    "text": [
+      {
+        "d": "M3 5.8h19.5M3 12.5h19.5M3 19.2h11.5",
+        "stroke": "echo",
+        "line": 3.6
+      },
+      {
+        "d": "M1.5 4.500h19.500",
+        "stroke": "mark",
+        "line": 3.6,
+        "motion": "draw"
+      },
+      {
+        "d": "M1.5 11.200h19.500",
+        "stroke": "mark",
+        "line": 3.6,
+        "motion": "draw"
+      },
+      {
+        "d": "M1.5 17.900h11.500",
+        "stroke": "tint",
+        "line": 3.6,
+        "motion": "draw"
+      }
+    ],
+    "pen": [
+      {
+        "d": "M3 4.8h12M3 10.8h6",
+        "stroke": "echo",
+        "line": 3
+      },
+      {
+        "d": "M6 22.3l1.4 -6 8.6 -8.6 4.6 4.6 -8.6 8.6z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1.5 3.500h12",
+        "stroke": "tint",
+        "line": 3,
+        "motion": "draw"
+      },
+      {
+        "d": "M1.5 9.500h6",
+        "stroke": "tint",
+        "line": 3,
+        "motion": "draw"
+      },
+      {
+        "d": "M4.5 21l1.4-6 8.600-8.600 4.600 4.600-8.600 8.600z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M15.800 5.100l2.600-2.600 4.100 4.600-2.100 2.600z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge"
+      }
+    ],
+    "sheet": [
+      {
+        "d": "M3 3.3h17l2.5 2.5V7.8H3zM3 10h5.2v4.8H3zM10.2 10h5.1v4.8H10.2zM17.3 10H22.5v4.8h-5.2zM3 17h5.2v4.8H3zM10.2 17h5.1v4.8H10.2zM17.3 17H22.5v2.3l-2.5 2.5h-2.7z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1.5 2h17l2.500 2.500V6.500H1.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "blink"
+      },
+      {
+        "d": "M1.5 8.700h5.200v4.800H1.500zM8.700 8.700h5.100v4.800H8.700zM15.800 8.700H21v4.800h-5.200z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M1.5 15.700h5.200v4.800H1.500zM8.700 15.700h5.100v4.800H8.700zM15.800 15.700H21v2.300l-2.500 2.500h-2.700z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge-back"
+      }
+    ],
+    "chart": [
+      {
+        "d": "M3.5 18.3V12.8l1.5 -1.5H8.5v7zM10.2 18.3V4.8L11.7 3.3h3.5v15zM16.9 18.3V9.3l1.5 -1.5h3.5V18.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M2.5 21.6h20.4",
+        "stroke": "echo",
+        "line": 2.4
+      },
+      {
+        "d": "M2 17V11.500l1.500-1.500H7v7z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "rise"
+      },
+      {
+        "d": "M8.700 17V3.500L10.200 2h3.500v15z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise"
+      },
+      {
+        "d": "M15.400 17V8l1.500-1.500h3.500V17z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "rise"
+      },
+      {
+        "d": "M1 20.300h20.400",
+        "stroke": "mark",
+        "line": 2.4
+      }
+    ],
+    "ribbon": [
+      {
+        "d": "M3.5 20.8C9.5 18.8 13.5 11.3 13 5.8 12.7 2.8 9 2.8 9.3 5.8 9.8 11.8 14.5 17.8 20 18 24 18.1 23.5 13.8 18.5 13.8 13 13.8 7.5 15.3 4 17.8",
+        "stroke": "echo",
+        "line": 2.8
+      },
+      {
+        "d": "M2 19.500C8 17.500 12 10 11.500 4.500 11.200 1.500 7.500 1.500 7.800 4.500 8.300 10.500 13 16.500 18.500 16.700 22.500 16.800 22 12.500 17 12.500 11.500 12.500 6 14 2.500 16.500",
+        "stroke": "mark",
+        "line": 2.8,
+        "motion": "draw"
+      }
+    ],
+    "picture": [
+      {
+        "d": "M2.5 21.8L10 9.8l5 7.5 2.5 -3.5 6 8zM22.3 6.6L20.4 9.89L16.6 9.89L14.7 6.6L16.6 3.31L20.4 3.31z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1 20.500L8.500 8.500l5 7.500 2.500-3.500 6 8z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise"
+      },
+      {
+        "d": "M20.8 5.3L18.9 8.59L15.1 8.59L13.2 5.3L15.1 2.01L18.9 2.01z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "pulse"
+      }
+    ],
+    "play": [
+      {
+        "d": "M6 2.8L20.3 11.7H6zM6 13.3h14.3L6 22.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M4.500 1.500L18.800 10.400H4.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M4.500 12h14.300L4.500 21z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge-back"
+      }
+    ],
+    "note": [
+      {
+        "d": "M7.5 5.8l14.5 -3V16.3h-3.2V8.5L10.7 10.1V19.3H7.5zM11 19.3L9.05 22.68L5.15 22.68L3.2 19.3L5.15 15.92L9.05 15.92zM22.2 16.3L20.25 19.68L16.35 19.68L14.4 16.3L16.35 12.92L20.25 12.92z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M6 4.500l14.500-3V15h-3.200V7.200L9.200 8.800V18H6z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M9.5 18L7.55 21.38L3.65 21.38L1.7 18L3.65 14.62L7.55 14.62z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M20.7 15L18.75 18.38L14.85 18.38L12.9 15L14.85 11.62L18.75 11.62z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "bounce"
+      }
+    ],
+    "zipper": [
+      {
+        "d": "M5.2 1.8h7.7v2.9H5.2zM5.2 7.8h7.7v2.9H5.2zM12.5 4.8h7.7v2.9H12.5zM12.5 10.8h7.7v2.9H12.5zM9.2 14.8h7l1.8 1.8v5L16.2 23.3h-7L7.4 21.6v-5zM11.2 17.3v3.7h3V17.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M3.700 .5h7.700v2.900H3.700zM3.700 6.500h7.700v2.900H3.700z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back"
+      },
+      {
+        "d": "M11 3.500h7.700v2.900H11zM11 9.500h7.700v2.900H11z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M7.700 13.500h7l1.800 1.800v5L14.700 22h-7L5.900 20.300v-5zM9.700 16v3.700h3V16z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "drop"
+      }
+    ],
+    "code": [
+      {
+        "d": "M9 5.8L4 12.5l5 6.7M16.5 5.8l5 6.7 -5 6.7",
+        "stroke": "echo",
+        "line": 3.2
+      },
+      {
+        "d": "M15 3.8L10.5 21.3",
+        "stroke": "echo",
+        "line": 2.8
+      },
+      {
+        "d": "M7.500 4.500L2.500 11.200l5 6.700",
+        "stroke": "mark",
+        "line": 3.2,
+        "motion": "nudge-back"
+      },
+      {
+        "d": "M13.500 2.500L9 20",
+        "stroke": "tint",
+        "line": 2.8,
+        "motion": "blink"
+      },
+      {
+        "d": "M15 4.500l5 6.700-5 6.700",
+        "stroke": "mark",
+        "line": 3.2,
+        "motion": "nudge"
+      }
+    ],
+    "braces": [
+      {
+        "d": "M10 3.8H8.3L6.5 5.6V9.8L3.5 12.5l3 2.7v4.2l1.8 1.8h1.7M15.5 3.8h1.7l1.8 1.8V9.8l3 2.7 -3 2.7v4.2l-1.8 1.8H15.5",
+        "stroke": "echo",
+        "line": 3
+      },
+      {
+        "d": "M15.3 12.5L12.7 15.1L10.1 12.5L12.7 9.9z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M8.500 2.500H6.800L5 4.300V8.500L2 11.200l3 2.700v4.200l1.800 1.800h1.700",
+        "stroke": "mark",
+        "line": 3,
+        "motion": "nudge-back"
+      },
+      {
+        "d": "M13.8 11.2L11.2 13.8L8.6 11.2L11.2 8.6z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "pulse"
+      },
+      {
+        "d": "M14 2.500h1.700l1.800 1.800V8.500l3 2.700-3 2.700v4.200l-1.800 1.800H14",
+        "stroke": "mark",
+        "line": 3,
+        "motion": "nudge"
+      }
+    ],
+    "globe": [
+      {
+        "d": "M12.7 2.5a10 10 0 1 1 0 20a10 10 0 1 1 0 -20z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.2 1.2a10 10 0 1 1 0 20a10 10 0 1 1 0 -20z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M1.200 11.200h20",
+        "stroke": "ink",
+        "line": 1.8
+      },
+      {
+        "d": "M11.200 1.200c5.500 5 5.500 15 0 20-5.500-5-5.500-15 0-20z",
+        "stroke": "ink",
+        "line": 1.8,
+        "motion": "turn"
+      }
+    ],
+    "gear": [
+      {
+        "d": "M19.72 10.88L22.77 10.9L22.77 14.1L19.72 14.12L18.81 16.32L20.95 18.5L18.7 20.75L16.52 18.61L14.32 19.52L14.3 22.57L11.1 22.57L11.08 19.52L8.88 18.61L6.7 20.75L4.45 18.5L6.59 16.32L5.68 14.12L2.63 14.1L2.63 10.9L5.68 10.88L6.59 8.68L4.45 6.5L6.7 4.25L8.88 6.39L11.08 5.48L11.1 2.43L14.3 2.43L14.32 5.48L16.52 6.39L18.7 4.25L20.95 6.5L18.81 8.68z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M18.22 9.58L21.27 9.6L21.27 12.8L18.22 12.82L17.31 15.02L19.45 17.2L17.2 19.45L15.02 17.31L12.82 18.22L12.8 21.27L9.6 21.27L9.58 18.22L7.38 17.31L5.2 19.45L2.95 17.2L5.09 15.02L4.18 12.82L1.13 12.8L1.13 9.6L4.18 9.58L5.09 7.38L2.95 5.2L5.2 2.95L7.38 5.09L9.58 4.18L9.6 1.13L12.8 1.13L12.82 4.18L15.02 5.09L17.2 2.95L19.45 5.2L17.31 7.38z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "spin"
+      },
+      {
+        "d": "M14.71 12.65L12.65 14.71L9.75 14.71L7.69 12.65L7.69 9.75L9.75 7.69L12.65 7.69L14.71 9.75z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "pulse"
+      }
+    ],
+    "window": [
+      {
+        "d": "M2.5 3.8h17.5L22.9 6.7V21.3H5.4L2.5 18.4z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1 2.500h17.500L21.400 5.400V20H3.900L1 17.100z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M3.400 8.500H19v9.100H4.900l-1.500-1.500z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M8.500 9.800l6 3.300-6 3.300z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M3.400 4.600h2.400v2H3.400zM7.200 4.600h2.400v2H7.200z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "blink"
+      }
+    ],
+    "terminal": [
+      {
+        "d": "M4 4.8l7.5 7 -7.5 7",
+        "stroke": "echo",
+        "line": 3.8
+      },
+      {
+        "d": "M12.5 20.1h10.5",
+        "stroke": "echo",
+        "line": 3.6
+      },
+      {
+        "d": "M2.500 3.500l7.500 7-7.500 7",
+        "stroke": "mark",
+        "line": 3.8,
+        "motion": "nudge"
+      },
+      {
+        "d": "M11 18.800h10.500",
+        "stroke": "tint",
+        "line": 3.6,
+        "motion": "blink"
+      }
+    ],
+    "letter": [
+      {
+        "d": "M4 22.3L12.7 4.8 21.4 22.3",
+        "stroke": "echo",
+        "line": 3.6
+      },
+      {
+        "d": "M7 16.1h11.4",
+        "stroke": "echo",
+        "line": 3
+      },
+      {
+        "d": "M2.500 21L11.200 3.500 19.900 21",
+        "stroke": "mark",
+        "line": 3.6,
+        "motion": "draw"
+      },
+      {
+        "d": "M5.500 14.800h11.400",
+        "stroke": "tint",
+        "line": 3,
+        "motion": "draw"
+      }
+    ],
+    "disc": [
+      {
+        "d": "M12.7 2.5a10 10 0 1 1 0 20a10 10 0 1 1 0 -20z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.2 1.2a10 10 0 1 1 0 20a10 10 0 1 1 0 -20z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.200 11.200L4.100 4.100a10 10 0 0 1 7.100-2.900zM11.200 11.200l7.100 7.100a10 10 0 0 1-7.100 2.900z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "spin"
+      },
+      {
+        "d": "M11.2 7.2a4 4 0 1 1 0 8a4 4 0 1 1 0 -8z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.2 9.5a1.7 1.7 0 1 1 0 3.4a1.7 1.7 0 1 1 0 -3.4z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse"
+      }
+    ],
+    "database": [
+      {
+        "d": "M3 5.6L7 2.8h11.4l4 2.8 -4 2.8H7zM3 8.3l4 2.7h11.4l4 -2.7v4.2l-4 2.8H7l-4 -2.8zM3 15.3l4 2.7h11.4l4 -2.7v4.2l-4 2.8H7l-4 -2.8z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1.500 4.300L5.500 1.500h11.400l4 2.800-4 2.800H5.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M1.500 7l4 2.700h11.400l4-2.700v4.200l-4 2.800H5.500l-4-2.800z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M1.500 14l4 2.700h11.400l4-2.700v4.200l-4 2.800H5.500l-4-2.800z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back"
+      }
+    ],
+    "book": [
+      {
+        "d": "M11.9 7.1L2.5 3.8v14.8l9.4 3.7zM13.5 7.1l9.4 -3.3v14.8L13.5 22.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M10.400 5.800L1 2.500v14.800l9.400 3.700z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back"
+      },
+      {
+        "d": "M12 5.800l9.400-3.300v14.800L12 21z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge"
+      },
+      {
+        "d": "M3.500 7.200l4.500 1.600M3.500 11.200l4.500 1.600",
+        "stroke": "ink",
+        "line": 1.6,
+        "motion": "nudge-back"
+      }
+    ],
+    "lock": [
+      {
+        "d": "M7.5 11.8V6.8L10.3 4h4.8L17.9 6.8v5",
+        "stroke": "echo",
+        "line": 3.2
+      },
+      {
+        "d": "M3.5 11.1h18.4v8.8L19.5 22.3H5.9L3.5 19.9z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M6 10.500V5.500L8.800 2.700h4.800L16.400 5.500v5",
+        "stroke": "mark",
+        "line": 3.2,
+        "motion": "lift"
+      },
+      {
+        "d": "M2 9.800h18.400v8.800L18 21H4.400L2 18.600z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.200 11.800l2.300 2.300-1.100 1.600v2.700h-2.400v-2.700l-1.100-1.600z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "blink"
+      }
+    ],
+    "cube": [
+      {
+        "d": "M12.7 2.1l9.2 4.7 -9.2 4.7L3.5 6.8zM3 8.8l8.9 4.5v9.5l-8.9 -4.5zM22.4 8.8L13.5 13.3v9.5l8.9 -4.5z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.200 .8l9.200 4.700-9.200 4.700L2 5.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M1.500 7.500l8.900 4.500v9.500l-8.900-4.500z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge-back"
+      },
+      {
+        "d": "M20.900 7.500L12 12v9.500l8.900-4.500z",
+        "fill": "mid",
+        "stroke": "none",
+        "motion": "nudge"
+      }
+    ],
+    "arrow": [
+      {
+        "d": "M8 3.3h14.5v14.5l-4.5 -4.5 -9 9 -5 -5 9 -9z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M6.500 2h14.500v14.500l-4.500-4.500-9 9-5-5 9-9z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift"
+      }
+    ],
+    "mail": [
+      {
+        "d": "M2.5 5.3h20.4v12.5L19.9 20.8H5.5L2.5 17.8z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1 4h20.400v12.500L18.400 19.500H4L1 16.500z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M1.5 5.500l9.700 7.500 9.700-7.500",
+        "stroke": "ink",
+        "line": 2,
+        "opacity": 0.35
+      },
+      {
+        "d": "M1.500 5.500l9.700 7.500 9.700-7.500",
+        "stroke": "ink",
+        "line": 2,
+        "motion": "draw"
+      }
+    ],
+    "download": [
+      {
+        "d": "M9.7 2.5h6v7h5L12.7 17.3 4.7 9.5h5z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M3.7 15.8v5.3h18V15.8",
+        "stroke": "echo",
+        "line": 2.8
+      },
+      {
+        "d": "M8.200 1.200h6v7h5L11.200 16 3.200 8.200h5z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "drop"
+      },
+      {
+        "d": "M2.200 14.500v5.300h18V14.500",
+        "stroke": "tint",
+        "line": 2.8
+      }
+    ],
+    "screen": [
+      {
+        "d": "M2.5 3.3h18.5l2 2v11.5H4.5l-2 -2zM10.2 18.3h5v2h3.5v2.2H6.7V20.3h3.5z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M1 2h18.500l2 2v11.500H3l-2-2z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M3.400 4.400h15.700v8.700H3.400z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M8.700 17h5v2h3.500v2.200H5.200V19h3.500z",
+        "fill": "tint",
+        "stroke": "none"
+      },
+      {
+        "d": "M5 11l3.500-3.500 3 2.500 5.500-4",
+        "stroke": "tint",
+        "line": 2.2,
+        "motion": "draw"
+      }
+    ],
+    "branch": [
+      {
+        "d": "M6.5 7.3v11M18.9 8.3v1.5L16 12.8H9.5L6.5 15.8",
+        "stroke": "echo",
+        "line": 3.2
+      },
+      {
+        "d": "M10.3 5.7L8.4 8.99L4.6 8.99L2.7 5.7L4.6 2.41L8.4 2.41zM22.7 6.2L20.8 9.49L17 9.49L15.1 6.2L17 2.91L20.8 2.91zM10.3 19.3L8.4 22.59L4.6 22.59L2.7 19.3L4.6 16.01L8.4 16.01z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M5 6v11M17.400 7v1.500L14.500 11.500H8L5 14.500",
+        "stroke": "tint",
+        "line": 3.2,
+        "motion": "draw"
+      },
+      {
+        "d": "M8.8 4.4L6.9 7.69L3.1 7.69L1.2 4.4L3.1 1.11L6.9 1.11z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse"
+      },
+      {
+        "d": "M21.2 4.9L19.3 8.19L15.5 8.19L13.6 4.9L15.5 1.61L19.3 1.61z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse"
+      },
+      {
+        "d": "M8.8 18L6.9 21.29L3.1 21.29L1.2 18L3.1 14.71L6.9 14.71z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse"
+      }
+    ],
+    "gamepad": [
+      {
+        "d": "M6.5 5.8h12.4l3 2.5L23.5 18.8l-2 2h-2L16 16.3H9.4L6 20.8h-2l-2 -2L3.5 8.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M5 4.500h12.400l3 2.500L22 17.500l-2 2h-2L14.500 15H7.900L4.500 19.500h-2l-2-2L2 7z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse"
+      },
+      {
+        "d": "M7 6.500v6M4 9.500h6",
+        "stroke": "ink",
+        "line": 2.1,
+        "motion": "blink"
+      },
+      {
+        "d": "M18 9.5L15.8 11.7L13.6 9.5L15.8 7.3z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "blink"
+      }
+    ],
+    "cloud": [
+      {
+        "d": "M5.8 20.3L2.5 17V13.6L5.5 10.6h2V7.5L11 4h3.8L18 7.2V9.3h1.7L22.5 12.1v5L19.3 20.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M4.300 19L1 15.700V12.300L4 9.300h2V6.200L9.500 2.700h3.800L16.500 5.900V8h1.700L21 10.800v5L17.800 19z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M5 15.300h8.500",
+        "stroke": "tint",
+        "line": 2,
+        "motion": "nudge"
+      }
+    ],
+    "person": [
+      {
+        "d": "M17.03 9.8L12.7 12.3L8.37 9.8L8.37 4.8L12.7 2.3L17.03 4.8zM3 22.3v-4.5L7 13.8h11.4l4 4V22.3z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M15.53 8.5L11.2 11L6.87 8.5L6.87 3.5L11.2 1L15.53 3.5z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M1.500 21v-4.500L5.500 12.500h11.400l4 4V21z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise"
+      }
+    ],
+    "flask": [
+      {
+        "d": "M8.5 2.5h8.4v3H15.7v4.6L22.5 19.8 20.3 22.3H5.1L2.9 19.8 9.7 10.1V5.5H8.5z",
+        "fill": "echo",
+        "stroke": "none"
+      },
+      {
+        "d": "M7 1.200h8.400v3H14.200v4.600L21 18.500 18.800 21H3.600L1.400 18.500 8.200 8.800V4.200H7z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M6.800 13.800h8.800l3 4.500-1.100 1.200H4.900l-1.100-1.200z",
+        "fill": "mid",
+        "stroke": "none"
+      },
+      {
+        "d": "M10 17L9.15 18.47L7.45 18.47L6.6 17L7.45 15.53L9.15 15.53z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "bounce"
+      },
+      {
+        "d": "M15.1 16.3L14.35 17.6L12.85 17.6L12.1 16.3L12.85 15L14.35 15z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "bounce"
+      }
+    ]
+  },
+  "motion": {
+    "speed": 0.9,
+    "frames": {
+      "open": [
+        {
+          "at": 0
+        },
+        {
+          "at": 6,
+          "opacity": 0.45
+        },
+        {
+          "at": 9
+        },
+        {
+          "at": 25,
+          "tilt": -36
+        },
+        {
+          "at": 30,
+          "tilt": -36,
+          "opacity": 0.6
+        },
+        {
+          "at": 33,
+          "tilt": -36
+        },
+        {
+          "at": 48,
+          "tilt": -36
+        },
+        {
+          "at": 62,
+          "tilt": 4
+        },
+        {
+          "at": 70
+        }
+      ],
+      "swing": [
+        {
+          "at": 0,
+          "rotate": 180,
+          "y": -2,
+          "opacity": 0
+        },
+        {
+          "at": 8,
+          "rotate": 180,
+          "y": 3
+        },
+        {
+          "at": 25,
+          "rotate": 180,
+          "y": 12
+        },
+        {
+          "at": 25.1,
+          "y": -12
+        },
+        {
+          "at": 46
+        },
+        {
+          "at": 52,
+          "opacity": 0.3
+        },
+        {
+          "at": 58
+        }
+      ],
+      "blink": [
+        {
+          "at": 0
+        },
+        {
+          "at": 8,
+          "opacity": 0.25
+        },
+        {
+          "at": 13
+        },
+        {
+          "at": 25,
+          "opacity": 0.55
+        },
+        {
+          "at": 30
+        },
+        {
+          "at": 36,
+          "opacity": 0.2
+        },
+        {
+          "at": 44
+        }
+      ],
+      "nudge": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "x": 2.6
+        },
+        {
+          "at": 34,
+          "x": 2.6
+        },
+        {
+          "at": 44,
+          "x": -0.6
+        },
+        {
+          "at": 52
+        }
+      ],
+      "nudge-back": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "x": -2.6
+        },
+        {
+          "at": 34,
+          "x": -2.6
+        },
+        {
+          "at": 44,
+          "x": 0.6
+        },
+        {
+          "at": 52
+        }
+      ],
+      "lift": [
+        {
+          "at": 0
+        },
+        {
+          "at": 16,
+          "x": 2.2,
+          "y": -2.2
+        },
+        {
+          "at": 34,
+          "x": 2.2,
+          "y": -2.2
+        },
+        {
+          "at": 46,
+          "x": -0.4,
+          "y": 0.4
+        },
+        {
+          "at": 54
+        }
+      ],
+      "bounce": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "y": -2.6
+        },
+        {
+          "at": 32,
+          "y": -2.6
+        },
+        {
+          "at": 42,
+          "y": 0.6
+        },
+        {
+          "at": 50
+        }
+      ],
+      "drop": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "y": -3.5
+        },
+        {
+          "at": 30,
+          "y": 2
+        },
+        {
+          "at": 40,
+          "y": -0.6
+        },
+        {
+          "at": 48
+        }
+      ],
+      "rise": [
+        {
+          "at": 0,
+          "scaleY": 0.1
+        },
+        {
+          "at": 12,
+          "scaleY": 0.55
+        },
+        {
+          "at": 18,
+          "scaleY": 0.5
+        },
+        {
+          "at": 34,
+          "scaleY": 1.1
+        },
+        {
+          "at": 44
+        }
+      ],
+      "pulse": [
+        {
+          "at": 0
+        },
+        {
+          "at": 12,
+          "scaleX": 1.18,
+          "scaleY": 1.18
+        },
+        {
+          "at": 18,
+          "scaleX": 1.12,
+          "scaleY": 1.12,
+          "opacity": 0.6
+        },
+        {
+          "at": 24,
+          "scaleX": 1.18,
+          "scaleY": 1.18
+        },
+        {
+          "at": 42
+        }
+      ],
+      "spin": [
+        {
+          "at": 0
+        },
+        {
+          "at": 24,
+          "rotate": 90
+        },
+        {
+          "at": 30,
+          "rotate": 90
+        },
+        {
+          "at": 54,
+          "rotate": 186
+        },
+        {
+          "at": 62,
+          "rotate": 180
+        }
+      ]
+    }
+  }
+}

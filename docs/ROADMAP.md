@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.13.0
+Version: 1.14.0
 -->
 
 # Omega Explorer roadmap
@@ -85,9 +85,11 @@ plays depends on the codecs WebView2 supports.
   icon theme extensions play too, but always, and without the app's colors.
 - [x] Animated icon packs can be made in batches: icons are data (lines, color, one of 12 movements), a pack is a style of
   about ten lines, and a test checks every icon.
-- [ ] Icon packs loaded from a file: colors, line styles, and drawings and movements of their own.
-- [ ] A pipeline in which several agents each make a different pack: one style guide, one file per agent, the automatic
-  check for every file, and a contact sheet with all packs to pick the best ones.
+- [x] Icon packs as data files: colors, gradients, shapes, drawings and movements of their own.
+- [x] A pipeline in which several agents each make a different pack: one style guide, one file per agent, an automatic check
+  and a contact sheet. First four: Pixel, Origami, Steampunk and Hologram.
+- [ ] Icon packs from a folder next to the settings, without a new build.
+- [ ] Groups, delays and turning points for the parts of an icon, so that figures of several colors can move as one.
 
 ## 6. Motion everywhere
 

@@ -4,7 +4,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.0.1
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -120,7 +120,7 @@ async function drawPicture(id, pack, load) {
     section:not(.moving, .light):nth-of-type(1) figure { width: 70px; } figcaption { opacity: 0.6; }
     .light { --background: 0 0% 98%; --foreground: 0 0% 10%; margin-top: 10px; padding: 8px; background: hsl(var(--background)); }
     section:not(.moving) [data-move] { animation: none !important; }
-    .moving [data-move] { animation-play-state: paused !important; animation-delay: calc(var(--motion-layout) * -6 / var(--pack-speed, 1) * var(--moment)) !important; }
+    .moving [data-move] { animation-play-state: paused !important; animation-delay: calc(var(--motion-layout) * 0.45 * var(--omega-part, 0) - var(--motion-layout) * 6 / var(--pack-speed, 1) * var(--moment)) !important; }
   </style><body>${body}</body></html>`;
 
   fs.mkdirSync(outputFolder, { recursive: true });

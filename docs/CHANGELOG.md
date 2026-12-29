@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.13.0
+Version: 1.14.0
 -->
 
 # Omega Explorer changelog
@@ -32,6 +32,10 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
 - **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
+- **Four new animated icon packs**: Pixel, Origami, Steampunk and Hologram, each with its own shapes, drawings and
+  movements.
+- **Icon packs are data files** (`src/omega/icon-packs/packs/*.json`) with colors, gradients, shapes, drawings and movements.
+  `scripts/icon-packs.mjs` checks them and draws a contact sheet; `docs/ICON_PACKS.md` explains how to make one.
 - **Motion, part 2** (`src/omega/motion`): copied and moved files fly to their folder, which lights up when it is done, and
   deleted files fly into the recycle bin. Files glide to their new place after sorting, filtering, renaming, deleting and
   switching between list and grid. New files light up. Also stacking and linking panes, notifications, progress bars, the
