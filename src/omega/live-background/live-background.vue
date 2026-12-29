@@ -10,107 +10,36 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 2.0.0
 -->
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { useRoute } from 'vue-router';
-import { useEventListener, useMutationObserver } from '@vueuse/core';
+import { computed, onBeforeUnmount, watch } from 'vue';
 import { MediaCrossfade } from '@/components/ui/media-crossfade';
 import { useBackgroundMedia } from '@/modules/home/composables/use-background-media';
 import { useDisplayMedia } from '@/modules/home/composables/use-display-media';
 import { useAppStateStore } from '@/stores/runtime/app-state';
-import { useWorkspacesStore } from '@/stores/storage/workspaces';
 import { createLiveBackgroundMediaTarget } from './media-target';
-import { createRenderer } from './renderer';
-import type { Renderer, RendererOptions } from './renderer';
+import ShaderCanvas from './shader-canvas.vue';
 import { useLiveBackgroundStore } from './store';
 import './glass.css';
 
 const store = useLiveBackgroundStore();
 const appStateStore = useAppStateStore();
-const workspacesStore = useWorkspacesStore();
-const route = useRoute();
-
-const canvasRef = ref<HTMLCanvasElement | null>(null);
-const isDark = ref(document.documentElement.classList.contains('dark'));
-let renderer: Renderer | null = null;
 
 const settings = computed(() => store.settings);
 const isEnabled = computed(() => store.isLoaded && settings.value.enabled);
-const isMedia = computed(() => settings.value.effect === 'media');
+/** Null while the user's own media plays. */
+const shaderEffect = computed(() => (settings.value.effect === 'media' ? null : settings.value.effect));
 const isPaused = computed(() => settings.value.pauseWhenIdle && appStateStore.isUserIdle);
 
 const mediaTarget = createLiveBackgroundMediaTarget();
 const { resolveMediaSelection } = useBackgroundMedia(mediaTarget);
 const { displayUrl, displayType, markMediaUnusable } = useDisplayMedia(() => {
-  return isEnabled.value && isMedia.value
+  return isEnabled.value && !shaderEffect.value
     ? resolveMediaSelection(mediaTarget.getSelection(), mediaTarget.selectionOptions)?.item ?? null
     : null;
 });
-
-const rendererOptions = computed((): RendererOptions | null => {
-  const { effect } = settings.value;
-
-  return effect === 'media'
-    ? null
-    : {
-        effect,
-        colors: settings.value.colors,
-        speed: settings.value.speed,
-        intensity: settings.value.intensity,
-        quality: settings.value.quality,
-        maxFps: settings.value.maxFps,
-        isDark: isDark.value,
-      };
-});
-
-function destroyRenderer() {
-  renderer?.destroy();
-  renderer = null;
-}
-
-// The canvas only exists while a shader effect is on.
-watch(canvasRef, (canvas) => {
-  destroyRenderer();
-
-  if (!canvas || !rendererOptions.value) {
-    return;
-  }
-
-  try {
-    renderer = createRenderer(canvas, rendererOptions.value);
-    renderer.setPlaying(!isPaused.value);
-  }
-  catch (error) {
-    console.error('The live background could not start:', error);
-  }
-});
-
-watch(rendererOptions, (options) => {
-  if (options) {
-    renderer?.setOptions(options);
-  }
-});
-
-watch(isPaused, paused => renderer?.setPlaying(!paused));
-
-watch([() => route.fullPath, () => workspacesStore.currentTab?.path], () => {
-  if (settings.value.reactToNavigation) {
-    renderer?.startPulse();
-  }
-});
-
-useEventListener(window, 'pointermove', (event) => {
-  if (settings.value.reactToMouse) {
-    renderer?.setMouse(event.clientX / window.innerWidth, 1 - event.clientY / window.innerHeight);
-  }
-}, { passive: true });
-
-useMutationObserver(document.documentElement, () => {
-  isDark.value = document.documentElement.classList.contains('dark');
-}, { attributeFilter: ['class'] });
 
 // glass.css makes the panels see-through while these are set.
 watch([isEnabled, () => settings.value.panelOpacity], ([enabled, panelOpacity]) => {
@@ -120,7 +49,6 @@ watch([isEnabled, () => settings.value.panelOpacity], ([enabled, panelOpacity]) 
 }, { immediate: true });
 
 onBeforeUnmount(() => {
-  destroyRenderer();
   document.documentElement.removeAttribute('data-omega-glass');
 });
 </script>
@@ -133,18 +61,18 @@ onBeforeUnmount(() => {
       :style="{ '--live-background-softness': `${settings.softness}px` }"
       aria-hidden="true"
     >
+      <ShaderCanvas
+        v-if="shaderEffect"
+        :effect="shaderEffect"
+        :paused="isPaused"
+      />
       <MediaCrossfade
-        v-if="isMedia"
+        v-else
         :src="displayUrl"
         :type="displayType"
         media-class="live-background__media"
         :paused="isPaused"
         @error="markMediaUnusable"
-      />
-      <canvas
-        v-else
-        ref="canvasRef"
-        class="live-background__canvas"
       />
     </div>
   </Transition>
@@ -159,7 +87,7 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-.live-background__canvas,
+.live-background .shader-canvas,
 .live-background__media {
   display: block;
   width: 100%;

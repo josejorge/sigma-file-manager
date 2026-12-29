@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.3.0
+Version: 1.4.0
 -->
 
 # Omega Explorer roadmap
@@ -38,7 +38,7 @@ Launch at startup and becoming the default file manager need the registry, so th
 **Already in Sigma:** a background layer behind every page (`src/components/ui/infusion`), with images, videos, blur,
 opacity, noise and blend modes. Videos keep playing unless the power saving switches in Settings are on.
 
-**Omega's live background** (`src/omega/live-background`) lies behind all panels: five shader effects or your own media.
+**Omega's live background** (`src/omega/live-background`) lies behind all panels: six shader effects or your own media.
 Its settings are in Settings > UI appearance > Live background.
 
 Custom backgrounds can be JPG, PNG, APNG, GIF, WebP, AVIF, SVG, MP4, M4V, WebM, OGG, OGV, MOV, AVI or MKV files. Whether a MOV, AVI or MKV file
@@ -49,6 +49,7 @@ plays depends on the codecs WebView2 supports.
 - [ ] Make the optional pause cover GIF and animated WebP too. Today it only covers videos.
 - [ ] Clear message when a video's codec is not supported, with an offer to convert it.
 - [x] Live shader backgrounds, such as aurora, particles, nebula, waves and matrix, with colors and speed to adjust.
+- [x] A live home banner instead of the default picture.
 - [x] Panels that let the background show through, with tint and background blur to adjust.
 - [x] Reactions to the mouse and to navigation.
 - [ ] Reactions to file operations.

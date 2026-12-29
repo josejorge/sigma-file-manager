@@ -8,10 +8,10 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 /** Effects drawn by a shader. Each one has a `vec4 effect(vec2 uv, vec2 p)` function below. */
-export const SHADER_EFFECTS = ['aurora', 'nebula', 'particles', 'waves', 'matrix'] as const;
+export const SHADER_EFFECTS = ['aurora', 'nebula', 'particles', 'waves', 'matrix', 'silk'] as const;
 export type ShaderEffect = (typeof SHADER_EFFECTS)[number];
 
 export const VERTEX_SHADER = `#version 300 es
@@ -167,6 +167,36 @@ vec4 effect(vec2 uv, vec2 p) {
     amount += light;
   }
   return vec4(color / max(amount, 0.001), amount * 0.8);
+}`,
+
+  // Liquid folds of shiny fabric. Also the default home page banner.
+  silk: `
+float folds(vec2 q, float t) {
+  // Each step bends the coordinates of the next one, which makes the folds flow into each other.
+  for (int i = 1; i < 5; i++) {
+    float n = float(i);
+    q.x += 0.55 / n * sin(n * 1.7 * q.y + t + n * 0.9);
+    q.y += 0.42 / n * cos(n * 1.4 * q.x - t * 0.8 + n * 1.7);
+  }
+  return sin(q.x * 1.6 + q.y * 1.9);
+}
+
+vec4 effect(vec2 uv, vec2 p) {
+  float t = uTime * 0.16;
+  vec2 q = p * 1.5 + (uMouse - 0.5) * 0.35;
+  float height = folds(q, t);
+  // The slope of the folds decides where the light catches them.
+  vec2 e = vec2(0.012, 0.0);
+  vec2 slope = vec2(folds(q + e, t) - height, folds(q + e.yx, t) - height) / e.x;
+  vec3 normal = normalize(vec3(-slope * 0.42, 1.0));
+  vec3 lamp = normalize(vec3((uMouse - 0.5) * 1.4 + vec2(-0.35, 0.5), 0.85));
+  float diffuse = max(dot(normal, lamp), 0.0);
+  float shine = pow(max(dot(normal, normalize(lamp + vec3(0.0, 0.0, 1.0))), 0.0), 38.0);
+  float rim = pow(1.0 - normal.z, 2.0);
+  vec3 color = palette(0.5 + 0.42 * height + 0.18 * sin(p.x * 1.3 - t)) * (0.12 + 0.95 * diffuse * diffuse);
+  color += palette(0.5 - 0.5 * height) * rim * 0.45;
+  color += vec3(1.0) * shine * (0.35 + uPulse * 0.4);
+  return vec4(color, 1.0);
 }`,
 
   // Falling columns of made-up characters, each a random 4 by 6 dot pattern.

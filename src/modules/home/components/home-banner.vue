@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: home-banner.vue
+Description: Home page banner: a live effect or a chosen picture or video, with a menu to change it.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-30
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -15,6 +24,8 @@ import {
   MoveIcon,
   RotateCcwIcon,
   ImageIcon,
+  CheckIcon,
+  SparklesIcon,
 } from '@lucide/vue';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useBackgroundMedia } from '@/modules/home/composables/use-background-media';
@@ -45,6 +56,8 @@ import { Slider } from '@/components/ui/slider';
 import { MediaCrossfade } from '@/components/ui/media-crossfade';
 import { toast } from '@/components/ui/toaster';
 import { useDropOverlayStore } from '@/stores/runtime/drop-overlay';
+import ShaderCanvas from '@/omega/live-background/shader-canvas.vue';
+import { useLiveBackgroundStore } from '@/omega/live-background/store';
 import { homeBannerStorageKeys } from '../background-storage-keys';
 
 const dropOverlayStore = useDropOverlayStore();
@@ -64,6 +77,9 @@ const {
   displayType,
   markMediaUnusable,
 } = useDisplayMedia(() => currentItem.value);
+
+const liveBackgroundStore = useLiveBackgroundStore();
+const isLiveBanner = computed(() => liveBackgroundStore.settings.liveBanner);
 
 const isDropdownOpen = ref(false);
 const isPositionPopoverOpen = ref(false);
@@ -186,7 +202,14 @@ function preventPopoverClose(event: Event) {
 <template>
   <div class="home-banner">
     <div class="home-banner__media-container">
+      <ShaderCanvas
+        v-if="isLiveBanner"
+        class="home-banner__media"
+        effect="silk"
+        :paused="isPlaybackPaused"
+      />
       <MediaCrossfade
+        v-else
         :src="displayUrl"
         :type="displayType"
         media-class="home-banner__media"
@@ -263,7 +286,19 @@ function preventPopoverClose(event: Event) {
               <ImageIcon :size="16" />
               <span>{{ t('backgroundManager.title') }}</span>
             </DropdownMenuItem>
+            <DropdownMenuItem
+              class="home-banner__menu-item"
+              @click="liveBackgroundStore.update({ liveBanner: !isLiveBanner })"
+            >
+              <SparklesIcon :size="16" />
+              <span>{{ t('omega.liveBackground.liveBanner') }}</span>
+              <CheckIcon
+                v-if="isLiveBanner"
+                :size="16"
+              />
+            </DropdownMenuItem>
             <Popover
+              v-if="!isLiveBanner"
               :open="isPositionPopoverOpen"
               :modal="false"
               @update:open="handlePositionPopoverOpenChange"

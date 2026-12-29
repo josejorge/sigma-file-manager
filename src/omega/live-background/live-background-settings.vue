@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 <script setup lang="ts">
@@ -288,6 +288,10 @@ function setColor(index: number, event: Event) {
     repeating-linear-gradient(0deg, #060812 0 3px, transparent 3px 7px),
     repeating-linear-gradient(90deg, #060812 0 5px, var(--color-a) 5px 8px, #060812 8px 14px, var(--color-b) 14px 17px);
   background-size: auto;
+}
+
+.live-background-settings__effect--silk {
+  background-image: repeating-linear-gradient(115deg, var(--color-a) 0, #060812 22px, var(--color-b) 44px, #060812 62px, var(--color-c) 84px, var(--color-a) 106px);
 }
 
 .live-background-settings__effect--media {

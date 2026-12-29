@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.3.0
+Version: 1.4.0
 -->
 
 # Omega Explorer changelog
@@ -22,6 +22,8 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
 - **Live background** behind the whole app (`src/omega/live-background`): aurora, nebula, stardust, neon waves, digital
   rain, or your own images and videos. Colors, speed, intensity, panel tint, blur, render quality and frame rate are
   adjustable. Effects react to the mouse and to navigation. Pausing when idle is off by default.
+- **Live home banner**: flowing "Liquid silk" in the live background's colors replaces the forest picture as the default.
+  Choosing a picture or video replaces it; the banner's gear menu brings it back. Silk is also a background effect.
 - More background formats: APNG, AVIF, SVG, M4V and OGV.
 
 ### Changed
@@ -32,6 +34,11 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
 
 - Background and banner videos keep playing when the app is idle or minimized. Pausing them is now opt-in, in
   Settings > Appearance.
+
+### Fixed
+
+- Saved paths did not follow a portable copy to another drive letter, because Windows reports the app's folder with a
+  `\\?\` prefix.
 
 ### Removed
 

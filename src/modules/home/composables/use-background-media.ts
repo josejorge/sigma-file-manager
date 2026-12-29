@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-03-11
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { computed } from 'vue';
 import { open } from '@tauri-apps/plugin-dialog';
@@ -27,6 +27,7 @@ import {
 } from '@/data/background-media';
 import type { BackgroundMedia } from '@/data/background-media';
 import { BACKGROUND_EXTENSIONS, BACKGROUND_VIDEO_EXTENSIONS } from '@/omega/media-formats';
+import { useLiveBackgroundStore } from '@/omega/live-background/store';
 import { homeBannerStorageKeys } from '../background-storage-keys';
 import {
   resolveMediaSelectionIndex as resolveSelectionIndex,
@@ -94,6 +95,7 @@ function isVideoExtension(ext: string): boolean {
 export function useBackgroundMedia(target?: BackgroundMediaTarget) {
   const backgroundMediaStore = useBackgroundMediaStore();
   const userSettingsStore = useUserSettingsStore();
+  const liveBackgroundStore = useLiveBackgroundStore();
   const { userSettings } = storeToRefs(userSettingsStore);
   const { customBackgrounds } = storeToRefs(backgroundMediaStore);
   const homeBannerTarget: BackgroundMediaTarget = {
@@ -103,6 +105,8 @@ export function useBackgroundMedia(target?: BackgroundMediaTarget) {
       index: userSettings.value.homeBannerIndex,
     }),
     applySelection: async (selection) => {
+      // A chosen picture takes the place of the live banner.
+      liveBackgroundStore.update({ liveBanner: false });
       await userSettingsStore.set(homeBannerStorageKeys.mediaId, selection.mediaId);
       await userSettingsStore.set(homeBannerStorageKeys.mediaIndex, selection.index);
     },

@@ -8,11 +8,11 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 export const liveBackgroundMessages = {
   title: 'Live background',
-  searchTags: 'live, animated, background, wallpaper, aurora, nebula, particles, waves, matrix, video, gif, glass, transparency, shader, omega',
+  searchTags: 'live, animated, background, wallpaper, aurora, nebula, particles, waves, matrix, silk, banner, video, gif, glass, transparency, shader, omega',
   resetToDefaults: 'Reset to defaults',
   effect: 'Effect',
   effects: {
@@ -21,6 +21,7 @@ export const liveBackgroundMessages = {
     particles: 'Stardust',
     waves: 'Neon waves',
     matrix: 'Digital rain',
+    silk: 'Liquid silk',
     media: 'My media',
   },
   chooseMedia: 'Choose image or video',
@@ -43,6 +44,7 @@ export const liveBackgroundMessages = {
     quality: 'Render quality: {n}%',
     maxFps: 'Frame rate limit: {n} fps',
   },
+  liveBanner: 'Live home banner',
   reactToMouse: 'React to the mouse',
   reactToNavigation: 'Pulse when opening folders and pages',
   pauseWhenIdle: 'Pause when I am idle (saves power)',
