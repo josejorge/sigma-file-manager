@@ -9,10 +9,10 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-05-18
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.1.1
 
 import { convertFileSrc } from '@tauri-apps/api/core';
-import { getIconPackThemeId, ICON_PACKS } from '@/omega/icon-packs/packs';
+import { getIconPackThemeId, getPackFile, ICON_PACKS } from '@/omega/icon-packs/packs';
 import type { ExtensionIconThemeContribution } from '@sigma-file-manager/api';
 import type { InstalledExtension } from '@/types/extension';
 import {
@@ -260,7 +260,7 @@ export function getBuiltinNavigatorIconThemeOptions(
     },
     ...ICON_PACKS.map(pack => ({
       id: getIconPackThemeId(pack),
-      label: translate(`omega.iconPacks.packs.${pack}`),
+      label: `${getPackFile(pack).name} (${translate('omega.iconPacks.animated')})`,
       source: 'builtin' as const,
     })),
   ];

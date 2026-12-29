@@ -1,0 +1,32 @@
+{
+  "name": "Neon",
+  "description": "Bright lines that glow in the dark.",
+  "colors": {
+    "edge": {
+      "base": "icon"
+    },
+    "face": {
+      "base": "background",
+      "mix": "icon",
+      "amount": 16
+    },
+    "back": {
+      "base": "background",
+      "mix": "icon",
+      "amount": 30
+    },
+    "corner": {
+      "base": "icon",
+      "alpha": 45
+    },
+    "mark": {
+      "base": "icon",
+      "mix": "white",
+      "amount": 35
+    }
+  },
+  "line": {
+    "shape": 2
+  },
+  "glow": 2
+}

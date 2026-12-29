@@ -8,14 +8,10 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 export const iconPackMessages = {
-  packs: {
-    neon: 'Neon (animated)',
-    candy: 'Candy (animated)',
-    glass: 'Glass (animated)',
-  },
+  animated: 'animated',
   play: 'Icons move',
   modes: {
     hover: 'Under the mouse',

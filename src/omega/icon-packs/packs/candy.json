@@ -1,0 +1,26 @@
+{
+  "name": "Candy",
+  "description": "Solid and colorful, with white drawings.",
+  "colors": {
+    "edge": {
+      "base": "icon",
+      "alpha": 0
+    },
+    "face": {
+      "base": "icon"
+    },
+    "back": {
+      "base": "icon",
+      "mix": "black",
+      "amount": 28
+    },
+    "corner": {
+      "base": "icon",
+      "mix": "white",
+      "amount": 55
+    },
+    "mark": {
+      "base": "white"
+    }
+  }
+}

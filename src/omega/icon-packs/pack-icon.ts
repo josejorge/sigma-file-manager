@@ -3,96 +3,183 @@
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
 // File: pack-icon.ts
-// Description: Draws the icons of the animated packs. Used wherever the app shows an icon.
+// Description: Draws the icons of the animated packs.
 // Author: Jose-Jorge HERNANDEZ
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 2.0.0
 
-import { h } from 'vue';
-import type { FunctionalComponent } from 'vue';
+import { defineComponent, h, useId } from 'vue';
+import type { Component } from 'vue';
 import { getGlyphParts } from './glyphs';
+import type { GlyphPart } from './glyphs';
 import { resolveIconKind } from './kinds';
 import type { IconTarget, ResolvedIcon } from './kinds';
+import { getColorCss, getPackCss } from './pack-css';
+import { DEFAULT_PLACEMENT, DEFAULT_SHAPES, isGradient, SHAPE_GRID_SIZE } from './pack-format';
+import type { Gradient, PackFile } from './pack-format';
+import { GRID_SIZE } from './glyphs';
+import { getPackFile } from './packs';
 import type { IconPack } from './packs';
 import './icon-packs.css';
 
-type IconProps = { size?: number };
+const FULL_TURN = 360;
 
-const VIEW_BOX = '0 0 48 48';
-const PAGE = 'M13 3h16l11 11v27a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z';
-const PAGE_CORNER = 'M29 3v8a3 3 0 0 0 3 3h8z';
-const FOLDER_BACK = 'M4 12a4 4 0 0 1 4-4h9l5 5h18a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z';
-const FOLDER_FRONT = 'M4 21a3 3 0 0 1 3-3h34a3 3 0 0 1 3 3v16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z';
-/** Where the 24 x 24 drawing goes on the page and on the front of the folder. */
-const PAGE_GLYPH = 'translate(14.500 19) scale(.83)';
-const FOLDER_GLYPH = 'translate(15 20.500) scale(.75)';
+function getHue({ kind }: ResolvedIcon, { tone }: PackFile) {
+  const hues = tone?.hues;
 
-function drawGlyph({ kind }: ResolvedIcon, transform: string) {
-  if (!kind.glyph) {
-    return null;
+  if (kind.hue === null) {
+    return tone?.usesAccent === false && hues ? hues[0] : null;
   }
 
-  return h('g', { transform }, getGlyphParts(kind.glyph).map((part, index) => h('path', {
-    d: part.d,
-    class: [
-      'omega-pack-icon__glyph',
-      part.isFilled && 'omega-pack-icon__glyph--filled',
-      part.motion && `omega-pack-icon__glyph--${part.motion}`,
-    ],
-    // Makes every line 1 long, so that all are drawn at the same speed.
-    pathLength: part.motion === 'draw' ? 1 : undefined,
-    style: { '--omega-part': index },
+  const wanted = kind.hue;
+
+  /** Around the color wheel, so 350 and 10 are close. */
+  function getDistance(hue: number) {
+    const distance = Math.abs(hue - wanted) % FULL_TURN;
+    return Math.min(distance, FULL_TURN - distance);
+  }
+
+  return hues ? hues.reduce((best, hue) => (getDistance(hue) < getDistance(best) ? hue : best)) : wanted;
+}
+
+function drawGradient(id: string, { angle, stops }: Gradient) {
+  const middle = SHAPE_GRID_SIZE / 2;
+  const x = Math.cos(angle * Math.PI / 180) * middle;
+  const y = Math.sin(angle * Math.PI / 180) * middle;
+
+  return h('linearGradient', {
+    id,
+    // Relative to the icon instead of the part, because a straight line has no height to fill.
+    gradientUnits: 'userSpaceOnUse',
+    x1: middle - x,
+    y1: middle - y,
+    x2: middle + x,
+    y2: middle + y,
+  }, stops.map((stop, index) => h('stop', {
+    offset: index / (stops.length - 1),
+    style: { 'stop-color': getColorCss(stop) },
   })));
 }
 
-function createIcon(pack: IconPack, icon: ResolvedIcon) {
-  const packIcon: FunctionalComponent<IconProps> = ({ size }) => h('svg', {
-    'viewBox': VIEW_BOX,
-    'width': size,
-    'height': size,
-    'aria-hidden': true,
-    'class': ['omega-pack-icon', `omega-pack-icon--${pack}`],
-    'style': icon.kind.hue === null ? undefined : { '--omega-icon-color': `oklch(72% 0.17 ${icon.kind.hue})` },
-    'data-omega-icon': icon.id,
-  }, icon.isFolder
-    ? [
-        h('path', {
-          class: 'omega-pack-icon__back',
-          d: FOLDER_BACK,
-        }),
-        h('g', { class: 'omega-pack-icon__front' }, [
-          h('path', {
-            class: 'omega-pack-icon__face',
-            d: FOLDER_FRONT,
-          }),
-          drawGlyph(icon, FOLDER_GLYPH),
-        ]),
-      ]
-    : [
-        h('path', {
-          class: 'omega-pack-icon__face',
-          d: PAGE,
-        }),
-        h('path', {
-          class: 'omega-pack-icon__corner',
-          d: PAGE_CORNER,
-        }),
-        drawGlyph(icon, PAGE_GLYPH),
-      ]);
+function createIcon(packId: IconPack, icon: ResolvedIcon) {
+  const pack = getPackFile(packId);
+  const hue = getHue(icon, pack);
+  const shapes = {
+    ...DEFAULT_SHAPES,
+    ...pack.shapes,
+  };
+  const placement = {
+    ...DEFAULT_PLACEMENT,
+    ...pack.placement,
+  };
+  const gradients = Object.entries(pack.colors).flatMap(([name, color]) => (
+    isGradient(color)
+      ? [{
+          name,
+          color,
+        }]
+      : []
+  ));
+  const glyph = icon.kind.glyph && (pack.glyphs?.[icon.kind.glyph] ?? getGlyphParts(icon.kind.glyph));
 
-  packIcon.props = { size: Number };
-  return packIcon;
+  function draw(uid: string, size: number | undefined) {
+    function getPaint(name: string) {
+      if (name === 'none') {
+        return name;
+      }
+
+      return gradients.some(gradient => gradient.name === name) ? `url(#${uid}-${name})` : `var(--paint-${name})`;
+    }
+
+    function drawParts(parts: GlyphPart[], stroke: string, lineName: string) {
+      return parts.map((part, index) => h('path', {
+        'd': part.d,
+        'data-move': part.motion,
+        // Makes every line 1 long, so that all are drawn at the same speed.
+        'pathLength': part.motion === 'draw' ? 1 : undefined,
+        'style': {
+          '--omega-part': index,
+          'fill': getPaint(part.fill ?? (part.isFilled ? stroke : 'none')),
+          'stroke': getPaint(part.stroke ?? stroke),
+          'stroke-width': part.line ?? `var(--line-${lineName})`,
+          // Not `opacity`, which movements change.
+          'fill-opacity': part.opacity,
+          'stroke-opacity': part.opacity,
+        },
+      }));
+    }
+
+    function drawGlyph({ x, y, size: glyphSize }: typeof placement.page) {
+      return glyph && h('g', {
+        transform: `translate(${x} ${y}) scale(${glyphSize / GRID_SIZE})`,
+      }, drawParts(glyph, 'mark', 'glyph'));
+    }
+
+    return h('svg', {
+      'viewBox': `0 0 ${SHAPE_GRID_SIZE} ${SHAPE_GRID_SIZE}`,
+      'width': size,
+      'height': size,
+      'aria-hidden': true,
+      'class': ['omega-pack-icon', `omega-pack-icon--${packId}`],
+      'style': hue === null ? undefined : { '--color': `oklch(var(--tone) ${hue})` },
+      'data-omega-icon': icon.id,
+    }, [
+      gradients.length > 0 && h('defs', gradients.map(({ name, color }) => drawGradient(`${uid}-${name}`, color))),
+      ...icon.isFolder
+        ? [
+            ...drawParts(shapes.folderBack, 'edge', 'shape'),
+            h('g', { 'data-move': 'open' }, [
+              ...drawParts(shapes.folderFront, 'edge', 'shape'),
+              drawGlyph(placement.folder),
+            ]),
+          ]
+        : [
+            ...drawParts(shapes.page, 'edge', 'shape'),
+            drawGlyph(placement.page),
+          ],
+    ]);
+  }
+
+  return defineComponent({
+    name: 'PackIcon',
+    props: {
+      size: {
+        type: Number,
+        default: undefined,
+      },
+    },
+    setup(props) {
+      // Gradients are found by id, and the same icon can be on the page many times.
+      const uid = `omega-icon-${useId()}`;
+      return () => draw(uid, props.size);
+    },
+  });
 }
 
-const icons = new Map<string, FunctionalComponent<IconProps>>();
+const icons = new Map<string, Component>();
+const styledPacks = new Set<IconPack>();
+
+/** Adds the styles of a pack when it is first used. */
+function addPackStyle(pack: IconPack) {
+  if (styledPacks.has(pack) || typeof document === 'undefined') {
+    return;
+  }
+
+  styledPacks.add(pack);
+  const style = document.createElement('style');
+  style.dataset.omegaIconPack = pack;
+  style.textContent = getPackCss(pack, getPackFile(pack));
+  document.head.append(style);
+}
 
 /** Always returns the same component for the same icon, so that Vue keeps it while a list scrolls. */
 export function getPackIcon(pack: IconPack, target: IconTarget) {
   const icon = resolveIconKind(target);
   const key = `${pack}/${icon.isFolder}/${icon.id}`;
   let component = icons.get(key);
+  addPackStyle(pack);
 
   if (!component) {
     component = createIcon(pack, icon);

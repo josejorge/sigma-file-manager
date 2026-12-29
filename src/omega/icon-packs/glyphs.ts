@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 /** Each has its own animation in icon-packs.css. New icons pick from these. */
 export const GLYPH_MOTIONS = [
@@ -21,6 +21,12 @@ export type GlyphPart = {
   d: string;
   motion?: GlyphMotion;
   isFilled?: boolean;
+  /** Names of colors in the pack, or `none`. Left out, a drawing has colored lines and no filling. */
+  fill?: string;
+  stroke?: string;
+  /** The width of the line, instead of the one of the pack. */
+  line?: number;
+  opacity?: number;
 };
 
 export const GRID_SIZE = 24;

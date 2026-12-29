@@ -1,0 +1,32 @@
+{
+  "name": "Glass",
+  "description": "See-through, with colored drawings.",
+  "colors": {
+    "edge": {
+      "base": "foreground",
+      "alpha": 38
+    },
+    "face": {
+      "base": "icon",
+      "mix": "foreground",
+      "amount": 50,
+      "alpha": 34
+    },
+    "back": {
+      "base": "icon",
+      "alpha": 62
+    },
+    "corner": {
+      "base": "foreground",
+      "alpha": 30
+    },
+    "mark": {
+      "base": "icon",
+      "mix": "foreground",
+      "amount": 30
+    }
+  },
+  "line": {
+    "shape": 1.1
+  }
+}

@@ -3,17 +3,36 @@
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
 // File: packs.ts
-// Description: The animated icon packs. A pack is a style in icon-packs.css, all packs share the same icons.
+// Description: All animated icon packs: every file in the packs folder is one.
 // Author: Jose-Jorge HERNANDEZ
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 2.0.0
 
-export const ICON_PACKS = ['neon', 'candy', 'glass'] as const;
-export type IconPack = (typeof ICON_PACKS)[number];
+import type { PackFile } from './pack-format';
+
+/** The name of the file without its ending. */
+export type IconPack = string;
 
 const THEME_ID_PREFIX = 'builtin:omega-';
+
+const files = import.meta.glob<PackFile>('./packs/*.json', {
+  eager: true,
+  import: 'default',
+});
+
+/** Checked by the tests, so the app doesn't check them again. */
+const packs = new Map(Object.entries(files).map(([path, pack]) => [
+  path.replace(/^.*\/|\.json$/g, ''),
+  pack,
+]));
+
+export const ICON_PACKS: IconPack[] = [...packs.keys()];
+
+export function getPackFile(pack: IconPack): PackFile {
+  return packs.get(pack)!;
+}
 
 /** The value saved in Sigma's icon theme settings. */
 export function getIconPackThemeId(pack: IconPack) {

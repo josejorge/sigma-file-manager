@@ -1,150 +1,89 @@
 /*
  * File: icon-packs.css
- * Description: The styles of the animated icon packs, and the movements they share.
+ * Description: The movements that all animated icon packs share.
  * Author: Jose-Jorge HERNANDEZ
  * Company: Parlee Conseiller, Inc.
  * Date: 2026-12-29
  * Last edit date: 2026-12-29
- * Version: 1.0.0
+ * Version: 2.0.0
  */
 
-/* Every style only needs these colors: --face, --edge, --back, --corner and --mark. */
+/* The colors and lines of each pack come from its file in the packs folder, see pack-css.ts. */
 .omega-pack-icon {
-  --color: var(--omega-icon-color, hsl(var(--primary)));
+  --color: hsl(var(--primary));
 
   overflow: visible;
   flex-shrink: 0;
 }
 
-/* The app gives icons a color or line of their own. These drawings bring theirs. */
-.omega-pack-icon path {
-  fill: none;
-  stroke: var(--edge);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: var(--line, 1.6);
-}
-
-.omega-pack-icon .omega-pack-icon__face {
-  fill: var(--face);
-}
-
-.omega-pack-icon .omega-pack-icon__back {
-  fill: var(--back);
-}
-
-.omega-pack-icon .omega-pack-icon__corner {
-  fill: var(--corner);
-}
-
-.omega-pack-icon .omega-pack-icon__glyph {
-  stroke: var(--mark);
-  stroke-width: 2.6;
+.omega-pack-icon [data-move] {
+  /* The parts of a drawing follow each other. */
+  animation: var(--move, none) calc(var(--motion-layout) * 6 / var(--pack-speed, 1)) var(--pack-ease, var(--motion-ease)) calc(var(--motion-layout) * 0.45 * var(--omega-part, 0)) infinite backwards;
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.omega-pack-icon .omega-pack-icon__glyph--filled {
-  fill: var(--mark);
-}
-
-.omega-pack-icon__front {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-}
-
-/* Bright lines that glow in the dark. */
-.omega-pack-icon--neon {
-  --edge: var(--color);
-  --face: color-mix(in oklab, var(--color) 16%, hsl(var(--background)));
-  --back: color-mix(in oklab, var(--color) 30%, hsl(var(--background)));
-  --corner: color-mix(in oklab, var(--color) 45%, transparent);
-  --mark: color-mix(in oklab, var(--color), white 35%);
-  --line: 2;
-
-  filter: drop-shadow(0 0 2px color-mix(in srgb, var(--color) 65%, transparent));
-}
-
-/* Solid and colorful, with white drawings. */
-.omega-pack-icon--candy {
-  --edge: transparent;
-  --face: var(--color);
-  --back: color-mix(in oklab, var(--color), black 28%);
-  --corner: color-mix(in oklab, var(--color), white 55%);
-  --mark: white;
-}
-
-/* See-through, with colored drawings. */
-.omega-pack-icon--glass {
-  --edge: hsl(var(--foreground) / 38%);
-  --face: color-mix(in oklab, var(--color) 24%, hsl(var(--foreground) / 14%));
-  --back: color-mix(in oklab, var(--color) 62%, transparent);
-  --corner: hsl(var(--foreground) / 30%);
-  --mark: color-mix(in oklab, var(--color), hsl(var(--foreground)) 30%);
-  --line: 1.1;
-}
-
 /*
- * Movements. They play while something with the icon is under the mouse, or all the time, as chosen
- * in the settings: the rule below gives the movements their names, and without a name nothing moves.
- * Each rests in its second half, so repeating never looks hectic.
+ * They play while something with the icon is under the mouse, or all the time, as chosen in the
+ * settings: the rule below gives the movements their names, and without a name nothing moves.
+ * Each rests in its second half, so repeating never looks hectic. A pack can bring its own.
  */
 
 :root:not([data-animations="none"], [data-omega-icons="off"]) :is(button, a, [role="menuitem"], .file-browser-list-view__entry, .file-browser-grid-card, .tree-view-node__row, .quick-access-panel__item, .omega-icon-demo):hover .omega-pack-icon,
 :root[data-omega-icons="always"]:not([data-animations="none"]) .omega-pack-icon {
-  --play-open: omega-icon-open;
   --play-draw: omega-icon-draw;
-  --play-drop: omega-icon-drop;
-  --play-rise: omega-icon-rise;
-  --play-lift: omega-icon-lift;
-  --play-nudge: omega-icon-nudge;
-  --play-nudge-back: omega-icon-nudge-back;
-  --play-bounce: omega-icon-bounce;
-  --play-pulse: omega-icon-pulse;
-  --play-blink: omega-icon-blink;
-  --play-spin: omega-icon-spin;
-  --play-turn: omega-icon-turn;
-  --play-swing: omega-icon-swing;
+  --play-open: var(--own-open, omega-icon-open);
+  --play-drop: var(--own-drop, omega-icon-drop);
+  --play-rise: var(--own-rise, omega-icon-rise);
+  --play-lift: var(--own-lift, omega-icon-lift);
+  --play-nudge: var(--own-nudge, omega-icon-nudge);
+  --play-nudge-back: var(--own-nudge-back, omega-icon-nudge-back);
+  --play-bounce: var(--own-bounce, omega-icon-bounce);
+  --play-pulse: var(--own-pulse, omega-icon-pulse);
+  --play-blink: var(--own-blink, omega-icon-blink);
+  --play-spin: var(--own-spin, omega-icon-spin);
+  --play-turn: var(--own-turn, omega-icon-turn);
+  --play-swing: var(--own-swing, omega-icon-swing);
 }
 
-.omega-pack-icon :is(.omega-pack-icon__glyph, .omega-pack-icon__front) {
-  /* The parts of a drawing follow each other. */
-  animation: var(--move, none) calc(var(--motion-layout) * 6) var(--motion-ease) calc(var(--motion-layout) * 0.45 * var(--omega-part, 0)) infinite backwards;
-}
+.omega-pack-icon [data-move="open"] {
+  --move: var(--play-open, none);
 
-.omega-pack-icon .omega-pack-icon__front { --move: var(--play-open, none); }
+  transform-origin: 50% 100%;
+}
 
 /* Lines are 1 long, see pack-icon.ts. The extra length hides the round end of a line not drawn yet. */
-.omega-pack-icon .omega-pack-icon__glyph--draw {
+.omega-pack-icon [data-move="draw"] {
   --move: var(--play-draw, none);
 
   stroke-dasharray: 1.2;
 }
 
-.omega-pack-icon .omega-pack-icon__glyph--drop { --move: var(--play-drop, none); }
-
-.omega-pack-icon .omega-pack-icon__glyph--rise { --move: var(--play-rise, none);
+.omega-pack-icon [data-move="rise"] {
+  --move: var(--play-rise, none);
 
   transform-origin: bottom;
 }
 
-.omega-pack-icon .omega-pack-icon__glyph--lift { --move: var(--play-lift, none); }
+.omega-pack-icon [data-move="drop"] { --move: var(--play-drop, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--nudge { --move: var(--play-nudge, none); }
+.omega-pack-icon [data-move="lift"] { --move: var(--play-lift, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--nudge-back { --move: var(--play-nudge-back, none); }
+.omega-pack-icon [data-move="nudge"] { --move: var(--play-nudge, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--bounce { --move: var(--play-bounce, none); }
+.omega-pack-icon [data-move="nudge-back"] { --move: var(--play-nudge-back, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--pulse { --move: var(--play-pulse, none); }
+.omega-pack-icon [data-move="bounce"] { --move: var(--play-bounce, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--blink { --move: var(--play-blink, none); }
+.omega-pack-icon [data-move="pulse"] { --move: var(--play-pulse, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--spin { --move: var(--play-spin, none); }
+.omega-pack-icon [data-move="blink"] { --move: var(--play-blink, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--turn { --move: var(--play-turn, none); }
+.omega-pack-icon [data-move="spin"] { --move: var(--play-spin, none); }
 
-.omega-pack-icon .omega-pack-icon__glyph--swing { --move: var(--play-swing, none); }
+.omega-pack-icon [data-move="turn"] { --move: var(--play-turn, none); }
+
+.omega-pack-icon [data-move="swing"] { --move: var(--play-swing, none); }
 
 @keyframes omega-icon-open {
   25%, 45% { transform: perspective(90px) rotateX(-32deg); }
