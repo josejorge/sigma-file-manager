@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-file-browser-selection.ts
+// Description: The selected files of a pane and what can be done with them.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2025-12-27
+// Last edit date: 2026-12-29
+// Version: 1.1.0
 
 import {
   computed, ref, markRaw, nextTick, watch, type Ref,
@@ -913,8 +922,10 @@ export function useFileBrowserSelection(
       return true;
     }
 
+    // An item of another folder, such as one in a parent column, is checked by the file system instead.
+    const isInOpenFolder = arePathsEquivalent(getParentDirectory(entry.path), currentPathRef.value);
     const conflictError = getRenameConflictError(
-      entriesRef.value.map(directoryEntry => directoryEntry.name),
+      isInOpenFolder ? entriesRef.value.map(directoryEntry => directoryEntry.name) : [],
       entry.name,
       trimmedName,
       currentPathRef.value,

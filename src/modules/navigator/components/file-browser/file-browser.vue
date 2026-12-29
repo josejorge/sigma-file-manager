@@ -9,7 +9,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2025-12-27
 Last edit date: 2026-12-29
-Version: 1.1.1
+Version: 1.1.2
 -->
 
 <script setup lang="ts">
@@ -227,6 +227,8 @@ provideFileBrowserContext({
   error: fb.error,
   selectedEntries: fb.selectedEntries,
   isEntrySelected: fb.isEntrySelected,
+  setSelection: fb.setSelection,
+  dropEntries: fb.dropEntries,
   isEntryDimmed: entry => props.isEntryDimmed?.(entry) ?? false,
   contextMenu: fb.contextMenu,
   getImageThumbnail: fb.getImageThumbnail,

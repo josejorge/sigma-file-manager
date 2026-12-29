@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.1
+Version: 1.2.0
 -->
 
 <script setup lang="ts">
@@ -23,6 +23,7 @@ import FolderPicture from '@/omega/panes/folder-picture.vue';
 import { useEntryMotion } from '@/omega/motion/use-entry-motion';
 import { useFolderTransition } from '@/omega/theme-studio/use-folder-transition';
 import type { DirEntry } from '@/types/dir-entry';
+import { arePathsEquivalent } from '@/utils/file-operation-paths';
 import { getParentPath } from '@/utils/normalize-path';
 import { fitColumns, getColumnPaths } from './column-paths';
 import MillerColumn from './miller-column.vue';
@@ -73,10 +74,30 @@ const peekWidth = computed(() => (
     : 0
 ));
 
-const selectedFolder = computed(() => {
-  const [entry, ...others] = ctx.selectedEntries.value;
+/** What the peek column shows now. */
+const shownPeek = ref<string | null>(null);
 
-  return peekWidth.value > 0 && entry?.is_dir && !entry.trash_metadata && others.length === 0
+function isInFolder(entry: DirEntry, folder: string) {
+  return arePathsEquivalent(getParentPath(entry.path) ?? '', folder);
+}
+
+const selectedFolder = computed(() => {
+  const selected = ctx.selectedEntries.value;
+  const [entry] = selected;
+  const shown = shownPeek.value;
+
+  if (peekWidth.value <= 0 || !entry) {
+    return null;
+  }
+
+  // Selecting something inside the peek column must not close it.
+  if (shown && selected.every(item => isInFolder(item, shown))) {
+    return shown;
+  }
+
+  // Folders that are selected in a parent column are not part of the open folder.
+  return selected.length === 1 && entry.is_dir && !entry.trash_metadata
+    && ctx.entries.value.some(item => item.path === entry.path)
     ? entry.path
     : null;
 });
@@ -85,6 +106,10 @@ const settledFolder = refDebounced(selectedFolder, PEEK_DELAY_MS);
 const peekPath = computed(() => (
   selectedFolder.value === settledFolder.value ? selectedFolder.value : null
 ));
+
+watch(peekPath, (path) => {
+  shownPeek.value = path;
+}, { flush: 'sync' });
 
 const columnFit = computed(() => fitColumns(
   spareWidth.value - peekWidth.value, store.settings.columnWidth, columnPaths.value.length,

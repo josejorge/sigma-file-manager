@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.14.0
+Version: 1.15.0
 -->
 
 # Omega Explorer changelog
@@ -32,6 +32,13 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
 - **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
+- **Miller columns do more than open folders**: select with Ctrl and Shift, right-click for the full menu, and drag files out
+  of and into every column, also between the two panes.
+- **Dropping on the empty space of a column** puts the files in the folder of that column, which lights up.
+- **Fixed:** selecting something in the peek column closed it, and renaming an item of another folder was refused when the open
+  folder had that name.
+- **Four more animated icon packs**: Art Deco, Executive, Circuit and Jewel.
+- Parts of an icon can move together (`step`) and around a hinge (`origin`).
 - **Four new animated icon packs**: Pixel, Origami, Steampunk and Hologram, each with its own shapes, drawings and
   movements.
 - **Icon packs are data files** (`src/omega/icon-packs/packs/*.json`) with colors, gradients, shapes, drawings and movements.

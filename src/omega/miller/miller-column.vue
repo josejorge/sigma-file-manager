@@ -5,23 +5,27 @@ Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
 <!--
 File: miller-column.vue
-Description: One column: a folder's items, with a highlight that slides to the item on the current path.
+Description: One column: a folder's items, which can be opened, selected and dragged, with a highlight on the path.
 Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 2.1.0
+Version: 3.0.0
 -->
 
 <script setup lang="ts">
 import {
-  computed, nextTick, onBeforeUnmount, onMounted, ref, watch,
+  computed, nextTick, ref, toRef, watch,
 } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChevronRightIcon } from '@lucide/vue';
 import { useElementSize, watchDebounced } from '@vueuse/core';
-import { registerDropContainer, unregisterDropContainer } from '@/composables/use-drop-target-registry';
+import { ContextMenu, ContextMenuTrigger } from '@/components/ui/context-menu';
+import { useFileBrowserContext } from '@/modules/navigator/components/file-browser/composables/use-file-browser-context';
+import { useFileBrowserDrag } from '@/modules/navigator/components/file-browser/composables/use-file-browser-drag';
+import FileBrowserContextMenu from '@/modules/navigator/components/file-browser/file-browser-context-menu.vue';
 import FileBrowserEntryIcon from '@/modules/navigator/components/file-browser/file-browser-entry-icon.vue';
+import { createBackgroundContextMenuState } from '@/modules/navigator/components/file-browser/utils/file-browser-background-context-menu';
 import { formatShortAge } from '@/omega/file-views/details';
 import EntryDetails from '@/omega/file-views/entry-details.vue';
 import EntryVisual from '@/omega/file-views/entry-visual.vue';
@@ -29,10 +33,12 @@ import { getItemsInView, layoutColumn } from '@/omega/file-views/row-layout';
 import { useFileViewsStore } from '@/omega/file-views/store';
 import { playFileEntrance } from '@/omega/motion/file-entrance';
 import { getAgeGroup } from '@/omega/panes/age-group';
+import { useClipboardStore } from '@/stores/runtime/clipboard';
 import { useItemCountsStore } from '@/stores/runtime/item-counts';
 import type { DirEntry } from '@/types/dir-entry';
 import { normalizePathForComparison } from '@/utils/file-operation-paths';
 import { getPathDisplayName } from '@/utils/normalize-path';
+import { getClickedSelection } from './column-selection';
 import { useFolderEntries } from './use-folder-entries';
 
 /** Drawn above and below what is in view, so quick scrolling shows no gaps. */
@@ -53,6 +59,9 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 const fileViewsStore = useFileViewsStore();
 const itemCountsStore = useItemCountsStore();
+const clipboardStore = useClipboardStore();
+/** The pane around this column. They share one selection, so its menus, shortcuts and dialogs work here too. */
+const ctx = useFileBrowserContext();
 const { entries, isLoaded, hasError } = useFolderEntries(props.path);
 
 const columnRef = ref<HTMLElement | null>(null);
@@ -126,28 +135,86 @@ watch(isLoaded, async () => {
   playFileEntrance(listRef.value, '.miller-column__row');
 });
 
-// Lets the user drop files on the folders in this column.
-let dropContainerId: number | null = null;
-
-onMounted(() => {
-  dropContainerId = registerDropContainer({
-    componentRef: columnRef,
-    entriesContainerRef: listRef,
-  });
+/** Files can be dragged out of this column, and dropped on its folders or its empty space. */
+const {
+  isDragging,
+  isCrossPaneTarget: isDropTarget,
+  handleDragMouseDown,
+} = useFileBrowserDrag({
+  selectedEntries: ctx.selectedEntries,
+  currentPath: toRef(props, 'path'),
+  componentRef: columnRef,
+  entriesContainerRef: listRef,
+  isEntrySelected: ctx.isEntrySelected,
+  replaceSelection: entry => ctx.setSelection([entry]),
+  onDrop: ctx.dropEntries,
+  fallbackDropHandler: ctx.dropEntries,
 });
 
-onBeforeUnmount(() => {
-  if (dropContainerId !== null) {
-    unregisterDropContainer(dropContainerId);
+const cutPaths = computed(() => new Set(
+  clipboardStore.clipboardType === 'move' ? clipboardStore.clipboardItems.map(item => item.path) : [],
+));
+
+/** Where a range starts: the item that was selected last by hand. */
+let rangeStart: DirEntry | undefined;
+let wasDragged = false;
+
+watch(isDragging, (isActive) => {
+  wasDragged ||= isActive;
+});
+
+function pressRow(entry: DirEntry, event: MouseEvent) {
+  wasDragged = false;
+  handleDragMouseDown(entry, event);
+}
+
+/** A click opens. With Ctrl or Shift it selects. */
+function clickRow(entry: DirEntry, event: MouseEvent) {
+  // Dropped where it was picked up.
+  if (wasDragged) {
+    return;
   }
-});
+
+  const isToggle = event.ctrlKey || event.metaKey;
+
+  if (!isToggle && !event.shiftKey) {
+    emit('open', entry);
+    return;
+  }
+
+  ctx.setSelection(getClickedSelection({
+    selected: ctx.selectedEntries.value,
+    entries: entries.value,
+    entry,
+    rangeStart: event.shiftKey ? rangeStart : undefined,
+    isToggle,
+  }));
+
+  if (!event.shiftKey || !rangeStart) {
+    rangeStart = entry;
+  }
+}
+
+/** On an item, the menu is about the selection. On empty space, it is about the folder of this column. */
+function prepareMenu(event: MouseEvent) {
+  const path = (event.target as Element).closest('[data-entry-path]')?.getAttribute('data-entry-path');
+  const entry = entries.value.find(item => item.path === path);
+
+  if (entry) {
+    rangeStart = entry;
+    ctx.handleEntryContextMenu(entry);
+  }
+  else {
+    ctx.contextMenu.value = createBackgroundContextMenuState(props.path);
+  }
+}
 </script>
 
 <template>
   <section
     ref="columnRef"
     class="miller-column"
-    :class="`miller-column--${view}`"
+    :class="[`miller-column--${view}`, { 'miller-column--drop-target': isDropTarget }]"
     :aria-label="getPathDisplayName(props.path, t)"
   >
     <header
@@ -156,83 +223,98 @@ onBeforeUnmount(() => {
     >
       {{ getPathDisplayName(props.path, t) }}
     </header>
-    <div
-      ref="listRef"
-      class="miller-column__list"
-      @scroll.passive="scrollTop = ($event.target as HTMLElement).scrollTop"
-    >
-      <p
-        v-if="isLoaded && entries.length === 0"
-        class="miller-column__note"
-      >
-        {{ hasError ? t('omega.miller.unreadable') : t('omega.miller.empty') }}
-      </p>
-      <div
-        class="miller-column__rows"
-        :style="{ height: `${layout.height}px` }"
-      >
-        <span
-          v-if="activeItem"
-          class="miller-column__highlight"
-          :style="{
-            transform: `translateY(${activeItem.top}px)`,
-            left: `${activeItem.left}%`,
-            width: `${activeItem.width}%`,
-            height: `${activeItem.height}px`,
-          }"
-        />
-        <button
-          v-for="row in visibleRows"
-          :key="row.entry.path"
-          type="button"
-          class="miller-column__row"
-          :class="{ 'miller-column__row--hidden-item': row.entry.is_hidden }"
-          :style="row.style"
-          :title="row.entry.name"
-          :aria-current="row.entry.path === activeItem?.entry.path || undefined"
-          :data-entry-path="row.entry.path"
-          :data-drop-target="row.entry.is_dir || undefined"
-          @click="emit('open', row.entry)"
+    <ContextMenu>
+      <ContextMenuTrigger as-child>
+        <div
+          ref="listRef"
+          class="miller-column__list"
+          @contextmenu="prepareMenu"
+          @scroll.passive="scrollTop = ($event.target as HTMLElement).scrollTop"
         >
-          <EntryVisual
-            v-if="row.look.hasDetails || row.look.thumbnail > 0"
-            :entry="row.entry"
-            :size="row.look.thumbnail"
-            :hide-stripe="!row.look.hasDetails"
-          />
-          <FileBrowserEntryIcon
-            v-else
-            class="miller-column__icon"
-            :entry="row.entry"
-            :size="ICON_SIZE"
-          />
-          <span
-            v-if="row.look.hasDetails"
-            class="miller-column__lines"
+          <p
+            v-if="isLoaded && entries.length === 0"
+            class="miller-column__note"
           >
-            <span class="miller-column__name">{{ row.entry.name }}</span>
-            <EntryDetails
-              :entry="row.entry"
-              with-age-and-size
+            {{ hasError ? t('omega.miller.unreadable') : t('omega.miller.empty') }}
+          </p>
+          <div
+            class="miller-column__rows"
+            :style="{ height: `${layout.height}px` }"
+          >
+            <span
+              v-if="activeItem"
+              class="miller-column__highlight"
+              :style="{
+                transform: `translateY(${activeItem.top}px)`,
+                left: `${activeItem.left}%`,
+                width: `${activeItem.width}%`,
+                height: `${activeItem.height}px`,
+              }"
             />
-          </span>
-          <span
-            v-else
-            class="miller-column__name"
-          >{{ row.entry.name }}</span>
-          <span
-            v-if="view === 'standard'"
-            class="omega-details__age"
-            :data-omega-age="getAgeGroup(row.entry.modified_time)"
-          >{{ formatShortAge(row.entry.modified_time, locale) }}</span>
-          <ChevronRightIcon
-            v-if="row.entry.is_dir && view !== 'grid'"
-            class="miller-column__chevron"
-            :size="14"
-          />
-        </button>
-      </div>
-    </div>
+            <button
+              v-for="row in visibleRows"
+              :key="row.entry.path"
+              type="button"
+              class="miller-column__row"
+              :class="{
+                'miller-column__row--hidden-item': row.entry.is_hidden,
+                'miller-column__row--selected': ctx.isEntrySelected(row.entry),
+                'miller-column__row--cut': cutPaths.has(row.entry.path),
+              }"
+              :style="row.style"
+              :title="row.entry.name"
+              :aria-current="row.entry.path === activeItem?.entry.path || undefined"
+              :data-entry-path="row.entry.path"
+              :data-drop-target="row.entry.is_dir || undefined"
+              @mousedown="pressRow(row.entry, $event)"
+              @dragstart.prevent
+              @click="clickRow(row.entry, $event)"
+            >
+              <EntryVisual
+                v-if="row.look.hasDetails || row.look.thumbnail > 0"
+                :entry="row.entry"
+                :size="row.look.thumbnail"
+                :hide-stripe="!row.look.hasDetails"
+              />
+              <FileBrowserEntryIcon
+                v-else
+                class="miller-column__icon"
+                :entry="row.entry"
+                :size="ICON_SIZE"
+              />
+              <span
+                v-if="row.look.hasDetails"
+                class="miller-column__lines"
+              >
+                <span class="miller-column__name">{{ row.entry.name }}</span>
+                <EntryDetails
+                  :entry="row.entry"
+                  with-age-and-size
+                />
+              </span>
+              <span
+                v-else
+                class="miller-column__name"
+              >{{ row.entry.name }}</span>
+              <span
+                v-if="view === 'standard'"
+                class="omega-details__age"
+                :data-omega-age="getAgeGroup(row.entry.modified_time)"
+              >{{ formatShortAge(row.entry.modified_time, locale) }}</span>
+              <ChevronRightIcon
+                v-if="row.entry.is_dir && view !== 'grid'"
+                class="miller-column__chevron"
+                :size="14"
+              />
+            </button>
+          </div>
+        </div>
+      </ContextMenuTrigger>
+      <FileBrowserContextMenu
+        v-if="ctx.contextMenu.value.selectedEntries.length > 0"
+        :folder="props.path"
+      />
+    </ContextMenu>
   </section>
 </template>
 
@@ -256,6 +338,11 @@ onBeforeUnmount(() => {
   letter-spacing: 0.03em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* The menu around the list would otherwise take away its box, and with it the scrolling. */
+.miller-column .miller-column__list {
+  display: block;
 }
 
 .miller-column__list {
@@ -320,10 +407,28 @@ onBeforeUnmount(() => {
   gap: 8px;
   outline: none;
   text-align: left;
+  user-select: none;
 }
 
 .miller-column__row:hover {
   background-color: hsl(var(--foreground) / 7%);
+}
+
+.miller-column__row--selected,
+.miller-column__row--selected:hover {
+  background-color: hsl(var(--primary) / 20%);
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 45%);
+}
+
+.miller-column__row--cut {
+  opacity: 0.5;
+}
+
+/* Files dropped here go to the folder of this column. */
+.miller-column--drop-target .miller-column__list {
+  border-radius: var(--radius-sm);
+  background-color: color-mix(in srgb, var(--miller-color-b) 14%, transparent);
+  box-shadow: inset 0 0 0 1px var(--miller-color-b);
 }
 
 .miller-column__row:focus-visible {

@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.4.1
+Version: 1.5.0
 -->
 
 # Bugs and gotchas
@@ -18,6 +18,12 @@ Version: 1.4.1
 - [Internal] **Omega's settings didn't follow a new drive letter** — Symptom: a background video on a USB disk would be
   lost after the disk got another letter. Root cause: `omega-settings.json` was not in the list of files whose paths are
   updated. Fix: added it to the list and to the test. File: `src-tauri/src/omega/portable_location.rs`.
+- [External] **A list in a context menu trigger lost its box** — Symptom: the columns didn't scroll and had no menu on their
+  empty space. Root cause: Sigma's `ContextMenuTrigger` sets `display: contents` on its child. Fix: the list sets its own
+  `display`. File: `src/omega/miller/miller-column.vue`.
+- [Internal] **Ctrl and a click in the peek column also kept the folder selected** — Symptom: deleting would have taken the
+  whole folder. Root cause: the peek column shows the selected folder. Fix: a folder and something inside it are never
+  selected together. File: `src/omega/miller/column-selection.ts`.
 - [Internal] **Double-clicking a folder opened another one** — Symptom: with Miller columns, a double-click could open a
   folder of the parent column. Root cause: the peek column opened and closed between the clicks, which moved the list
   sideways under the mouse. Fix: always keep room for the peek column, and ignore clicks in the columns right after they

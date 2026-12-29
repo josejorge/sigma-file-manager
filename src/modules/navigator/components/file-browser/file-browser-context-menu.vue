@@ -3,6 +3,17 @@ License: GNU GPLv3 or later. See the license file in the project root for more i
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 -->
 
+<!--
+File: file-browser-context-menu.vue
+Description: The menu of the selected files.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-27
+Last edit date: 2026-12-29
+Version: 1.1.0
+-->
+
 <script setup lang="ts">
 import { computed, nextTick } from 'vue';
 import {
@@ -18,14 +29,20 @@ import { useFileBrowserContext } from './composables/use-file-browser-context';
 import { arePathsEquivalent } from '@/utils/file-operation-paths';
 import type { LinkCreationKind } from '@/utils/link-operations';
 
+const props = defineProps<{
+  /** The folder of the list that was clicked. Left out, the open folder. */
+  folder?: string;
+}>();
+
 const ctx = useFileBrowserContext();
+const listFolder = computed(() => props.folder ?? ctx.currentPath.value);
 
 const isCurrentDirectoryContext = computed(() => {
   const entries = ctx.contextMenu.value.selectedEntries;
   if (entries.length !== 1) return false;
 
   const entry = entries[0];
-  return entry.is_dir && arePathsEquivalent(entry.path, ctx.currentPath.value);
+  return entry.is_dir && arePathsEquivalent(entry.path, listFolder.value);
 });
 
 function handleAction(action: Parameters<typeof ctx.onContextMenuAction>[0]) {
@@ -51,7 +68,7 @@ async function handleCreateLink(linkKind: LinkCreationKind) {
     ctx.closeContextMenu();
   });
 
-  await ctx.createLinksForEntries(entries, linkKind, ctx.currentPath.value);
+  await ctx.createLinksForEntries(entries, linkKind, listFolder.value);
 }
 
 async function handleExtensionAction(registration: ContextMenuItemRegistration) {

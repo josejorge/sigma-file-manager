@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-file-browser-drag-session.ts
+// Description: Follows the mouse while files are dragged, and drops them.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-05-08
+// Last edit date: 2026-12-29
+// Version: 1.1.0
 
 import { ref, type Ref } from 'vue';
 import { startDrag as startOutboundDrag } from '@crabnebula/tauri-plugin-drag';
@@ -9,6 +18,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import type { DirEntry } from '@/types/dir-entry';
 import { useDismissalLayerStore } from '@/stores/runtime/dismissal-layer';
 import {
+  findDropContainerAt,
   findItemDropTarget,
   getDropTargetRegistry,
   getCrossPaneDropTargetPaneId,
@@ -174,37 +184,19 @@ function findCrossPanePath(clientX: number, clientY: number): {
   path: string;
   targetPaneId: number | null;
 } {
-  if (!activeSession) {
+  const container = findDropContainerAt(clientX, clientY);
+
+  // On the empty space of the list that the items come from, there is nothing to do.
+  if (!activeSession || !container || container.id === activeSession.sourcePaneId || container.disableBackgroundDrop) {
     return {
       path: '',
       targetPaneId: null,
     };
   }
 
-  for (const container of dropTargetRegistry) {
-    if (container.id === activeSession.sourcePaneId) continue;
-
-    const element = container.componentRef.value;
-    if (!element) continue;
-
-    const rect = element.getBoundingClientRect();
-
-    if (
-      clientX >= rect.left
-      && clientX <= rect.right
-      && clientY >= rect.top
-      && clientY <= rect.bottom
-    ) {
-      return {
-        path: container.disableBackgroundDrop ? '' : container.currentPath.value,
-        targetPaneId: container.disableBackgroundDrop ? null : container.id,
-      };
-    }
-  }
-
   return {
-    path: '',
-    targetPaneId: null,
+    path: container.currentPath.value,
+    targetPaneId: container.id,
   };
 }
 

@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-file-browser-context.ts
+// Description: What a pane offers to the parts inside it.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-02-16
+// Last edit date: 2026-12-29
+// Version: 1.1.0
 
 import {
   provide, inject, type InjectionKey, type Ref, type ComputedRef, type ComponentPublicInstance,
@@ -29,6 +38,9 @@ export interface FileBrowserContext {
 
   selectedEntries: Ref<DirEntry[]>;
   isEntrySelected: (entry: DirEntry) => boolean;
+  /** The entries can be in any folder, not only in the open one. */
+  setSelection: (entries: DirEntry[]) => void;
+  dropEntries: (entries: DirEntry[], destinationPath: string, operation: 'copy' | 'move') => Promise<void>;
   isEntryDimmed: (entry: DirEntry) => boolean;
   contextMenu: Ref<ContextMenuState>;
 

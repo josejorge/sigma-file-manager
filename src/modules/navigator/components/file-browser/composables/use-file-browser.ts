@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-02-16
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import {
   ref, computed, nextTick, toRef, onUnmounted, watch,
@@ -518,6 +518,14 @@ export function useFileBrowser(options: UseFileBrowserOptions) {
     }
   }
 
+  async function dropEntries(items: DirEntry[], destinationPath: string, operation: 'copy' | 'move') {
+    await selection.handleExternalDrop(
+      items.map(item => item.path),
+      destinationPath,
+      operation,
+    );
+  }
+
   const drag = useFileBrowserDrag({
     selectedEntries: selection.selectedEntries,
     currentPath: dataSource.currentPath,
@@ -527,13 +535,7 @@ export function useFileBrowser(options: UseFileBrowserOptions) {
     entriesContainerRef,
     disableBackgroundDrop: isExternalMode,
     fallbackDropHandler: internalDropHandler,
-    onDrop: async (items, destinationPath, operation) => {
-      await selection.handleExternalDrop(
-        items.map(item => item.path),
-        destinationPath,
-        operation,
-      );
-    },
+    onDrop: dropEntries,
   });
 
   const boxSelection = useFileBrowserBoxSelection({
@@ -767,6 +769,8 @@ export function useFileBrowser(options: UseFileBrowserOptions) {
     selectedEntries: selection.selectedEntries,
     contextMenu: selection.contextMenu,
     renameState: selection.renameState,
+    setSelection: selection.setSelection,
+    dropEntries,
     isEntrySelected: selection.isEntrySelected,
     clearSelection: selection.clearSelection,
     selectAll: selection.selectAll,

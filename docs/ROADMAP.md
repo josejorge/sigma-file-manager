@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.14.0
+Version: 1.15.0
 -->
 
 # Omega Explorer roadmap
@@ -64,7 +64,8 @@ plays depends on the codecs WebView2 supports.
 - [x] Sliding parent columns with an animated path highlight, next to the list or grid of the current folder.
 - [x] A peek column that shows what is inside the selected folder.
 - [x] Rich views for the columns and the file rows: thumbnails, details, program versions and age stripes.
-- [ ] Selecting and dragging items from the parent columns, and their context menu.
+- [x] Selecting and dragging items from the parent columns, and their context menu.
+- [x] Dragging between the two panes, side by side or stacked, and into every column.
 
 ## 4. OneCommander layout
 
@@ -89,7 +90,8 @@ plays depends on the codecs WebView2 supports.
 - [x] A pipeline in which several agents each make a different pack: one style guide, one file per agent, an automatic check
   and a contact sheet. First four: Pixel, Origami, Steampunk and Hologram.
 - [ ] Icon packs from a folder next to the settings, without a new build.
-- [ ] Groups, delays and turning points for the parts of an icon, so that figures of several colors can move as one.
+- [x] Moments and turning points for the parts of an icon, so that figures of several colors can move as one.
+- [x] A second round of packs: Art Deco, Executive, Circuit and Jewel.
 
 ## 6. Motion everywhere
 

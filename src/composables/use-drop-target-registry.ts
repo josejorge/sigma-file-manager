@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-drop-target-registry.ts
+// Description: Every place that files can be dropped on.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-03-16
+// Last edit date: 2026-12-29
+// Version: 1.1.0
 
 import { ref, type Ref } from 'vue';
 import type { DirEntry } from '@/types/dir-entry';
@@ -61,6 +70,25 @@ export function findItemDropTarget(items: DirEntry[], clientX: number, clientY: 
   for (const target of itemDropTargets) {
     if (isPointInItemDropTarget(target, clientX, clientY) && target.canDrop(items)) {
       return target;
+    }
+  }
+
+  return null;
+}
+
+/** The list under the cursor. Lists inside a pane are registered after it, and count before it. */
+export function findDropContainerAt(clientX: number, clientY: number): DropTargetContainer | null {
+  for (let index = registry.length - 1; index >= 0; index -= 1) {
+    const rect = registry[index].componentRef.value?.getBoundingClientRect();
+
+    if (
+      rect
+      && clientX >= rect.left
+      && clientX <= rect.right
+      && clientY >= rect.top
+      && clientY <= rect.bottom
+    ) {
+      return registry[index];
     }
   }
 

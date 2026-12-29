@@ -1,0 +1,1595 @@
+{
+  "name": "Jewel",
+  "description": "Glossy cut gemstones in platinum settings, with gleams and sparkles that play over their facets.",
+  "colors": {
+    "edge": {
+      "angle": 50,
+      "stops": [
+        {
+          "base": "#dfe6f1"
+        },
+        {
+          "base": "#b4c0d3"
+        },
+        {
+          "base": "#ffffff"
+        },
+        {
+          "base": "#8593ab"
+        },
+        {
+          "base": "#e9eef7"
+        },
+        {
+          "base": "#76849d"
+        }
+      ]
+    },
+    "face": {
+      "angle": 58,
+      "stops": [
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 58
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 50
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 34
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 12
+        },
+        {
+          "base": "icon",
+          "mix": "white",
+          "amount": 12
+        }
+      ]
+    },
+    "back": {
+      "angle": 80,
+      "stops": [
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 30
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 70
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 80
+        }
+      ]
+    },
+    "corner": {
+      "base": "icon",
+      "mix": "white",
+      "amount": 62
+    },
+    "mark": {
+      "angle": 90,
+      "stops": [
+        {
+          "base": "white"
+        },
+        {
+          "base": "white"
+        },
+        {
+          "base": "#d3dcec"
+        },
+        {
+          "base": "#d3dcec"
+        }
+      ]
+    },
+    "rim": {
+      "angle": 50,
+      "stops": [
+        {
+          "base": "icon",
+          "mix": "white",
+          "amount": 30
+        },
+        {
+          "base": "icon"
+        },
+        {
+          "base": "icon",
+          "mix": "black",
+          "amount": 15
+        }
+      ]
+    },
+    "shade": {
+      "base": "icon",
+      "mix": "black",
+      "amount": 68
+    },
+    "shine": {
+      "base": "white"
+    },
+    "ink": {
+      "base": "icon",
+      "mix": "black",
+      "amount": 70
+    },
+    "gem": {
+      "base": "icon",
+      "mix": "black",
+      "amount": 14
+    },
+    "tint": {
+      "base": "icon",
+      "mix": "white",
+      "amount": 58
+    },
+    "light": {
+      "angle": 90,
+      "stops": [
+        {
+          "base": "#fff6d0"
+        },
+        {
+          "base": "#fff6d0"
+        },
+        {
+          "base": "#ffd873"
+        }
+      ]
+    }
+  },
+  "tone": {
+    "lightness": 68,
+    "chroma": 0.21
+  },
+  "line": {
+    "shape": 1.6,
+    "glyph": 3,
+    "cap": "butt",
+    "join": "miter"
+  },
+  "shapes": {
+    "page": [
+      {
+        "d": "M14 2L34 2L41 9L41 39L34 46L14 46L7 39L7 9z",
+        "fill": "rim",
+        "stroke": "shade",
+        "line": 3
+      },
+      {
+        "d": "M14 2L34 2L32 7L16 7z",
+        "fill": "corner",
+        "stroke": "none"
+      },
+      {
+        "d": "M7 39L7 9L12 11L12 37z",
+        "fill": "corner",
+        "stroke": "none",
+        "opacity": 0.5,
+        "motion": "blink",
+        "step": 1
+      },
+      {
+        "d": "M7 9L14 2L16 7L12 11z",
+        "fill": "shine",
+        "stroke": "none",
+        "opacity": 0.92
+      },
+      {
+        "d": "M41 9L41 39L36 37L36 11z",
+        "fill": "shade",
+        "stroke": "none",
+        "opacity": 0.6,
+        "motion": "blink",
+        "step": 4
+      },
+      {
+        "d": "M34 46L14 46L16 41L32 41z",
+        "fill": "shade",
+        "stroke": "none",
+        "opacity": 0.88,
+        "motion": "blink",
+        "step": 3
+      },
+      {
+        "d": "M41 39L34 46L32 41L36 37zM14 46L7 39L12 37L16 41z",
+        "fill": "shade",
+        "stroke": "none",
+        "opacity": 0.4,
+        "motion": "blink",
+        "step": 5
+      },
+      {
+        "d": "M16 7L32 7L36 11L36 37L32 41L16 41L12 37L12 11z",
+        "fill": "face",
+        "stroke": "none"
+      },
+      {
+        "d": "M16 7L32 7L24 24zM36 11L36 37L24 24z",
+        "fill": "shine",
+        "stroke": "none",
+        "opacity": 0.13
+      },
+      {
+        "d": "M25 7.500h6l-8 33h-6z",
+        "fill": "shine",
+        "stroke": "none",
+        "opacity": 0.24,
+        "motion": "bounce",
+        "step": 1
+      },
+      {
+        "d": "M16 7L32 7L36 11L36 37L32 41L16 41L12 37L12 11z",
+        "stroke": "tint",
+        "line": 0.8
+      },
+      {
+        "d": "M14 2L34 2L41 9L41 39L34 46L14 46L7 39L7 9z",
+        "stroke": "edge",
+        "line": 1.7
+      },
+      {
+        "d": "M9.9 4.9l2.6 2.6M38.1 4.9l-2.6 2.6M38.1 43.1l-2.6 -2.6M9.9 43.1l2.6 -2.6",
+        "stroke": "edge",
+        "line": 3.2
+      },
+      {
+        "d": "M34.3 3.7L35.64 7.96L39.9 9.3L35.64 10.64L34.3 14.9L32.96 10.64L28.7 9.3L32.96 7.96z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 2
+      }
+    ],
+    "folderBack": [
+      {
+        "d": "M5 37V8.500L8.500 4H19l4 4.500h17l3 3V37z",
+        "stroke": "shade",
+        "line": 3
+      },
+      {
+        "d": "M5 37V8.500L8.500 4H19l4 4.500h17l3 3V37z",
+        "fill": "back"
+      },
+      {
+        "d": "M9.300 5.600h8.900l2.700 3H7z",
+        "fill": "corner",
+        "stroke": "none"
+      },
+      {
+        "d": "M24 34L8 14.500V11h5zM24 34L18.500 11h11zM24 34L35 11h5v3.500z",
+        "fill": "corner",
+        "stroke": "none",
+        "opacity": 0.32
+      },
+      {
+        "d": "M7.5 16.5L10 13.3L16 13.3L18.5 16.5L13 24z",
+        "fill": "corner",
+        "stroke": "none"
+      },
+      {
+        "d": "M10.8 16.5L15.2 16.5L13 24zM10 13.3L10.8 16.5L7.5 16.5zM16 13.3L18.5 16.5L15.2 16.5z",
+        "fill": "gem",
+        "stroke": "none"
+      },
+      {
+        "d": "M29.5 16.5L32 13.3L38 13.3L40.5 16.5L35 24z",
+        "fill": "corner",
+        "stroke": "none"
+      },
+      {
+        "d": "M32.8 16.5L37.2 16.5L35 24zM32 13.3L32.8 16.5L29.5 16.5zM38 13.3L40.5 16.5L37.2 16.5z",
+        "fill": "gem",
+        "stroke": "none"
+      },
+      {
+        "d": "M18.5 16.5L21 13.3L27 13.3L29.5 16.5L24 24z",
+        "fill": "shine",
+        "stroke": "none"
+      },
+      {
+        "d": "M21.8 16.5L26.2 16.5L24 24zM21 13.3L21.8 16.5L18.5 16.5zM27 13.3L29.5 16.5L26.2 16.5z",
+        "fill": "light",
+        "stroke": "none"
+      }
+    ],
+    "folderFront": [
+      {
+        "d": "M9 14L39 14L45 20L45 39L39 45L9 45L3 39L3 20z",
+        "fill": "rim",
+        "stroke": "shade",
+        "line": 3
+      },
+      {
+        "d": "M9 14L39 14L36.5 18L11.5 18z",
+        "fill": "corner",
+        "stroke": "none"
+      },
+      {
+        "d": "M3 39L3 20L8 21.5L8 37.5z",
+        "fill": "corner",
+        "stroke": "none",
+        "opacity": 0.5,
+        "motion": "blink",
+        "step": 1
+      },
+      {
+        "d": "M3 20L9 14L11.5 18L8 21.5z",
+        "fill": "shine",
+        "stroke": "none",
+        "opacity": 0.92
+      },
+      {
+        "d": "M45 20L45 39L40 37.5L40 21.5z",
+        "fill": "shade",
+        "stroke": "none",
+        "opacity": 0.6,
+        "motion": "blink",
+        "step": 4
+      },
+      {
+        "d": "M39 45L9 45L11.5 41L36.5 41z",
+        "fill": "shade",
+        "stroke": "none",
+        "opacity": 0.88,
+        "motion": "blink",
+        "step": 3
+      },
+      {
+        "d": "M45 39L39 45L36.5 41L40 37.5zM9 45L3 39L8 37.5L11.5 41z",
+        "fill": "shade",
+        "stroke": "none",
+        "opacity": 0.4,
+        "motion": "blink",
+        "step": 5
+      },
+      {
+        "d": "M11.5 18L36.5 18L40 21.5L40 37.5L36.5 41L11.5 41L8 37.5L8 21.5z",
+        "fill": "face",
+        "stroke": "none"
+      },
+      {
+        "d": "M11.5 18L36.5 18L24 29.5zM40 21.5L40 37.5L24 29.5z",
+        "fill": "shine",
+        "stroke": "none",
+        "opacity": 0.13
+      },
+      {
+        "d": "M28 19h7l-6 21h-7z",
+        "fill": "shine",
+        "stroke": "none",
+        "opacity": 0.24,
+        "motion": "bounce",
+        "step": 1
+      },
+      {
+        "d": "M11.5 18L36.5 18L40 21.5L40 37.5L36.5 41L11.5 41L8 37.5L8 21.5z",
+        "stroke": "tint",
+        "line": 0.8
+      },
+      {
+        "d": "M9 14L39 14L45 20L45 39L39 45L9 45L3 39L3 20z",
+        "stroke": "edge",
+        "line": 1.7
+      },
+      {
+        "d": "M5.4 16.4l2.4 2.4M42.6 16.4l-2.4 2.4M42.6 42.6l-2.4 -2.4M5.4 42.6l2.4 -2.4",
+        "stroke": "edge",
+        "line": 3.2
+      },
+      {
+        "d": "M38.3 14.2L39.64 18.46L43.9 19.8L39.64 21.14L38.3 25.4L36.96 21.14L32.7 19.8L36.96 18.46z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 2
+      }
+    ]
+  },
+  "placement": {
+    "page": {
+      "x": 13.2,
+      "y": 13.2,
+      "size": 21.6
+    },
+    "folder": {
+      "x": 13.7,
+      "y": 19.2,
+      "size": 20.6
+    }
+  },
+  "glyphs": {
+    "dots": [
+      {
+        "d": "M6 3L18 3L23 9.5L12 22L1 9.5z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "turn",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M1 9.5L7.5 9.5L12 22zM18 3L23 9.5L16.5 9.5zM12 3L16.5 9.5L7.5 9.5z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "turn",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M16.5 9.5L23 9.5L12 22z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "turn",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      }
+    ],
+    "text": [
+      {
+        "d": "M1.5 4.5L3 2.2L21 2.2L22.5 4.5L21 6.8L3 6.8z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          1.5,
+          4.5
+        ]
+      },
+      {
+        "d": "M1.5 12L3 9.7L21 9.7L22.5 12L21 14.3L3 14.3z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back",
+        "step": 1,
+        "origin": [
+          1.5,
+          12
+        ]
+      },
+      {
+        "d": "M1.5 19.5L3 17.2L12.5 17.2L14 19.5L12.5 21.8L3 21.8z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back",
+        "step": 2,
+        "origin": [
+          1.5,
+          19.5
+        ]
+      },
+      {
+        "d": "M19 16.5L22 19.5L19 22.5L16 19.5z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 3
+      }
+    ],
+    "pen": [
+      {
+        "d": "M1.5 4L3 2L13 2L14.5 4L13 6L3 6z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          1.5,
+          4
+        ]
+      },
+      {
+        "d": "M1.5 10.8L3 8.8L8 8.8L9.5 10.8L8 12.8L3 12.8z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge-back",
+        "step": 1,
+        "origin": [
+          1.5,
+          10.8
+        ]
+      },
+      {
+        "d": "M9 17L17 9L21.5 13.5L13.5 21.5z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge",
+        "step": 2
+      },
+      {
+        "d": "M8.2 18.2L12.3 22.3L6.5 23.8z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge",
+        "step": 2
+      },
+      {
+        "d": "M18.2 7.8L20.3 5.7L22.5 6.2L23.8 9L22.7 12.3z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge",
+        "step": 2
+      }
+    ],
+    "sheet": [
+      {
+        "d": "M2 4L4 2L20 2L22 4L22 7.5L2 7.5z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M2 9.500h5.500v5.200H2zM2 16.700h5.500V22H4l-2-2z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "blink",
+        "step": 0
+      },
+      {
+        "d": "M9.200 9.500h5.600v5.200H9.200zM9.200 16.700h5.600V22H9.200z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "blink",
+        "step": 1
+      },
+      {
+        "d": "M16.500 9.500H22v5.200h-5.500zM16.500 16.700H22V20l-2 2h-3.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "blink",
+        "step": 2
+      }
+    ],
+    "chart": [
+      {
+        "d": "M2 19L2 15.8L4.8 13L7.6 15.8L7.6 19z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 0,
+        "origin": [
+          4.8,
+          19
+        ]
+      },
+      {
+        "d": "M4.8 13L7.6 15.8L7.6 19L4.8 19z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 0,
+        "origin": [
+          4.8,
+          19
+        ]
+      },
+      {
+        "d": "M9.2 19L9.2 10.8L12 8L14.8 10.8L14.8 19z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 1,
+        "origin": [
+          12,
+          19
+        ]
+      },
+      {
+        "d": "M12 8L14.8 10.8L14.8 19L12 19z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 1,
+        "origin": [
+          12,
+          19
+        ]
+      },
+      {
+        "d": "M16.4 19L16.4 4.8L19.2 2L22 4.8L22 19z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 2,
+        "origin": [
+          19.2,
+          19
+        ]
+      },
+      {
+        "d": "M19.2 2L22 4.8L22 19L19.2 19z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 2,
+        "origin": [
+          19.2,
+          19
+        ]
+      },
+      {
+        "d": "M1.500 20.300h21v2.500h-21z",
+        "fill": "mark",
+        "stroke": "none"
+      }
+    ],
+    "ribbon": [
+      {
+        "d": "M3.500 21.500c5-3 9.500-10.500 9.500-16.500 0-3.500-4-3.500-4 0 0 6 5.500 12 10 12 4 0 3.500-4-2-4-5 0-9.500 2-13 4-3 2-3.500 5-.500 4.500z",
+        "stroke": "mark",
+        "line": 2.9,
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          11,
+          12
+        ]
+      }
+    ],
+    "picture": [
+      {
+        "d": "M1 21.500L9 7.500l8 14z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M9 7.500l8 14h-6.500l1-6z",
+        "fill": "tint",
+        "stroke": "none"
+      },
+      {
+        "d": "M12.500 21.500l5.500-8 5 8z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M16.75 1.6L20.26 1.6L22.4 3.75L22.4 7.26L20.26 9.4L16.75 9.4L14.6 7.26L14.6 3.75z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0
+      },
+      {
+        "d": "M17.69 3.7L19.31 3.7L20.3 4.69L20.3 6.31L19.31 7.3L17.69 7.3L16.7 6.31L16.7 4.69z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0
+      }
+    ],
+    "play": [
+      {
+        "d": "M4 1.200L22.500 12 4 22.800z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "turn",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M4 22.800L22.500 12H10z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "turn",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      }
+    ],
+    "note": [
+      {
+        "d": "M7 4.200L22 1.500v14h-3V8.700L10 10.300v8.200H7z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          14,
+          2
+        ]
+      },
+      {
+        "d": "M3.91 15.1L7.69 15.1L10 17.08L10 20.32L7.69 22.3L3.91 22.3L1.6 20.32L1.6 17.08z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          14,
+          2
+        ]
+      },
+      {
+        "d": "M5.8 16.9L7.9 18.7L5.8 20.5L3.7 18.7z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          14,
+          2
+        ]
+      },
+      {
+        "d": "M15.91 12.7L19.69 12.7L22 14.68L22 17.92L19.69 19.9L15.91 19.9L13.6 17.92L13.6 14.68z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          14,
+          2
+        ]
+      },
+      {
+        "d": "M17.8 14.5L19.9 16.3L17.8 18.1L15.7 16.3z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          14,
+          2
+        ]
+      }
+    ],
+    "zipper": [
+      {
+        "d": "M4.500 .500h15l2 2v19l-2 2h-15l-2-2v-19z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M7 .500h5v2.800H7zM12 3.300h5v2.800h-5zM7 6.100h5v2.800H7zM12 8.900h5v2.800h-5z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M7 12.500h10v3.500l-1.700 1.300V22H8.700v-4.700L7 16z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "drop",
+        "step": 0
+      },
+      {
+        "d": "M10.800 17.200h2.400v2.800h-2.400z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "drop",
+        "step": 0,
+        "origin": [
+          12,
+          17.25
+        ]
+      }
+    ],
+    "code": [
+      {
+        "d": "M8 5l-5.500 7L8 19",
+        "stroke": "mark",
+        "line": 3.4,
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M13 2.500h3.300L11 21.500H7.700z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 1
+      },
+      {
+        "d": "M16 5l5.500 7L16 19",
+        "stroke": "mark",
+        "line": 3.4,
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      }
+    ],
+    "braces": [
+      {
+        "d": "M9 3C5 3 5.500 5 5.500 7.500S5 11.500 2 12c3 .500 3.500 2 3.500 4.500S5 21 9 21",
+        "stroke": "mark",
+        "line": 3.1,
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M15 3c4 0 3.500 2 3.500 4.500S19 11.500 22 12c-3 .500-3.500 2-3.500 4.500S19 21 15 21",
+        "stroke": "mark",
+        "line": 3.1,
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M12 8.2L15 12L12 15.8L9 12z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1
+      }
+    ],
+    "globe": [
+      {
+        "d": "M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 1 1 0 -21z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M12 1.800c6 5.500 6 14.900 0 20.400-6-5.500-6-14.900 0-20.400z",
+        "fill": "tint",
+        "stroke": "ink",
+        "line": 1.8,
+        "motion": "turn"
+      },
+      {
+        "d": "M2 8.300h20M2 15.700h20",
+        "stroke": "ink",
+        "line": 1.8
+      }
+    ],
+    "gear": [
+      {
+        "d": "M9.93 4.27L10.15 0.95L13.85 0.95L14.07 4.27L16 5.07L18.5 2.88L21.12 5.5L18.93 8L19.73 9.93L23.05 10.15L23.05 13.85L19.73 14.07L18.93 16L21.12 18.5L18.5 21.12L16 18.93L14.07 19.73L13.85 23.05L10.15 23.05L9.93 19.73L8 18.93L5.5 21.12L2.88 18.5L5.07 16L4.27 14.07L0.95 13.85L0.95 10.15L4.27 9.93L5.07 8L2.88 5.5L5.5 2.88L8 5.07z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "spin",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M9.93 7.4L14.07 7.4L16.6 9.93L16.6 14.07L14.07 16.6L9.93 16.6L7.4 14.07L7.4 9.93z",
+        "fill": "ink",
+        "stroke": "none",
+        "motion": "spin",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M12 9L15 12L12 15L9 12z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "spin",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      }
+    ],
+    "window": [
+      {
+        "d": "M1.500 4.500l2-2h17l2 2v15l-2 2h-17l-2-2z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M4 8.500h16v10.500H4z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M4 4.500h2.500v2H4zM8 4.500h2.500v2H8z",
+        "fill": "gem",
+        "stroke": "none"
+      },
+      {
+        "d": "M12 8.5L13.6 12.1L17.2 13.7L13.6 15.3L12 18.9L10.4 15.3L6.8 13.7L10.4 12.1z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 0
+      }
+    ],
+    "terminal": [
+      {
+        "d": "M3 4l8 7.500L3 19",
+        "stroke": "mark",
+        "line": 3.8,
+        "motion": "nudge-back",
+        "step": 0,
+        "origin": [
+          2,
+          11.5
+        ]
+      },
+      {
+        "d": "M11.5 19.5L13 17.3L21 17.3L22.5 19.5L21 21.7L13 21.7z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "blink",
+        "step": 1
+      }
+    ],
+    "letter": [
+      {
+        "d": "M9.500 2h5l-1.700 6.500L7 22H1.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 0,
+        "origin": [
+          12,
+          22
+        ]
+      },
+      {
+        "d": "M6.500 13.500h11v3.600h-11z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 0,
+        "origin": [
+          12,
+          22
+        ]
+      },
+      {
+        "d": "M9.500 2h5l8 20H17z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "rise",
+        "step": 0,
+        "origin": [
+          12,
+          22
+        ]
+      }
+    ],
+    "disc": [
+      {
+        "d": "M12 1.2a10.8 10.8 0 1 1 0 21.6 10.8 10.8 0 1 1 0 -21.6z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M12 12L4.500 4.500A10.600 10.600 0 0 1 10 1.600zM12 12l7.500 7.500A10.600 10.600 0 0 1 14 22.400z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "spin",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0 -8z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M12 8.8L13 11L15.2 12L13 13L12 15.2L11 13L8.8 12L11 11z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1
+      }
+    ],
+    "database": [
+      {
+        "d": "M2.500 16.500a9.500 3.200 0 0 0 19 0v3a9.500 3.200 0 0 1-19 0z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 2
+      },
+      {
+        "d": "M2.500 10.200a9.500 3.200 0 0 0 19 0v3.300a9.500 3.200 0 0 1-19 0z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 1
+      },
+      {
+        "d": "M2.500 4.600a9.500 3.600 0 0 1 19 0v2.600a9.500 3.200 0 0 1-19 0z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0
+      },
+      {
+        "d": "M6 4.6L9 2.9L15 2.9L18 4.6L15 6.3L9 6.3z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0
+      }
+    ],
+    "book": [
+      {
+        "d": "M11.200 5.500L8 3.500 1 3v16l7 .500 3.200 2z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M12.800 5.500L16 3.500l7-.500v16l-7 .500-3.200 2z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M12.800 5.500L16 3.500l4.500-.300v13.300l-4.500.500-3.200 2z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "turn",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M3.200 7.500l5.800.800M3.200 11.500l5.800.800M3.200 15.400l5.800.800",
+        "stroke": "gem",
+        "line": 1.7
+      }
+    ],
+    "lock": [
+      {
+        "d": "M7 12V7.500a5 5 0 0 1 10 0V12",
+        "stroke": "mark",
+        "line": 3.2,
+        "motion": "lift",
+        "step": 0
+      },
+      {
+        "d": "M2.5 13L5 10.5L19 10.5L21.5 13L21.5 20.5L19 23L5 23L2.5 20.5z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M10.02 12.7L13.98 12.7L16.4 14.9L16.4 18.5L13.98 20.7L10.02 20.7L7.6 18.5L7.6 14.9z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M12 14.1L14.8 16.7L12 19.3L9.2 16.7z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1
+      }
+    ],
+    "cube": [
+      {
+        "d": "M2 7.800l9.300 4.700V23L2 18z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M22 7.800l-9.300 4.700V23L22 18z",
+        "fill": "tint",
+        "stroke": "none"
+      },
+      {
+        "d": "M22 11.500V18l-9.300 5z",
+        "fill": "gem",
+        "stroke": "none",
+        "opacity": 0.6
+      },
+      {
+        "d": "M12 1l9.500 5L12 11 2.500 6z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0
+      }
+    ],
+    "arrow": [
+      {
+        "d": "M7.500 2h14.500v14.500l-5-5L7 21.500 2.500 17l10-10z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "nudge",
+        "step": 0
+      },
+      {
+        "d": "M22 2v14.500l-5-5L7 21.500l-2.200-2.200z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "nudge",
+        "step": 0
+      }
+    ],
+    "mail": [
+      {
+        "d": "M1.500 4h21v16h-21z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M1.500 4h21L12 14z",
+        "fill": "tint",
+        "stroke": "ink",
+        "line": 1.8,
+        "motion": "rise",
+        "origin": [
+          12,
+          4
+        ]
+      },
+      {
+        "d": "M10.38 9.6L13.62 9.6L15.6 11.58L15.6 14.82L13.62 16.8L10.38 16.8L8.4 14.82L8.4 11.58z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1
+      },
+      {
+        "d": "M11.06 11.1L12.95 11.1L14.1 12.26L14.1 14.15L12.95 15.3L11.06 15.3L9.9 14.15L9.9 12.26z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1
+      }
+    ],
+    "download": [
+      {
+        "d": "M8.800 1h6.400v7.500h5.300L12 17.500 3.500 8.500h5.300z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "drop",
+        "step": 0
+      },
+      {
+        "d": "M12 1h3.200v7.500h5.300L12 17.500z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "drop",
+        "step": 0,
+        "origin": [
+          12,
+          9.25
+        ]
+      },
+      {
+        "d": "M1.500 15h3.300v4.700h14.400V15h3.300v8h-21z",
+        "fill": "mark",
+        "stroke": "none"
+      }
+    ],
+    "screen": [
+      {
+        "d": "M1 3.500l2-2h18l2 2v12l-2 2H3l-2-2zM9.500 17.500h5V20H18v3H6v-3h3.500z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M3.700 4.200h16.600v10.600H3.700z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M12 4.5L13.5 8L17 9.5L13.5 11L12 14.5L10.5 11L7 9.5L10.5 8z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 0
+      }
+    ],
+    "branch": [
+      {
+        "d": "M5.500 5v14M18.500 7v2.500L5.500 15",
+        "stroke": "mark",
+        "line": 2.9
+      },
+      {
+        "d": "M3.7 0.3L7.3 0.3L9.5 2.5L9.5 6.1L7.3 8.3L3.7 8.3L1.5 6.1L1.5 2.5z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 0,
+        "origin": [
+          5.5,
+          4.3
+        ]
+      },
+      {
+        "d": "M5.5 2.1L7.7 4.3L5.5 6.5L3.3 4.3z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 0,
+        "origin": [
+          5.5,
+          4.3
+        ]
+      },
+      {
+        "d": "M16.7 1L20.3 1L22.5 3.2L22.5 6.8L20.3 9L16.7 9L14.5 6.8L14.5 3.2z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1,
+        "origin": [
+          18.5,
+          5
+        ]
+      },
+      {
+        "d": "M18.5 2.8L20.7 5L18.5 7.2L16.3 5z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1,
+        "origin": [
+          18.5,
+          5
+        ]
+      },
+      {
+        "d": "M3.7 15.7L7.3 15.7L9.5 17.9L9.5 21.5L7.3 23.7L3.7 23.7L1.5 21.5L1.5 17.9z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 2,
+        "origin": [
+          5.5,
+          19.7
+        ]
+      },
+      {
+        "d": "M5.5 17.5L7.7 19.7L5.5 21.9L3.3 19.7z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 2,
+        "origin": [
+          5.5,
+          19.7
+        ]
+      }
+    ],
+    "gamepad": [
+      {
+        "d": "M6.500 4.500h11l3.500 3 2.500 10-2 2.500h-2.500L15.500 16h-7L5 20H2.500l-2-2.500L3 7.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M8 7.500v6M5 10.500h6",
+        "stroke": "ink",
+        "line": 2.1,
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M16.5 7.3L19.7 10.5L16.5 13.7L13.3 10.5z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      }
+    ],
+    "cloud": [
+      {
+        "d": "M6.500 20a5.500 5.500 0 0 1-.800-10.900A6.800 6.800 0 0 1 18.600 8.800 5.700 5.700 0 0 1 17.700 20z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      },
+      {
+        "d": "M3 18l6-3.500 4 1.500 8.500-1.500C21 18 19.500 20 17.700 20H6.500C5 20 4 19.500 3 18z",
+        "fill": "tint",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0,
+        "origin": [
+          12,
+          12
+        ]
+      }
+    ],
+    "person": [
+      {
+        "d": "M9.75 1.2L14.25 1.2L17 3.95L17 8.45L14.25 11.2L9.75 11.2L7 8.45L7 3.95z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 0
+      },
+      {
+        "d": "M2 23v-5l5-5h10l5 5v5z",
+        "fill": "mark",
+        "stroke": "none"
+      },
+      {
+        "d": "M7.500 13L12 20l4.500-7h-2.300L12 16.300 9.800 13z",
+        "fill": "ink",
+        "stroke": "none"
+      },
+      {
+        "d": "M10.74 16.2L13.26 16.2L14.8 17.74L14.8 20.26L13.26 21.8L10.74 21.8L9.2 20.26L9.2 17.74z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "pulse",
+        "step": 1
+      }
+    ],
+    "flask": [
+      {
+        "d": "M7.500 1h9v3h-1.300v5L22 20.500 20.500 23h-17L2 20.500 8.800 9V4H7.500z",
+        "fill": "mark",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          12,
+          2
+        ]
+      },
+      {
+        "d": "M8.700 14h6.600l3.600 6.300h-13.800z",
+        "fill": "gem",
+        "stroke": "none",
+        "motion": "swing",
+        "step": 0,
+        "origin": [
+          12,
+          2
+        ]
+      },
+      {
+        "d": "M9.37 16.6L10.63 16.6L11.4 17.37L11.4 18.63L10.63 19.4L9.37 19.4L8.6 18.63L8.6 17.37z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 1
+      },
+      {
+        "d": "M13.51 15.2L14.5 15.2L15.1 15.81L15.1 16.8L14.5 17.4L13.51 17.4L12.9 16.8L12.9 15.81z",
+        "fill": "shine",
+        "stroke": "none",
+        "motion": "lift",
+        "step": 2
+      }
+    ]
+  },
+  "motion": {
+    "speed": 1,
+    "frames": {
+      "open": [
+        {
+          "at": 0
+        },
+        {
+          "at": 22,
+          "scaleX": 1.05,
+          "scaleY": 0.77
+        },
+        {
+          "at": 46,
+          "scaleX": 1.05,
+          "scaleY": 0.77
+        },
+        {
+          "at": 70
+        }
+      ],
+      "pulse": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "scaleX": 0.45,
+          "scaleY": 0.45,
+          "rotate": -45
+        },
+        {
+          "at": 34,
+          "scaleX": 1.35,
+          "scaleY": 1.35
+        },
+        {
+          "at": 55
+        }
+      ],
+      "blink": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "opacity": 0.3
+        },
+        {
+          "at": 34
+        }
+      ],
+      "bounce": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "x": 5,
+          "opacity": 0
+        },
+        {
+          "at": 15,
+          "x": -6,
+          "opacity": 0
+        },
+        {
+          "at": 30,
+          "x": -3
+        },
+        {
+          "at": 55
+        }
+      ],
+      "turn": [
+        {
+          "at": 0
+        },
+        {
+          "at": 25,
+          "scaleX": 0.5
+        },
+        {
+          "at": 55
+        }
+      ],
+      "nudge": [
+        {
+          "at": 0
+        },
+        {
+          "at": 24,
+          "x": 1.8,
+          "y": -1.8
+        },
+        {
+          "at": 55
+        }
+      ],
+      "nudge-back": [
+        {
+          "at": 0
+        },
+        {
+          "at": 12,
+          "scaleX": 0.85
+        },
+        {
+          "at": 30,
+          "scaleX": 1.1
+        },
+        {
+          "at": 52
+        }
+      ],
+      "rise": [
+        {
+          "at": 0
+        },
+        {
+          "at": 14,
+          "scaleY": 0.75
+        },
+        {
+          "at": 38,
+          "scaleY": 1.06
+        },
+        {
+          "at": 55
+        }
+      ],
+      "lift": [
+        {
+          "at": 0
+        },
+        {
+          "at": 25,
+          "y": -1.8
+        },
+        {
+          "at": 55
+        }
+      ],
+      "drop": [
+        {
+          "at": 0
+        },
+        {
+          "at": 20,
+          "y": -1.5
+        },
+        {
+          "at": 40,
+          "y": 1.2
+        },
+        {
+          "at": 55
+        }
+      ],
+      "swing": [
+        {
+          "at": 0
+        },
+        {
+          "at": 15,
+          "rotate": -8
+        },
+        {
+          "at": 35,
+          "rotate": 7
+        },
+        {
+          "at": 55
+        }
+      ]
+    }
+  }
+}
