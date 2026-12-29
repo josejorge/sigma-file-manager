@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 /** Each has its own animation in icon-packs.css. New icons pick from these. */
 export const GLYPH_MOTIONS = [
@@ -27,6 +27,10 @@ export type GlyphPart = {
   /** The width of the line, instead of the one of the pack. */
   line?: number;
   opacity?: number;
+  /** When it starts to move. Left out, its place in the list. Parts with the same step move together. */
+  step?: number;
+  /** The point that it turns and grows around, on the grid of the drawing. Left out, its center. */
+  origin?: number[];
 };
 
 export const GRID_SIZE = 24;

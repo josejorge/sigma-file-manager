@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 # Making an animated icon pack
@@ -64,7 +64,7 @@ Only `name`, `description` and `colors` are required.
 
 | Part | Meaning |
 |---|---|
-| `colors` | `edge`, `face`, `back`, `corner` and `mark` are required; up to 12 with names of your own (lowercase letters). `base` and `mix` are `icon` (the color of the kind of file, or the accent color), `accent`, `background`, `foreground`, `white`, `black` or `#rrggbb`. `amount` is the percentage of `mix`, `alpha` how solid it is. A gradient has an `angle` and 2 to 6 `stops`; it spans the whole 48 x 48 icon, or a 48 x 48 area of the drawing's own grid. |
+| `colors` | `edge`, `face`, `back`, `corner` and `mark` are required; up to 12 with names of your own (lowercase letters). `base` and `mix` are `icon` (the color of the kind of file, or the accent color), `accent`, `background`, `foreground`, `white`, `black` or `#rrggbb`. `amount` is the percentage of `mix`, `alpha` how solid it is. A gradient has an `angle` and 2 to 6 `stops`; it spans 48 x 48 units. A drawing is only 24 x 24, so it shows about half of the stops: give drawings gradients of their own, with strong stops in the middle. |
 | `tone` | `lightness` (30 to 95) and `chroma` (0 to 0.35) of `icon`. `hues` limits it to these hues; every kind takes the closest. `usesAccent: false` gives plain files and folders the first hue. |
 | `line` | Widths for `shape` and `glyph`, `cap`, `join`, and `isCrisp` for hard pixels. |
 | `glow` | 0 to 4 pixels of light around the icon. Costs drawing time: only when the idea needs it. |
@@ -73,10 +73,15 @@ Only `name`, `description` and `colors` are required.
 | `glyphs` | The drawings, on a grid of **24 x 24**. Left out, the shared drawing is used. Lines are `mark` unless a part says otherwise. |
 | `motion` | `speed` (0.5 to 2), `steps` (0 is smooth, otherwise the number of jumps between two frames) and `frames` for movements of your own. |
 
-A **part** is `{ "d", "fill", "stroke", "line", "opacity", "motion" }`. `d` is an SVG path with absolute or relative
+A **part** is `{ "d", "fill", "stroke", "line", "opacity", "motion", "step", "origin" }`. `d` is an SVG path with absolute or relative
 commands. All points must stay inside the grid, also the ones that pull on curves. `fill` and `stroke` are names from
 `colors`, or `none`. Fill is `none` when left out. `line` is the width of this part. Later parts cover earlier ones, and
 move a moment later. At most 14 parts, and 700 characters for each path.
+
+**Moving several parts as one.** A part starts to move a moment after the one before it in the list. `step` sets that moment
+by hand (0 is first), and `origin` is the point `[x, y]` of the grid that it turns, tilts and grows around, instead of its own
+center. Parts with the same `motion`, `step` and `origin` move as one solid figure, however many colors it has. Use `origin`
+for everything with a hinge or an axle: needles, levers, lids, pages, pendulums, wings.
 
 A **frame** has `at` (percent, at most 75), and `x`, `y` (pixels of the grid), `rotate`, `tilt` (degrees), `scaleX`, `scaleY`
 and `opacity`. What is left out is at rest. The last frame must be at rest.
@@ -99,6 +104,9 @@ Every part can use one, around its own center. Every drawing needs at least one 
 | `turn` | Turns like a coin |
 | `swing` | Swings left and right |
 | `open` | The front of a folder. Only to be changed in `motion.frames` |
+
+Every movement can be changed in `motion.frames`, so a pack can use the names that its drawings don't need for something else.
+The time from one movement to the next is the same for all parts of an icon.
 
 ## The drawings
 

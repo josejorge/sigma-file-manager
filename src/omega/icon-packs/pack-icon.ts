@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 2.0.0
+// Version: 2.1.0
 
 import { defineComponent, h, useId } from 'vue';
 import type { Component } from 'vue';
@@ -100,7 +100,10 @@ function createIcon(packId: IconPack, icon: ResolvedIcon) {
         // Makes every line 1 long, so that all are drawn at the same speed.
         'pathLength': part.motion === 'draw' ? 1 : undefined,
         'style': {
-          '--omega-part': index,
+          '--omega-part': part.step ?? index,
+          // Points of the grid only count from its corner in this box.
+          'transform-box': part.origin && 'view-box',
+          'transform-origin': part.origin?.map(value => `${value}px`).join(' '),
           'fill': getPaint(part.fill ?? (part.isFilled ? stroke : 'none')),
           'stroke': getPaint(part.stroke ?? stroke),
           'stroke-width': part.line ?? `var(--line-${lineName})`,

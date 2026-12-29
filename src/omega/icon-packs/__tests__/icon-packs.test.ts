@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 2.0.0
+// Version: 2.1.0
 
 import { describe, expect, it } from 'vitest';
 import { getGlyphParts, GLYPH_MOTIONS, GLYPHS, GRID_SIZE } from '../glyphs';
@@ -96,7 +96,15 @@ it('refuses what could break the page or never rests', () => {
       ...pack.colors,
       face: { base: 'red; } body { display: none' },
     },
-    glyphs: { text: [{ d: 'M0 0L30 5"><script>' }, { d: 'M0 0h30' }] },
+    glyphs: {
+      pen: [{
+        d: 'M0 0h9',
+        motion: 'swing',
+        step: -1,
+        origin: [40, 2],
+      }],
+      text: [{ d: 'M0 0L30 5"><script>' }, { d: 'M0 0h30' }],
+    },
     motion: {
       frames: {
         drop: [{
@@ -107,7 +115,7 @@ it('refuses what could break the page or never rests', () => {
     },
   }).join('\n');
 
-  for (const problem of ['unknown "script"', 'colors.face.base', 'text[0].d', 'leaves its 24 x 24 grid', 'does not move', 'must be at rest']) {
+  for (const problem of ['unknown "script"', 'colors.face.base', 'text[0].d', 'leaves its 24 x 24 grid', 'does not move', 'must be at rest', 'pen[0].step', 'pen[0].origin']) {
     expect(problems).toContain(problem);
   }
 });

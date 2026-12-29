@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { GLYPH_MOTIONS, GLYPHS, GRID_SIZE } from './glyphs';
 import { BASE_COLORS, MOVES, REQUIRED_COLORS, SHAPE_GRID_SIZE } from './pack-format';
@@ -217,13 +217,23 @@ export function checkPack(pack: unknown): string[] {
 
     parts.forEach((item, index) => {
       const place = `${where}[${index}]`;
-      const part = getData(item, place, ['d', 'motion', 'isFilled', 'fill', 'stroke', 'line', 'opacity']);
+      const part = getData(item, place, ['d', 'motion', 'isFilled', 'fill', 'stroke', 'line', 'opacity', 'step', 'origin']);
       checkChoice(part.motion, `${place}.motion`, GLYPH_MOTIONS);
       checkChoice(part.isFilled, `${place}.isFilled`, [true, false]);
       checkChoice(part.fill, `${place}.fill`, ['none', ...colorNames]);
       checkChoice(part.stroke, `${place}.stroke`, ['none', ...colorNames]);
       checkNumber(part.line, `${place}.line`, 0.2, 8);
       checkNumber(part.opacity, `${place}.opacity`, 0.05, 1);
+      checkNumber(part.step, `${place}.step`, 0, MAX_PARTS);
+
+      if (part.origin !== undefined) {
+        getList(part.origin, `${place}.origin`, 2, 2)
+          .forEach(value => checkNumber(value, `${place}.origin`, 0, gridSize, true));
+      }
+
+      if (part.motion === undefined && (part.step !== undefined || part.origin !== undefined)) {
+        problems.push(`${place} has a step or origin, but no motion`);
+      }
 
       if (typeof part.d !== 'string' || part.d.length > MAX_PATH_LENGTH) {
         problems.push(`${place}.d must be a path of at most ${MAX_PATH_LENGTH} characters`);
