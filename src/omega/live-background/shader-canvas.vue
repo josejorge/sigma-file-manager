@@ -40,11 +40,11 @@ let renderer: Renderer | null = null;
 
 const options = computed((): RendererOptions => ({
   effect: props.effect,
-  colors: store.settings.colors,
-  speed: store.settings.speed,
-  intensity: store.settings.intensity,
-  quality: store.settings.quality,
-  maxFps: store.settings.maxFps,
+  colors: store.shown.colors,
+  speed: store.shown.speed,
+  intensity: store.shown.intensity,
+  quality: store.shown.quality,
+  maxFps: store.shown.maxFps,
   isDark: isDark.value,
 }));
 
@@ -66,13 +66,13 @@ watch(options, newOptions => renderer?.setOptions(newOptions));
 watch(() => props.paused, paused => renderer?.setPlaying(!paused));
 
 watch([() => route.fullPath, () => workspacesStore.currentTab?.path], () => {
-  if (store.settings.reactToNavigation) {
+  if (store.shown.reactToNavigation) {
     renderer?.startPulse();
   }
 });
 
 useEventListener(window, 'pointermove', (event) => {
-  if (!renderer || !canvasRef.value || !store.settings.reactToMouse) {
+  if (!renderer || !canvasRef.value || !store.shown.reactToMouse) {
     return;
   }
 

@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2021-05-25
 // Last edit date: 2026-12-29
-// Version: 1.3.0
+// Version: 1.4.0
 
 import { shallowRef } from 'vue';
 import en from './messages/en.json';
@@ -19,6 +19,7 @@ import { liveBackgroundMessages } from '@/omega/live-background/messages';
 import { millerMessages } from '@/omega/miller/messages';
 import { paneMessages } from '@/omega/panes/messages';
 import { sidebarGroupMessages } from '@/omega/sidebar-groups/messages';
+import { themeStudioMessages } from '@/omega/theme-studio/messages';
 
 export type LocaleMessages = typeof en;
 
@@ -36,6 +37,7 @@ export const englishMessages = {
     miller: millerMessages,
     panes: paneMessages,
     sidebarGroups: sidebarGroupMessages,
+    themeStudio: themeStudioMessages,
   },
 };
 

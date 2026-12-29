@@ -1,0 +1,38 @@
+/*
+ * File: theme-studio.css
+ * Description: Glow in the accent color of the current look.
+ * Author: Jose-Jorge HERNANDEZ
+ * Company: Parlee Conseiller, Inc.
+ * Date: 2026-12-29
+ * Last edit date: 2026-12-29
+ * Version: 1.0.0
+ */
+
+[data-omega-theme] {
+  --omega-glow-color: hsl(var(--primary) / calc(var(--omega-glow) * 70%));
+  --omega-glow-size: calc(var(--omega-glow) * 22px);
+}
+
+[data-omega-theme] .file-browser-list-view__entry[data-selected]:not([data-in-clipboard])::before {
+  background: linear-gradient(90deg, hsl(var(--primary) / 26%), hsl(var(--primary) / 7%));
+  box-shadow:
+    inset 0 0 0 1px hsl(var(--primary) / 40%),
+    inset 3px 0 0 hsl(var(--primary)),
+    inset 0 0 var(--omega-glow-size) hsl(var(--primary) / calc(var(--omega-glow) * 35%));
+}
+
+[data-omega-theme] .file-browser-grid-card[data-selected] {
+  box-shadow: 0 0 var(--omega-glow-size) var(--omega-glow-color);
+}
+
+[data-omega-theme] .sigma-ui-switch[data-state="checked"],
+[data-omega-theme] .sigma-ui-button--default:not(.nav-sidebar-item),
+[data-omega-theme] .sigma-ui-slider__range,
+[data-omega-theme] .tab[is-active="true"] {
+  box-shadow: 0 0 var(--omega-glow-size) calc(var(--omega-glow) * -4px) var(--omega-glow-color);
+}
+
+[data-omega-theme] .nav-sidebar-item[is-active="true"] .nav-sidebar-item-icon,
+[data-omega-theme] .navigator-toolbar-actions__button--active .navigator-toolbar-actions__icon {
+  filter: drop-shadow(0 0 calc(var(--omega-glow) * 6px) hsl(var(--primary)));
+}

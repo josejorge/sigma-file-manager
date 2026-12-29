@@ -9,7 +9,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2025-12-27
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.0.1
 -->
 
 <script setup lang="ts">
@@ -27,6 +27,7 @@ import {
   PanelRightOpenIcon,
 } from '@lucide/vue';
 import StackPanesButton from '@/omega/panes/stack-panes-button.vue';
+import StudioButton from '@/omega/theme-studio/studio-button.vue';
 import { useShortcutsStore } from '@/stores/runtime/shortcuts';
 import type { SplitViewMode } from '@/types/user-settings';
 
@@ -49,6 +50,7 @@ const shortcutsStore = useShortcutsStore();
 <template>
   <Teleport to=".window-toolbar-secondary-teleport-target">
     <div class="navigator-toolbar-actions animate-fade-in">
+      <StudioButton />
       <StackPanesButton v-if="props.isSplitView" />
       <Tooltip>
         <TooltipTrigger as-child>

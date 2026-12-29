@@ -8,12 +8,34 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 2.0.0
+// Version: 2.1.0
 
+import { computed, ref } from 'vue';
 import { defineStore } from 'pinia';
 import { useSettingsSection } from '@/omega/settings-section';
 import { parseLiveBackground } from './settings';
+import type { LiveBackgroundColors, LiveBackgroundSettings } from './settings';
 
 export const useLiveBackgroundStore = defineStore('omegaLiveBackground', () => {
-  return useSettingsSection('liveBackground', parseLiveBackground);
+  const section = useSettingsSection('liveBackground', parseLiveBackground);
+  /** Look of the open folder, from the Theme studio. The user's own settings stay as they are. */
+  const override = ref<Partial<LiveBackgroundSettings> | null>(null);
+  /** What is on screen now. */
+  const shown = computed(() => ({
+    ...section.settings.value,
+    ...override.value,
+  }));
+  /** Main colors of the picture or video that plays, once they are known. */
+  const mediaColors = ref<LiveBackgroundColors | null>(null);
+  const colors = computed(() => (
+    shown.value.effect === 'media' ? mediaColors.value ?? shown.value.colors : shown.value.colors
+  ));
+
+  return {
+    ...section,
+    override,
+    shown,
+    mediaColors,
+    colors,
+  };
 });

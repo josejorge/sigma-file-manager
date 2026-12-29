@@ -1,0 +1,41 @@
+<!--
+SPDX-License-Identifier: GPL-3.0-or-later
+License: GNU GPLv3 or later. See the license file in the project root for more information.
+Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: omega-icon.svg
+Description: Source of the app icon. After a change, run: npx tauri icon src/omega/logo/omega-icon.svg
+Author: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-12-29
+Last edit date: 2026-12-29
+Version: 1.0.0
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232b52"/>
+      <stop offset="0.55" stop-color="#10132a"/>
+      <stop offset="1" stop-color="#2a1238"/>
+    </linearGradient>
+    <linearGradient id="omega" gradientUnits="userSpaceOnUse" x1="240" y1="200" x2="790" y2="820">
+      <stop offset="0" stop-color="#22e6ff"/>
+      <stop offset="0.5" stop-color="#6d7bff"/>
+      <stop offset="1" stop-color="#ff3fa4"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ff3fa4" stop-opacity="0.5"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+  </defs>
+  <rect x="40" y="40" width="944" height="944" rx="220" fill="url(#glass)"/>
+  <rect x="48" y="48" width="928" height="928" rx="212" fill="none" stroke="url(#edge)" stroke-width="16"/>
+  <g fill="none" stroke="url(#omega)" stroke-linecap="round" stroke-linejoin="round">
+    <path filter="url(#glow)" opacity="0.85" stroke-width="112" d="M250 794H400V724A260 260 0 1 1 624 724V794H774"/>
+    <path stroke-width="100" d="M250 794H400V724A260 260 0 1 1 624 724V794H774"/>
+  </g>
+</svg>

@@ -9,7 +9,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2020-02-17
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.2.0
 -->
 
 <script setup lang="ts">
@@ -27,6 +27,7 @@ import { PageIframeLayout } from '@/layouts';
 import FileBrowserDragOverlay from '@/modules/navigator/components/file-browser/file-browser-drag-overlay.vue';
 import LiveBackground from '@/omega/live-background/live-background.vue';
 import { useSidebarGroupsStore } from '@/omega/sidebar-groups/store';
+import { useThemeStudio } from '@/omega/theme-studio/apply-theme';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useEmbedPages } from '@/modules/extensions/composables/use-embed-pages';
 import ExtensionDialog from '@/modules/extensions/components/extension-dialog.vue';
@@ -39,6 +40,7 @@ const userSettingsStore = useUserSettingsStore();
 const { activeEmbedPageId, visitedEmbedPages } = useEmbedPages();
 // Started here so the groups follow renamed files even before the sidebar was opened.
 useSidebarGroupsStore();
+useThemeStudio();
 </script>
 
 <template>

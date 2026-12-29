@@ -18,6 +18,7 @@ import { computed, onBeforeUnmount, watch } from 'vue';
 import { MediaCrossfade } from '@/components/ui/media-crossfade';
 import { useBackgroundMedia } from '@/modules/home/composables/use-background-media';
 import { useDisplayMedia } from '@/modules/home/composables/use-display-media';
+import { readMediaPalette } from '@/omega/theme-studio/media-palette';
 import { useAppStateStore } from '@/stores/runtime/app-state';
 import { createLiveBackgroundMediaTarget } from './media-target';
 import ShaderCanvas from './shader-canvas.vue';
@@ -27,7 +28,7 @@ import './glass.css';
 const store = useLiveBackgroundStore();
 const appStateStore = useAppStateStore();
 
-const settings = computed(() => store.settings);
+const settings = computed(() => store.shown);
 const isEnabled = computed(() => store.isLoaded && settings.value.enabled);
 /** Null while the user's own media plays. */
 const shaderEffect = computed(() => (settings.value.effect === 'media' ? null : settings.value.effect));
@@ -40,6 +41,16 @@ const { displayUrl, displayType, markMediaUnusable } = useDisplayMedia(() => {
     ? resolveMediaSelection(mediaTarget.getSelection(), mediaTarget.selectionOptions)?.item ?? null
     : null;
 });
+
+// Lets the accent color follow the user's own picture or video.
+watch([displayUrl, displayType], async ([url, type]) => {
+  const colors = url ? await readMediaPalette(url, type === 'video') : undefined;
+
+  // Another picture may have been chosen meanwhile.
+  if (url === displayUrl.value) {
+    store.mediaColors = colors ?? null;
+  }
+}, { immediate: true });
 
 // glass.css makes the panels see-through while these are set.
 watch([isEnabled, () => settings.value.panelOpacity], ([enabled, panelOpacity]) => {

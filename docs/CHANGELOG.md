@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.6.0
+Version: 1.7.0
 -->
 
 # Omega Explorer changelog
@@ -24,6 +24,14 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   adjustable. Effects react to the mouse and to navigation. Pausing when idle is off by default.
 - **Live home banner**: flowing "Liquid silk" in the live background's colors replaces the forest picture as the default.
   Choosing a picture or video replaces it; the banner's gear menu brings it back. Silk is also a background effect.
+- **Theme studio** (`src/omega/theme-studio`), behind the palette button in the window toolbar and in Appearance:
+  - Accent color, panel tint and brightness, rounded corners, glass blur, glow and animation speed, all changed live.
+  - The accent can follow the live background, including the main color of your own picture or video.
+  - Eight built-in looks. Save your own, each with its background effect and colors.
+  - A look for a folder and everything inside it. The window fades from one look to the other.
+  - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
+  - Works on top of the light, dark and extension themes. Can be switched off.
+- **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
 - **OneCommander layout** (`src/omega/panes`, `src/omega/sidebar-groups`):
   - Split view can stack its panes top and bottom, with a button next to the split view button.
   - A preview in each pane, below the list or beside it in wide panes. Its size can be dragged. Off by default.

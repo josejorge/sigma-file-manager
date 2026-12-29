@@ -19,6 +19,7 @@ import { useI18n } from 'vue-i18n';
 import { refDebounced, useElementSize } from '@vueuse/core';
 import { useFileBrowserContext } from '@/modules/navigator/components/file-browser/composables/use-file-browser-context';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
+import { useFolderTransition } from '@/omega/theme-studio/use-folder-transition';
 import type { DirEntry } from '@/types/dir-entry';
 import { getParentPath } from '@/utils/normalize-path';
 import { fitColumns, getColumnPaths } from './column-paths';
@@ -49,6 +50,7 @@ const store = useMillerStore();
 const liveBackgroundStore = useLiveBackgroundStore();
 
 const rootRef = ref<HTMLElement | null>(null);
+const currentRef = ref<HTMLElement | null>(null);
 const columnsRef = ref<HTMLElement | null>(null);
 const { width: totalWidth } = useElementSize(rootRef);
 
@@ -87,9 +89,11 @@ const columnsWidth = computed(() => columnFit.value.count * columnFit.value.widt
 
 const colorStyle = computed(() => ({
   '--miller-column-width': `${store.settings.columnWidth}px`,
-  '--miller-color-a': liveBackgroundStore.settings.colors[0],
-  '--miller-color-b': liveBackgroundStore.settings.colors[1],
+  '--miller-color-a': liveBackgroundStore.colors[0],
+  '--miller-color-b': liveBackgroundStore.colors[1],
 }));
+
+useFolderTransition(currentRef);
 
 let lastMovedAt = 0;
 
@@ -178,7 +182,10 @@ function startResize(event: PointerEvent) {
       />
     </div>
 
-    <div class="miller-browser__current">
+    <div
+      ref="currentRef"
+      class="miller-browser__current"
+    >
       <slot />
     </div>
 

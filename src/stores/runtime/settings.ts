@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2025-12-15
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { defineStore } from 'pinia';
 import {
@@ -220,6 +220,7 @@ export const useSettingsStore = defineStore('settings', () => {
       { default: HomePageMediaBannerSection },
       { default: DriveCardSection },
       { default: LiveBackgroundSection },
+      { default: ThemeStudioSection },
       { default: VisualEffectsSection },
       { default: VisualFiltersSection },
       { default: SystemIconsSection },
@@ -261,6 +262,7 @@ export const useSettingsStore = defineStore('settings', () => {
       import('@/modules/settings/ui/categories/appearance/home-page-media-banner.vue'),
       import('@/modules/settings/ui/categories/appearance/drive-card.vue'),
       import('@/omega/live-background/live-background-settings.vue'),
+      import('@/omega/theme-studio/theme-studio-settings.vue'),
       import('@/modules/settings/ui/categories/appearance/visual-effects.vue'),
       import('@/modules/settings/ui/categories/appearance/visual-filters.vue'),
       import('@/modules/settings/ui/categories/appearance/system-icons.vue'),
@@ -392,6 +394,13 @@ export const useSettingsStore = defineStore('settings', () => {
         titleKey: 'omega.liveBackground.title',
         tags: 'omega.liveBackground.searchTags',
         component: markRaw(LiveBackgroundSection),
+        category: 'appearance',
+      },
+      {
+        key: 'omegaThemeStudio',
+        titleKey: 'omega.themeStudio.title',
+        tags: 'omega.themeStudio.searchTags',
+        component: markRaw(ThemeStudioSection),
         category: 'appearance',
       },
       {

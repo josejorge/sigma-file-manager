@@ -11,7 +11,7 @@
 [data-omega-glass] {
   /* Bars that content scrolls under need more cover to stay readable. */
   --omega-bar-opacity: calc(var(--omega-panel-opacity) * 0.6);
-  --omega-bar-blur: 18px;
+  --omega-bar-blur: calc(var(--backdrop-filter-blur) * 0.56);
 }
 
 /* Keeps the background, which has a negative z-index, inside the app and over its base color. */

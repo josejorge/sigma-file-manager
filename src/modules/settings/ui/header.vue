@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: header.vue
+Description: Top of the settings page, with the app name and version.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-15
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 <!--
 File: header.vue
@@ -23,9 +32,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import logoImage from '@/assets/icons/logo-1024x1024.png';
 import { useAppUpdater } from '@/modules/app-updater';
 import { formatAppVersionInfo } from '@/modules/settings/utils/app-version-info';
+import OmegaLogo from '@/omega/logo/omega-logo.vue';
 import { usePlatformStore } from '@/stores/runtime/platform';
 import { copyTextWithToast } from '@/utils/copy-text-with-toast';
 import { getPlatformInfo } from '@/utils/platform-info';
@@ -51,10 +60,7 @@ async function copyVersionInfo() {
 
 <template>
   <div class="settings-header">
-    <img
-      :src="logoImage"
-      alt=""
-    >
+    <OmegaLogo class="settings-header__logo" />
     <div class="settings-header__content">
       <div class="settings-header__title-row">
         <h2 class="settings-header__title">
@@ -92,7 +98,7 @@ async function copyVersionInfo() {
   gap: 1.25rem;
 }
 
-.settings-header img {
+.settings-header__logo {
   width: 64px;
   height: 64px;
 }
@@ -133,7 +139,7 @@ async function copyVersionInfo() {
     gap: 1rem;
   }
 
-  .settings-header img {
+  .settings-header__logo {
     width: 36px;
     height: 36px;
   }

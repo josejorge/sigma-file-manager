@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: nav-sidebar.vue
+Description: Main navigation at the side of the window.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-15
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -10,6 +19,7 @@ import { useRouter } from 'vue-router';
 import {
   BlocksIcon, HardDriveIcon, NetworkIcon, Trash2Icon, TrashIcon, UsbIcon,
 } from '@lucide/vue';
+import OmegaLogo from '@/omega/logo/omega-logo.vue';
 import { useAppStore } from '@/stores/runtime/app';
 import { useAppWindowStore } from '@/stores/runtime/app-window';
 import { useExtensionsStore } from '@/stores/runtime/extensions';
@@ -169,12 +179,11 @@ function getDriveIcon(drive: {
       :data-tauri-drag-region="windowDragRegion"
     >
       <div class="nav-sidebar-header-logo">
-        <img
+        <OmegaLogo
           :data-tauri-drag-region="windowDragRegion"
-          src="@/assets/icons/logo-32x32.png"
-          width="20"
-          height="20"
-        >
+          width="22"
+          height="22"
+        />
       </div>
     </div>
 

@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: motion.ts
+// Description: Animation timings of the app, for CSS and scripts.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-17
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { shallowRef } from 'vue';
 import type { AnimationMode } from '@/types/user-settings';
@@ -40,8 +49,26 @@ export function normalizeAnimationMode(value: unknown): AnimationMode {
   return value === 'short' || value === 'long' ? value : 'none';
 }
 
+let currentMode: AnimationMode = 'none';
+/** Set by Omega's Theme studio. 2 is twice as fast. */
+let speed = 1;
+
+export function setMotionSpeed(newSpeed: number) {
+  if (newSpeed !== speed) {
+    speed = newSpeed;
+    applyMotion(currentMode);
+  }
+}
+
 export function applyMotion(mode: AnimationMode) {
-  motion.value = timings[mode];
+  currentMode = mode;
+  const { quick, standard, layout, stagger } = timings[mode];
+  motion.value = {
+    quick: Math.round(quick / speed),
+    standard: Math.round(standard / speed),
+    layout: Math.round(layout / speed),
+    stagger: Math.round(stagger / speed),
+  };
 
   if (typeof document === 'undefined') {
     return;

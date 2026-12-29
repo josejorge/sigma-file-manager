@@ -20,8 +20,8 @@ export function createLiveBackgroundMediaTarget(): BackgroundMediaTarget {
   return {
     id: 'omega-live-background',
     getSelection: () => ({
-      mediaId: store.settings.mediaId,
-      index: store.settings.mediaIndex,
+      mediaId: store.shown.mediaId,
+      index: store.shown.mediaIndex,
     }),
     applySelection: selection => store.update({
       mediaId: selection.mediaId,
