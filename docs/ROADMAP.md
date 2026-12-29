@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.11.0
+Version: 1.12.0
 -->
 
 # Omega Explorer roadmap
@@ -80,11 +80,12 @@ plays depends on the codecs WebView2 supports.
 - [x] Accent colors taken from the background.
 - [x] Folder-open transitions and themes per folder.
 - [x] Omega logo and icon.
-- [ ] Animated file and folder icons. Icon themes already exist (as extensions) and icons are drawn as plain images, so
-  animated SVG, WebP, APNG and GIF should play. To check: that they really do, how smooth a folder with hundreds of them
-  is, and whether they can play only under the mouse, which plain images can't do.
-- [ ] Find out if animated icon packs can be made in batches, for example by agents: one style guide, one set of
-  animations, and an automatic check of every icon.
+- [x] Animated file and folder icons: three packs that move under the mouse, always or never. Tested: 368 of them moving
+  at once ran at 34 frames per second and a full gallery at 54; under the mouse there is no loss. Animated SVG images from
+  icon theme extensions play too, but always, and without the app's colors.
+- [x] Animated icon packs can be made in batches: icons are data (lines, color, one of 12 movements), a pack is a style of
+  about ten lines, and a test checks every icon.
+- [ ] More packs and icons, and packs loaded from a file.
 
 ## 6. Motion everywhere
 

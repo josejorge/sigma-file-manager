@@ -1,6 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: icon-theme.ts
+// Description: Types and ids of the icon themes.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-05-18
+// Last edit date: 2026-12-29
+// Version: 1.1.0
+
+import { getIconPack } from '@/omega/icon-packs/packs';
+import type { IconPack } from '@/omega/icon-packs/packs';
 
 export const BUILTIN_NAVIGATOR_ICON_THEME_IDS = {
   default: 'builtin:default',
@@ -20,6 +32,10 @@ export type ParsedNavigatorIconThemeId
     kind: 'extension';
     extensionId: string;
     themeId: string;
+  }
+  | {
+    kind: 'pack';
+    pack: IconPack;
   };
 
 export type NavigatorIconThemeOption = {
@@ -65,6 +81,15 @@ export function parseNavigatorIconThemeId(value: string | null | undefined): Par
     return {
       kind: 'builtin',
       themeId: value,
+    };
+  }
+
+  const pack = getIconPack(value);
+
+  if (pack) {
+    return {
+      kind: 'pack',
+      pack,
     };
   }
 

@@ -1,8 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: extension-icon-themes.ts
+// Description: Loads icon themes from extensions and lists all icon themes.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-05-18
+// Last edit date: 2026-12-29
+// Version: 1.1.0
 
 import { convertFileSrc } from '@tauri-apps/api/core';
+import { getIconPackThemeId, ICON_PACKS } from '@/omega/icon-packs/packs';
 import type { ExtensionIconThemeContribution } from '@sigma-file-manager/api';
 import type { InstalledExtension } from '@/types/extension';
 import {
@@ -248,6 +258,11 @@ export function getBuiltinNavigatorIconThemeOptions(
       label: translate('common.system'),
       source: 'builtin',
     },
+    ...ICON_PACKS.map(pack => ({
+      id: getIconPackThemeId(pack),
+      label: translate(`omega.iconPacks.packs.${pack}`),
+      source: 'builtin' as const,
+    })),
   ];
 }
 

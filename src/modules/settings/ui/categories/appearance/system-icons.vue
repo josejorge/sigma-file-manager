@@ -3,6 +3,17 @@ License: GNU GPLv3 or later. See the license file in the project root for more i
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 -->
 
+<!--
+File: system-icons.vue
+Description: Chooses the icon themes of files and folders.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-01-10
+Last edit date: 2026-12-29
+Version: 1.1.0
+-->
+
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -10,6 +21,7 @@ import { BaseCombobox } from '@/components/base';
 import { SettingsItem } from '@/modules/settings';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useExtensionsStore } from '@/stores/runtime/extensions';
+import IconPackOptions from '@/omega/icon-packs/icon-pack-options.vue';
 import { ImageIcon } from '@lucide/vue';
 import {
   BUILTIN_NAVIGATOR_ICON_THEME_IDS,
@@ -124,6 +136,7 @@ const selectedFileIconTheme = computed({
             :empty-text="t('common.noData')"
           />
         </div>
+        <IconPackOptions />
       </div>
     </template>
   </SettingsItem>

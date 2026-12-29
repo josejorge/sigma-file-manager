@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-navigator-item-icon.ts
+// Description: Finds the icon of a file or folder in the chosen icon theme.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-05-18
+// Last edit date: 2026-12-29
+// Version: 1.1.0
 
 import { computed, ref, watch, type Ref } from 'vue';
 import type { Component } from 'vue';
@@ -18,6 +27,7 @@ import {
 import { resolveLoadedIconThemeIcon } from '@/modules/icon-theme/resolver';
 import { isRecycleBinVirtualPath, isVirtualLocationPath } from '@/utils/virtual-locations';
 import type { DriveEntryMetadata } from '@/types/drive-info';
+import { getPackIcon } from '@/omega/icon-packs/pack-icon';
 import { getDriveIconComponent } from '@/utils/drive-icon';
 
 interface NavigatorItemIconParams {
@@ -176,6 +186,14 @@ export function useNavigatorItemIcon(params: NavigatorItemIconParams) {
 
     if (isIconPending.value) {
       return NavigatorItemIconPlaceholder;
+    }
+
+    if (parsedTheme.value?.kind === 'pack') {
+      return getPackIcon(parsedTheme.value.pack, {
+        name: name.value,
+        extension: extension.value,
+        isDirectory: isDir.value,
+      });
     }
 
     return getDefaultFileIconComponent({

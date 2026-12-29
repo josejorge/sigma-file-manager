@@ -5,7 +5,7 @@
  * Company: Parlee Conseiller, Inc.
  * Date: 2026-12-29
  * Last edit date: 2026-12-29
- * Version: 1.0.0
+ * Version: 1.1.0
  */
 
 .omega-age-stripe {
@@ -46,6 +46,10 @@
 .omega-visual__placeholder {
   color: hsl(var(--muted-foreground));
   opacity: 0.75;
+}
+
+.omega-visual__placeholder.omega-pack-icon {
+  opacity: 1;
 }
 
 .omega-visual__picture {

@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.2.0
 -->
 
 <script setup lang="ts">
@@ -21,6 +21,7 @@ import { PlayIcon } from '@lucide/vue';
 import { useSystemIcon } from '@/composables/use-system-icon';
 import { FILE_EXTENSIONS } from '@/constants';
 import FileBrowserEntryIcon from '@/modules/navigator/components/file-browser/file-browser-entry-icon.vue';
+import { getIconPack } from '@/omega/icon-packs/packs';
 import { getAgeGroup } from '@/omega/panes/age-group';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import type { DirEntry } from '@/types/dir-entry';
@@ -33,6 +34,8 @@ import './file-views.css';
 const SMALL_ICON_SIZE = 18;
 /** Icons look best with some room around them. */
 const ICON_SHARE = 0.62;
+/** The drawings of the icon packs already have that room. */
+const PACK_ICON_SHARE = 0.92;
 /** Rows that are scrolled past quickly should not load anything. */
 const LOAD_DELAY_MS = 90;
 /** These files have an icon of their own instead of a thumbnail. */
@@ -50,6 +53,11 @@ const userSettingsStore = useUserSettingsStore();
 const extension = computed(() => props.entry.ext?.toLowerCase() ?? '');
 const isVideo = computed(() => FILE_EXTENSIONS.VIDEO.includes(extension.value));
 const hasOwnIcon = computed(() => props.size > 0 && props.entry.is_file && OWN_ICON_EXTENSIONS.includes(extension.value));
+const iconShare = computed(() => {
+  const { folderIconTheme, fileIconTheme } = userSettingsStore.userSettings.navigator;
+
+  return getIconPack(props.entry.is_dir ? folderIconTheme : fileIconTheme) ? PACK_ICON_SHARE : ICON_SHARE;
+});
 /** Someone who chose an icon theme wants to see its folders. */
 const hasFolderArt = computed(() => (
   props.size > 0
@@ -152,7 +160,7 @@ const pictureUrl = computed(() => (hasOwnIcon.value ? systemIconSrc.value : thum
       <FileBrowserEntryIcon
         v-if="!isShown"
         :entry="props.entry"
-        :size="Math.round(props.size * ICON_SHARE)"
+        :size="Math.round(props.size * iconShare)"
         class="omega-visual__placeholder"
       />
       <img
