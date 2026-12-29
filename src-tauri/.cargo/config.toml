@@ -1,0 +1,15 @@
+# File: config.toml
+# Description: Build settings for Omega Explorer's development builds. Release builds are not affected.
+# Author: Jose-Jorge HERNANDEZ
+# Company: Parlee Conseiller, Inc.
+# Date: 2026-12-29
+# Last edit date: 2026-12-29
+# Version: 1.0.0
+
+# Full debugging data took over 20 GB. This keeps the line numbers in error messages.
+[profile.dev]
+debug = "line-tables-only"
+
+# Libraries are not debugged, so they need no debugging data at all.
+[profile.dev.package."*"]
+debug = false
