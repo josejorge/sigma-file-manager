@@ -8,10 +8,10 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { describe, expect, it } from 'vitest';
-import { fitColumns, getColumnPaths, getRowWindow } from '../column-paths';
+import { fitColumns, getColumnPaths } from '../column-paths';
 import { parseMillerSettings } from '../settings';
 
 describe('getColumnPaths', () => {
@@ -41,27 +41,6 @@ describe('fitColumns', () => {
     expect(fitColumns(available, 200, columnCount)).toEqual({
       count,
       width,
-    });
-  });
-});
-
-describe('getRowWindow', () => {
-  it('draws the visible rows and some extra', () => {
-    expect(getRowWindow(3200, 320, 32, 5000, 5)).toEqual({
-      start: 95,
-      end: 115,
-    });
-  });
-
-  it('stays inside short lists', () => {
-    expect(getRowWindow(0, 600, 32, 3, 5)).toEqual({
-      start: 0,
-      end: 3,
-    });
-    // The list became shorter while it was scrolled down.
-    expect(getRowWindow(9000, 600, 32, 3, 5)).toEqual({
-      start: 3,
-      end: 3,
     });
   });
 });

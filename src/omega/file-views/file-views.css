@@ -1,0 +1,179 @@
+/*
+ * File: file-views.css
+ * Description: Thumbnails, folders, age stripes and detail lines of rich rows.
+ * Author: Jose-Jorge HERNANDEZ
+ * Company: Parlee Conseiller, Inc.
+ * Date: 2026-12-29
+ * Last edit date: 2026-12-29
+ * Version: 1.0.0
+ */
+
+.omega-age-stripe {
+  display: none;
+  width: 4px;
+  height: calc(100% - 4px);
+  flex-shrink: 0;
+  align-self: center;
+  border-radius: 4px;
+  background-color: var(--omega-age-color, transparent);
+}
+
+[data-omega-age-badges] .omega-age-stripe {
+  display: block;
+}
+
+[data-omega-age-badges] .omega-age-stripe[data-omega-age="hour"] {
+  box-shadow: 0 0 8px var(--omega-age-color);
+}
+
+.omega-visual {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.omega-visual__small-icon {
+  flex-shrink: 0;
+  color: hsl(var(--muted-foreground));
+}
+
+.omega-visual__small-icon--folder {
+  color: hsl(var(--primary));
+}
+
+.omega-visual__placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 0.75;
+}
+
+.omega-visual__picture {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-sm);
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity var(--motion-layout) var(--motion-ease), transform var(--motion-layout) var(--motion-ease);
+}
+
+.omega-visual__picture--shown {
+  opacity: 1;
+  transform: none;
+}
+
+.omega-visual--icon .omega-visual__picture {
+  padding: 8%;
+  border-radius: 0;
+  object-fit: contain;
+}
+
+.omega-visual__play {
+  position: relative;
+  color: #ffffff;
+  fill: #ffffff;
+  filter: drop-shadow(0 1px 4px rgb(0 0 0 / 80%));
+  opacity: 0.9;
+}
+
+/* Pictures come a little closer under the mouse. */
+:is(.file-browser-list-view__entry, .miller-column__row):hover .omega-visual__picture--shown {
+  transform: scale(1.07);
+}
+
+.omega-folder {
+  position: relative;
+  width: 92%;
+  height: 74%;
+  perspective: 160px;
+}
+
+.omega-folder__back,
+.omega-folder__sheet,
+.omega-folder__front {
+  position: absolute;
+  border-radius: 9%;
+  inset: 0;
+}
+
+.omega-folder__back {
+  background: linear-gradient(hsl(var(--primary) / 95%), hsl(var(--primary) / 55%));
+  clip-path: polygon(0 8%, 5% 0, 36% 0, 44% 13%, 95% 13%, 100% 20%, 100% 100%, 0 100%);
+  filter: brightness(0.72);
+}
+
+.omega-folder__sheet {
+  overflow: hidden;
+  background: linear-gradient(#ffffff, #cfd6e4);
+  inset: 22% 7% 8%;
+  transition: transform var(--motion-layout) var(--motion-ease);
+}
+
+.omega-folder__sheet img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.omega-folder__front {
+  background: linear-gradient(160deg, color-mix(in srgb, hsl(var(--primary)) 82%, #ffffff), hsl(var(--primary)) 60%, color-mix(in srgb, hsl(var(--primary)) 82%, #000000));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+  inset: 27% 0 0;
+  transform-origin: bottom;
+  transition: transform var(--motion-layout) var(--motion-ease);
+}
+
+/* Leaves most of the picture in view. */
+.omega-folder--cover .omega-folder__sheet {
+  inset: 14% 5% 8%;
+}
+
+.omega-folder--cover .omega-folder__front {
+  inset: 76% 0 0;
+}
+
+:is(.file-browser-list-view__entry, .miller-column__row):hover .omega-folder__front {
+  transform: rotateX(-32deg);
+}
+
+:is(.file-browser-list-view__entry, .miller-column__row):hover .omega-folder__sheet {
+  transform: translateY(-7%);
+}
+
+.omega-details {
+  display: flex;
+  overflow: hidden;
+  min-width: 0;
+  align-items: center;
+  color: hsl(var(--muted-foreground));
+  font-size: 11px;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.omega-details bdi:nth-of-type(n + 2) {
+  color: color-mix(in srgb, hsl(var(--primary)) 55%, hsl(var(--muted-foreground)));
+}
+
+.omega-details bdi:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.omega-details__age {
+  flex-shrink: 0;
+  border-radius: 4px;
+  background-color: hsl(var(--foreground) / 10%);
+  color: hsl(var(--foreground));
+  font-size: 10px;
+  line-height: 15px;
+  padding-inline: 5px;
+}
+
+[data-omega-age-badges] .omega-details__age[data-omega-age] {
+  background-color: color-mix(in srgb, var(--omega-age-color) 22%, transparent);
+  color: color-mix(in srgb, var(--omega-age-color) 62%, hsl(var(--foreground)));
+}

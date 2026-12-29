@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.1.1
 -->
 
 <script setup lang="ts">
@@ -21,6 +21,7 @@ import {
 } from '@lucide/vue';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
+import ViewPicker from './file-views/view-picker.vue';
 import { useMillerStore } from './miller/store';
 import { FOLDER_PICTURE_LIMITS } from './panes/settings';
 import { usePanesStore } from './panes/store';
@@ -64,6 +65,7 @@ const options = computed(() => [
 </script>
 
 <template>
+  <ViewPicker />
   <!-- The class names belong to the menu, so these rows look like the others. -->
   <label
     v-for="option in options"

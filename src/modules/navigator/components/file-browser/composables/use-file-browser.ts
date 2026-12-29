@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-file-browser.ts
+// Description: State and actions of one file browser pane.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-02-16
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import {
   ref, computed, nextTick, toRef, onUnmounted, watch,
@@ -40,6 +49,7 @@ import { useFileBrowserDrag } from './use-file-browser-drag';
 import { useFileBrowserInternalDropHandler } from './use-file-browser-internal-drop';
 import { useFileBrowserExternalDrop } from './use-file-browser-external-drop';
 import { useFileBrowserVirtualLayout } from './use-file-browser-virtual-layout';
+import { useFileViewsStore } from '@/omega/file-views/store';
 import { useFileBrowserBoxSelection } from './use-file-browser-box-selection';
 import { useNavigatorImageThumbnails } from '@/modules/navigator/composables/use-navigator-image-thumbnails';
 import { useShellThumbnails } from './use-shell-thumbnails';
@@ -384,10 +394,12 @@ export function useFileBrowser(options: UseFileBrowserOptions) {
     if (isExternalMode) return undefined;
     return userStatsStore.getFolderPinMatcher(dataSource.currentPath.value, userSettingsStore.userSettings.navigator.pinFavorites);
   });
+  const fileViewsStore = useFileViewsStore();
   const virtualLayout = useFileBrowserVirtualLayout({
     entries: dataSource.entries,
     layout: options.layout,
     entryDescription: options.entryDescription,
+    entryHeight: entry => fileViewsStore.getListRowLook(entry).height,
     increaseFileViewGaps: () => increaseFileViewGaps.value,
     grouping: () => grouping.value,
     entryRank: options.entryRank,

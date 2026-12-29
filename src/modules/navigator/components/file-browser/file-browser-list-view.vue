@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: file-browser-list-view.vue
+Description: The rows of the file list.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-27
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -18,6 +27,9 @@ import { useMediaDetailsStore } from '@/stores/runtime/media-details';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { usePlatformStore } from '@/stores/runtime/platform';
 import FileBrowserEntryIcon from './file-browser-entry-icon.vue';
+import EntryDetails from '@/omega/file-views/entry-details.vue';
+import EntryVisual from '@/omega/file-views/entry-visual.vue';
+import { useFileViewsStore } from '@/omega/file-views/store';
 import FileBrowserOnlineOnlyIcon from './file-browser-online-only-icon.vue';
 import { useRelativeDateDisplayClock } from '@/composables/use-relative-date-display';
 import { getEntryAccessibleName } from './utils/entry-accessible-name';
@@ -119,6 +131,8 @@ interface FileBrowserListDisplayRow extends FileBrowserListVirtualRow {
   takenDate: FileBrowserListDateDisplay;
   mediaTexts: Partial<Record<MediaListColumnId, string>>;
   linkTargetKindLabel: string;
+  /** Omega's file view for this row. Each view has its own row height, which is part of the memo key. */
+  look: ReturnType<typeof fileViewsStore.getListRowLook>;
   memoKey: string;
 }
 
@@ -149,6 +163,7 @@ const itemCountsStore = useItemCountsStore();
 const mediaDetailsStore = useMediaDetailsStore();
 const userSettingsStore = useUserSettingsStore();
 const platformStore = usePlatformStore();
+const fileViewsStore = useFileViewsStore();
 const { clipboardItems, clipboardType, showClipboardUi } = storeToRefs(clipboardStore);
 const { t, locale } = useI18n();
 const activeTagSelectorPath = ref<string | null>(null);
@@ -405,6 +420,7 @@ function handleEntryKeydown(event: KeyboardEvent, entry: DirEntry): void {
 
 function getEntryStyle(row: FileBrowserListVirtualRow): Record<string, string> {
   return {
+    minHeight: `${row.size}px`,
     height: `${row.size}px`,
   };
 }
@@ -532,6 +548,7 @@ function createDisplayRow(row: FileBrowserListVirtualRow): FileBrowserListDispla
     takenDate,
     mediaTexts,
     linkTargetKindLabel,
+    look: fileViewsStore.getListRowLook(entry),
     memoKey: memoParts.join('|'),
   };
 }
@@ -627,6 +644,7 @@ const visibleRows = computed<FileBrowserListVisibleRow[]>(() => {
               'file-browser-list-view__entry--file': row.entry.is_file,
               'file-browser-list-view__entry--hidden': row.entry.is_hidden,
               'file-browser-list-view__entry--dimmed': row.isDimmed,
+              'file-browser-list-view__entry--tight': row.look.height !== undefined,
             }"
             :style="row.entryStyle"
             :data-entry-path="row.entry.path"
@@ -645,7 +663,13 @@ const visibleRows = computed<FileBrowserListVisibleRow[]>(() => {
               role="gridcell"
               class="file-browser-list-view__entry-name"
             >
+              <EntryVisual
+                v-if="row.look.hasDetails"
+                :entry="row.entry"
+                :size="row.look.thumbnail"
+              />
               <FileBrowserEntryIcon
+                v-else
                 :entry="row.entry"
                 :size="18"
                 class="file-browser-list-view__entry-icon"
@@ -674,6 +698,10 @@ const visibleRows = computed<FileBrowserListVisibleRow[]>(() => {
                     </span>
                   </span>
                 </div>
+                <EntryDetails
+                  v-if="row.look.hasDetails"
+                  :entry="row.entry"
+                />
                 <span
                   v-if="row.entryDescription"
                   class="file-browser-list-view__entry-description"
@@ -783,6 +811,11 @@ const visibleRows = computed<FileBrowserListVisibleRow[]>(() => {
   scroll-margin-top: var(--file-browser-list-header-height);
   text-align: start;
   user-select: none;
+}
+
+/* The file view sets the height, so the content only needs to be centered. */
+.file-browser-list-view__entry--tight {
+  padding-block: 0;
 }
 
 .file-browser-list-view__entry:focus-visible {

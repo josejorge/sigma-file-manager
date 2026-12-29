@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { getParentPath } from '@/utils/normalize-path';
 import { normalizePathForComparison } from '@/utils/file-operation-paths';
@@ -50,27 +50,5 @@ export function fitColumns(available: number, columnWidth: number, columnCount: 
   return {
     count: 1,
     width: available,
-  };
-}
-
-export type RowWindow = {
-  start: number;
-  end: number;
-};
-
-/** The rows to draw. Folders can have thousands of items, so only the visible ones exist. */
-export function getRowWindow(
-  scrollTop: number,
-  viewportHeight: number,
-  rowHeight: number,
-  rowCount: number,
-  extraRows: number,
-): RowWindow {
-  const start = Math.max(0, Math.floor(scrollTop / rowHeight) - extraRows);
-  const end = Math.min(rowCount, Math.ceil((scrollTop + viewportHeight) / rowHeight) + extraRows);
-
-  return {
-    start: Math.min(start, end),
-    end,
   };
 }

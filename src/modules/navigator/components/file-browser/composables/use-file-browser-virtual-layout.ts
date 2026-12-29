@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-file-browser-virtual-layout.ts
+// Description: Positions of the rows and cards of the file list, so only the visible ones are drawn.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-05-05
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import {
   computed,
@@ -136,11 +145,17 @@ function escapeCssAttribute(value: string): string {
   return typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(value) : value.replace(/"/g, '\\"');
 }
 
+/** Omega's file views have rows of other heights. Undefined keeps the normal height. */
+type EntryHeight = (entry: DirEntry) => number | undefined;
+
 function getEntryDescriptionHeight(
   entry: DirEntry,
   entryDescription?: (entry: DirEntry) => string | undefined,
+  entryHeight?: EntryHeight,
 ): number {
-  return entryDescription?.(entry) ? LIST_ENTRY_WITH_DESCRIPTION_HEIGHT : LIST_ENTRY_HEIGHT;
+  const height = entryHeight?.(entry) ?? LIST_ENTRY_HEIGHT;
+
+  return entryDescription?.(entry) ? Math.max(height, LIST_ENTRY_WITH_DESCRIPTION_HEIGHT) : height;
 }
 
 export function resolveViewportContentWidth(viewport: HTMLElement): number {
@@ -165,8 +180,9 @@ function appendListEntryRow(
   entryIndex: number,
   offset: number,
   entryDescription?: (entry: DirEntry) => string | undefined,
+  entryHeight?: EntryHeight,
 ): number {
-  const size = getEntryDescriptionHeight(entry, entryDescription);
+  const size = getEntryDescriptionHeight(entry, entryDescription, entryHeight);
   const row: FileBrowserListVirtualRow = {
     type: 'list-entry',
     key: `list:${entry.path}`,
@@ -184,6 +200,7 @@ function appendListEntryRow(
 function createListRows(
   sections: FileBrowserEntrySection[],
   entryDescription?: (entry: DirEntry) => string | undefined,
+  entryHeight?: EntryHeight,
 ): FileBrowserVirtualRow[] {
   const rows: FileBrowserVirtualRow[] = [];
   let offset = 0;
@@ -207,7 +224,7 @@ function createListRows(
     }
 
     for (const entry of section.entries) {
-      offset = appendListEntryRow(rows, entry, entryIndex, offset, entryDescription);
+      offset = appendListEntryRow(rows, entry, entryIndex, offset, entryDescription, entryHeight);
       entryIndex += 1;
     }
   }
@@ -399,6 +416,7 @@ export function createFileBrowserVirtualRows(options: {
   layout: 'list' | 'grid' | undefined;
   viewportWidth: number;
   entryDescription?: (entry: DirEntry) => string | undefined;
+  entryHeight?: EntryHeight;
   increaseFileViewGaps?: boolean;
   grouping: NavigatorGrouping;
   getEntryRank?: FileBrowserEntryRank;
@@ -418,7 +436,7 @@ export function createFileBrowserVirtualRows(options: {
     );
   }
 
-  return createListRows(sections, options.entryDescription);
+  return createListRows(sections, options.entryDescription, options.entryHeight);
 }
 
 export function getFileBrowserGridNavigationEntry(
@@ -451,6 +469,7 @@ export function useFileBrowserVirtualLayout(options: {
   entries: ComputedRef<DirEntry[]>;
   layout: () => 'list' | 'grid' | undefined;
   entryDescription?: (entry: DirEntry) => string | undefined;
+  entryHeight?: EntryHeight;
   increaseFileViewGaps?: () => boolean;
   grouping: () => NavigatorGrouping;
   entryRank?: () => FileBrowserEntryRank | undefined;
@@ -473,6 +492,7 @@ export function useFileBrowserVirtualLayout(options: {
       layout: options.layout(),
       viewportWidth: viewportWidth.value,
       entryDescription: options.entryDescription,
+      entryHeight: options.entryHeight,
       increaseFileViewGaps: options.increaseFileViewGaps?.(),
       grouping: options.grouping(),
       getEntryRank: options.entryRank?.(),

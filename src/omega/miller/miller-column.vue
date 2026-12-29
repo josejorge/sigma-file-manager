@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 2.0.0
 -->
 
 <script setup lang="ts">
@@ -19,18 +19,24 @@ import {
 } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { ChevronRightIcon } from '@lucide/vue';
-import { useElementSize } from '@vueuse/core';
+import { useElementSize, watchDebounced } from '@vueuse/core';
 import { registerDropContainer, unregisterDropContainer } from '@/composables/use-drop-target-registry';
 import FileBrowserEntryIcon from '@/modules/navigator/components/file-browser/file-browser-entry-icon.vue';
+import { formatShortAge } from '@/omega/file-views/details';
+import EntryDetails from '@/omega/file-views/entry-details.vue';
+import EntryVisual from '@/omega/file-views/entry-visual.vue';
+import { getItemsInView, layoutColumn } from '@/omega/file-views/row-layout';
+import { useFileViewsStore } from '@/omega/file-views/store';
+import { getAgeGroup } from '@/omega/panes/age-group';
+import { useItemCountsStore } from '@/stores/runtime/item-counts';
 import type { DirEntry } from '@/types/dir-entry';
 import { normalizePathForComparison } from '@/utils/file-operation-paths';
 import { getPathDisplayName } from '@/utils/normalize-path';
-import { getRowWindow } from './column-paths';
 import { useFolderEntries } from './use-folder-entries';
 
-/** Must match the row height in the styles below. */
-const ROW_HEIGHT = 32;
-const EXTRA_ROWS = 8;
+/** Drawn above and below what is in view, so quick scrolling shows no gaps. */
+const EXTRA_HEIGHT = 280;
+const COUNT_DELAY_MS = 150;
 const ICON_SIZE = 18;
 
 const props = defineProps<{
@@ -43,25 +49,47 @@ const emit = defineEmits<{
   open: [entry: DirEntry];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const fileViewsStore = useFileViewsStore();
+const itemCountsStore = useItemCountsStore();
 const { entries, isLoaded, hasError } = useFolderEntries(props.path);
 
 const columnRef = ref<HTMLElement | null>(null);
 const listRef = ref<HTMLElement | null>(null);
 const scrollTop = ref(0);
-const { height: listHeight } = useElementSize(listRef);
+const { width: listWidth, height: listHeight } = useElementSize(listRef);
 
-const rowWindow = computed(() => getRowWindow(
-  scrollTop.value, listHeight.value, ROW_HEIGHT, entries.value.length, EXTRA_ROWS,
+const view = computed(() => fileViewsStore.settings.columns);
+const layout = computed(() => layoutColumn(
+  entries.value, view.value, fileViewsStore.settings.thumbnailSize, listWidth.value,
 ));
-const visibleRows = computed(() => {
-  const { start, end } = rowWindow.value;
+const visibleRows = computed(() => (
+  getItemsInView(layout.value, scrollTop.value, listHeight.value, EXTRA_HEIGHT).map(item => ({
+    ...item,
+    entry: item.look.hasDetails ? itemCountsStore.mergeEntry(item.entry) : item.entry,
+    style: {
+      top: `${item.top}px`,
+      left: `${item.left}%`,
+      width: `${item.width}%`,
+      height: `${item.height}px`,
+    },
+  }))
+));
 
-  return entries.value.slice(start, end).map((entry, offset) => ({
-    entry,
-    top: (start + offset) * ROW_HEIGHT,
-  }));
-});
+// The second line of a folder says how many items it has.
+watchDebounced(
+  () => visibleRows.value.filter(row => row.look.hasDetails && row.entry.is_dir).map(row => row.entry.path),
+  (paths, oldPaths) => {
+    if (paths.length > 0 && paths.join('|') !== oldPaths?.join('|')) {
+      void itemCountsStore.requestItemCountsBatch(paths);
+    }
+  },
+  {
+    debounce: COUNT_DELAY_MS,
+    immediate: true,
+  },
+);
+
 const activeIndex = computed(() => {
   if (!props.activePath) {
     return -1;
@@ -72,23 +100,25 @@ const activeIndex = computed(() => {
   return entries.value.findIndex(entry => normalizePathForComparison(entry.path) === activePath);
 });
 
+const activeItem = computed(() => layout.value.items[activeIndex.value]);
+
 /** Keeps the highlighted item in view, but doesn't move the list when it already is. */
 async function revealActiveItem() {
   await nextTick();
   const list = listRef.value;
 
-  if (!list || activeIndex.value < 0) {
+  if (!list || !activeItem.value) {
     return;
   }
 
-  const top = activeIndex.value * ROW_HEIGHT;
+  const { top, height } = activeItem.value;
 
-  if (top < list.scrollTop || top + ROW_HEIGHT > list.scrollTop + list.clientHeight) {
-    list.scrollTop = top - (list.clientHeight - ROW_HEIGHT) / 2;
+  if (top < list.scrollTop || top + height > list.scrollTop + list.clientHeight) {
+    list.scrollTop = top - (list.clientHeight - height) / 2;
   }
 }
 
-watch([activeIndex, isLoaded], revealActiveItem, { immediate: true });
+watch([activeIndex, isLoaded, view], revealActiveItem, { immediate: true });
 
 // Lets the user drop files on the folders in this column.
 let dropContainerId: number | null = null;
@@ -111,6 +141,7 @@ onBeforeUnmount(() => {
   <section
     ref="columnRef"
     class="miller-column"
+    :class="`miller-column--${view}`"
     :aria-label="getPathDisplayName(props.path, t)"
   >
     <header
@@ -132,12 +163,17 @@ onBeforeUnmount(() => {
       </p>
       <div
         class="miller-column__rows"
-        :style="{ height: `${entries.length * ROW_HEIGHT}px` }"
+        :style="{ height: `${layout.height}px` }"
       >
         <span
-          v-if="activeIndex >= 0"
+          v-if="activeItem"
           class="miller-column__highlight"
-          :style="{ transform: `translateY(${activeIndex * ROW_HEIGHT}px)` }"
+          :style="{
+            transform: `translateY(${activeItem.top}px)`,
+            left: `${activeItem.left}%`,
+            width: `${activeItem.width}%`,
+            height: `${activeItem.height}px`,
+          }"
         />
         <button
           v-for="row in visibleRows"
@@ -145,21 +181,46 @@ onBeforeUnmount(() => {
           type="button"
           class="miller-column__row"
           :class="{ 'miller-column__row--hidden-item': row.entry.is_hidden }"
-          :style="{ transform: `translateY(${row.top}px)` }"
+          :style="row.style"
           :title="row.entry.name"
-          :aria-current="row.top === activeIndex * ROW_HEIGHT || undefined"
+          :aria-current="row.entry.path === activeItem?.entry.path || undefined"
           :data-entry-path="row.entry.path"
           :data-drop-target="row.entry.is_dir || undefined"
           @click="emit('open', row.entry)"
         >
+          <EntryVisual
+            v-if="row.look.hasDetails || row.look.thumbnail > 0"
+            :entry="row.entry"
+            :size="row.look.thumbnail"
+            :hide-stripe="!row.look.hasDetails"
+          />
           <FileBrowserEntryIcon
+            v-else
             class="miller-column__icon"
             :entry="row.entry"
             :size="ICON_SIZE"
           />
-          <span class="miller-column__name">{{ row.entry.name }}</span>
+          <span
+            v-if="row.look.hasDetails"
+            class="miller-column__lines"
+          >
+            <span class="miller-column__name">{{ row.entry.name }}</span>
+            <EntryDetails
+              :entry="row.entry"
+              with-age-and-size
+            />
+          </span>
+          <span
+            v-else
+            class="miller-column__name"
+          >{{ row.entry.name }}</span>
+          <span
+            v-if="view === 'standard'"
+            class="omega-details__age"
+            :data-omega-age="getAgeGroup(row.entry.modified_time)"
+          >{{ formatShortAge(row.entry.modified_time, locale) }}</span>
           <ChevronRightIcon
-            v-if="row.entry.is_dir"
+            v-if="row.entry.is_dir && view !== 'grid'"
             class="miller-column__chevron"
             :size="14"
           />
@@ -208,9 +269,6 @@ onBeforeUnmount(() => {
 .miller-column__row {
   position: absolute;
   top: 0;
-  right: 0;
-  left: 0;
-  height: 32px;
   border-radius: var(--radius-sm);
 }
 
@@ -218,7 +276,33 @@ onBeforeUnmount(() => {
 .miller-column__highlight {
   background: linear-gradient(90deg, color-mix(in srgb, var(--miller-color-a) 18%, transparent), color-mix(in srgb, var(--miller-color-b) 42%, transparent));
   box-shadow: inset 2px 0 0 var(--miller-color-a), 0 0 18px -6px var(--miller-color-b);
-  transition: transform var(--motion-layout) var(--motion-ease);
+  transition: transform var(--motion-layout) var(--motion-ease), left var(--motion-layout) var(--motion-ease);
+}
+
+.miller-column__lines {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.miller-column__lines .miller-column__name {
+  flex: none;
+}
+
+.miller-column--grid .miller-column__row {
+  flex-direction: column;
+  justify-content: center;
+  padding: 4px;
+  gap: 5px;
+}
+
+.miller-column--grid .miller-column__name {
+  width: 100%;
+  flex: none;
+  font-size: 12px;
+  text-align: center;
 }
 
 .miller-column__row {

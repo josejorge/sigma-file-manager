@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.8.0
+Version: 1.9.0
 -->
 
 # Omega Explorer changelog
@@ -32,6 +32,12 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
 - **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
+- **File views** (`src/omega/file-views`), chosen in the folder's view menu, separately for the file rows and the columns:
+  names only, standard, two lines, thumbnails and details, adaptive (large rows for pictures and videos only), and a
+  thumbnail grid for columns. Thumbnail size adjustable.
+  - The second line shows dimensions, camera, length, item count, or a program's version and product.
+  - An age stripe in the colors of the age badges, and a short age such as "5 days" in columns.
+  - Folders are drawn in the accent color, show their `folder.jpg` and open under the mouse.
 - **OneCommander layout** (`src/omega/panes`, `src/omega/sidebar-groups`):
   - Split view can stack its panes top and bottom, with a button next to the split view button.
   - A preview in each pane, below the list or beside it in wide panes. Its size can be dragged. Off by default.
