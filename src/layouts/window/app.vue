@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: app.vue
+Description: Main window layout: sidebar, toolbar, pages, dialogs and the live background.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2020-02-17
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -16,6 +25,7 @@ import { FailedItemsDialog, MissingSpaceDialog } from '@/modules/status-center';
 import { RecycleBinDeleteDialog } from '@/modules/recycle-bin';
 import { PageIframeLayout } from '@/layouts';
 import FileBrowserDragOverlay from '@/modules/navigator/components/file-browser/file-browser-drag-overlay.vue';
+import LiveBackground from '@/omega/live-background/live-background.vue';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useEmbedPages } from '@/modules/extensions/composables/use-embed-pages';
 import ExtensionDialog from '@/modules/extensions/components/extension-dialog.vue';
@@ -33,6 +43,7 @@ const { activeEmbedPageId, visitedEmbedPages } = useEmbedPages();
     class="app-layout"
     :style="{ '--font': userSettingsStore.defaultFontFamily }"
   >
+    <LiveBackground />
     <InfusionWrapper />
     <Toaster />
     <ChangelogDialog />

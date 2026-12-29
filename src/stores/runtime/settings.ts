@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: settings.ts
+// Description: Lists the settings sections and handles searching and navigating them.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2025-12-15
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { defineStore } from 'pinia';
 import {
@@ -210,6 +219,7 @@ export const useSettingsStore = defineStore('settings', () => {
       { default: AnimationsSection },
       { default: HomePageMediaBannerSection },
       { default: DriveCardSection },
+      { default: LiveBackgroundSection },
       { default: VisualEffectsSection },
       { default: VisualFiltersSection },
       { default: SystemIconsSection },
@@ -250,6 +260,7 @@ export const useSettingsStore = defineStore('settings', () => {
       import('@/modules/settings/ui/categories/appearance/animations.vue'),
       import('@/modules/settings/ui/categories/appearance/home-page-media-banner.vue'),
       import('@/modules/settings/ui/categories/appearance/drive-card.vue'),
+      import('@/omega/live-background/live-background-settings.vue'),
       import('@/modules/settings/ui/categories/appearance/visual-effects.vue'),
       import('@/modules/settings/ui/categories/appearance/visual-filters.vue'),
       import('@/modules/settings/ui/categories/appearance/system-icons.vue'),
@@ -374,6 +385,13 @@ export const useSettingsStore = defineStore('settings', () => {
         titleKey: 'settings.homePageMediaBanner.title',
         tags: 'settings.searchTags.homePageMediaBanner',
         component: markRaw(HomePageMediaBannerSection),
+        category: 'appearance',
+      },
+      {
+        key: 'omegaLiveBackground',
+        titleKey: 'omega.liveBackground.title',
+        tags: 'omega.liveBackground.searchTags',
+        component: markRaw(LiveBackgroundSection),
         category: 'appearance',
       },
       {

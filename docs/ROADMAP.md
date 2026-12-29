@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.2.0
+Version: 1.3.0
 -->
 
 # Omega Explorer roadmap
@@ -38,18 +38,22 @@ Launch at startup and becoming the default file manager need the registry, so th
 **Already in Sigma:** a background layer behind every page (`src/components/ui/infusion`), with images, videos, blur,
 opacity, noise and blend modes. Videos keep playing unless the power saving switches in Settings are on.
 
-Custom backgrounds can be JPG, PNG, GIF, WebP, MP4, WebM, OGG, MOV, AVI or MKV files. Whether a MOV, AVI or MKV file
+**Omega's live background** (`src/omega/live-background`) lies behind all panels: five shader effects or your own media.
+Its settings are in Settings > UI appearance > Live background.
+
+Custom backgrounds can be JPG, PNG, APNG, GIF, WebP, AVIF, SVG, MP4, M4V, WebM, OGG, OGV, MOV, AVI or MKV files. Whether a MOV, AVI or MKV file
 plays depends on the codecs WebView2 supports.
 
-- [ ] More formats: AVIF, animated PNG (`.apng`), SVG, M4V and Lottie animations.
+- [x] More formats: AVIF, animated PNG (`.apng`), SVG and M4V.
+- [ ] Lottie animations.
 - [ ] Make the optional pause cover GIF and animated WebP too. Today it only covers videos.
 - [ ] Clear message when a video's codec is not supported, with an offer to convert it.
-
-- [ ] Live shader backgrounds, such as aurora, particles, nebula, waves and matrix, with colors and speed to adjust.
-- [ ] Panels that let the background show through, with glass blur and opacity to adjust.
-- [ ] Reactions to the mouse, to navigation and to file operations.
-- [ ] Smooth crossfade between backgrounds, playlists, and different backgrounds by time of day or folder.
-- [ ] Power saving, always optional and off by default: pause when idle or unfocused, quality levels, frame rate limit.
+- [x] Live shader backgrounds, such as aurora, particles, nebula, waves and matrix, with colors and speed to adjust.
+- [x] Panels that let the background show through, with tint and background blur to adjust.
+- [x] Reactions to the mouse and to navigation.
+- [ ] Reactions to file operations.
+- [ ] Smooth crossfade between effects (media already has it), playlists, and different backgrounds by time of day or folder.
+- [x] Power saving, always optional and off by default: pause when idle, render quality, frame rate limit.
 
 ## 3. Miller columns
 

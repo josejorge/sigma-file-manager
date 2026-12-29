@@ -9,12 +9,13 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2021-05-25
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { shallowRef } from 'vue';
 import en from './messages/en.json';
 import type { LocalizationLanguage } from '@/types/user-settings';
 import { rebrandMessages } from '@/omega/branding';
+import { liveBackgroundMessages } from '@/omega/live-background/messages';
 
 export type LocaleMessages = typeof en;
 
@@ -24,7 +25,11 @@ const localeMessageLoaders = import.meta.glob<LocaleMessages>(
 );
 const pendingLocaleMessageLoads = new Map<string, Promise<LocaleMessages | undefined>>();
 
-export const englishMessages = rebrandMessages(en);
+// Texts that only Omega Explorer has. Other languages fall back to English for these.
+export const englishMessages = {
+  ...rebrandMessages(en),
+  omega: { liveBackground: liveBackgroundMessages },
+};
 
 export const loadedLocaleMessages = shallowRef<Record<string, LocaleMessages>>({ en: englishMessages });
 

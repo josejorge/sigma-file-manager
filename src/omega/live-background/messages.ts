@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+// License: GNU GPLv3 or later. See the license file in the project root for more information.
+// Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+// File: messages.ts
+// Description: English texts of the live background settings. Other languages fall back to these.
+// Author: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-29
+// Last edit date: 2026-12-29
+// Version: 1.0.0
+
+export const liveBackgroundMessages = {
+  title: 'Live background',
+  searchTags: 'live, animated, background, wallpaper, aurora, nebula, particles, waves, matrix, video, gif, glass, transparency, shader, omega',
+  resetToDefaults: 'Reset to defaults',
+  effect: 'Effect',
+  effects: {
+    aurora: 'Aurora',
+    nebula: 'Nebula',
+    particles: 'Stardust',
+    waves: 'Neon waves',
+    matrix: 'Digital rain',
+    media: 'My media',
+  },
+  chooseMedia: 'Choose image or video',
+  colors: 'Colors',
+  color: 'Color {n}',
+  presets: {
+    borealis: 'Borealis',
+    omega: 'Omega',
+    sunset: 'Sunset',
+    ocean: 'Ocean',
+    terminal: 'Terminal',
+    candy: 'Candy',
+    ember: 'Ember',
+  },
+  numbers: {
+    speed: 'Speed: {n}%',
+    intensity: 'Intensity: {n}%',
+    panelOpacity: 'Panel tint: {n}%',
+    softness: 'Blur: {n}px',
+    quality: 'Render quality: {n}%',
+    maxFps: 'Frame rate limit: {n} fps',
+  },
+  reactToMouse: 'React to the mouse',
+  reactToNavigation: 'Pulse when opening folders and pages',
+  pauseWhenIdle: 'Pause when I am idle (saves power)',
+};

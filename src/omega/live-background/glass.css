@@ -1,0 +1,66 @@
+/*
+ * File: glass.css
+ * Description: Lets the live background show through Sigma's panels. Only active with data-omega-glass.
+ * Author: Jose-Jorge HERNANDEZ
+ * Company: Parlee Conseiller, Inc.
+ * Date: 2026-12-29
+ * Last edit date: 2026-12-29
+ * Version: 1.0.0
+ */
+
+[data-omega-glass] {
+  /* Bars that content scrolls under need more cover to stay readable. */
+  --omega-bar-opacity: calc(var(--omega-panel-opacity) * 0.6);
+  --omega-bar-blur: 18px;
+}
+
+/* Keeps the background, which has a negative z-index, inside the app and over its base color. */
+[data-omega-glass] .app-layout {
+  isolation: isolate;
+}
+
+[data-omega-glass] .app-layout .app-layout__main {
+  background-color: hsl(var(--background-3) / var(--omega-panel-opacity));
+}
+
+[data-omega-glass] .app-layout .nav-sidebar {
+  background-color: hsl(var(--background-2) / var(--omega-panel-opacity));
+}
+
+/* These lie on a panel that is already tinted, so a second tint would hide the background. */
+[data-omega-glass] .app-layout .nav-sidebar-header,
+[data-omega-glass] .app-layout .file-browser-list-view__section,
+[data-omega-glass] .app-layout .info-panel-preview {
+  background-color: transparent;
+}
+
+[data-omega-glass] .app-layout .info-panel,
+[data-omega-glass] .app-layout .file-browser-status-bar {
+  background-color: hsl(var(--background-2) / var(--omega-bar-opacity));
+}
+
+[data-omega-glass] .app-layout .file-browser-list-view__header-container {
+  backdrop-filter: blur(var(--omega-bar-blur));
+  background-color: hsl(var(--background-3) / var(--omega-bar-opacity));
+}
+
+[data-omega-glass] .app-layout .file-browser-list-view__header-layout,
+[data-omega-glass] .app-layout .file-browser-list-view__header-columns-actions {
+  background-color: transparent;
+}
+
+/* Text over moving light needs more contrast than text over a plain panel. */
+.dark[data-omega-glass] {
+  --foreground: 0 0% 90%;
+  --muted-foreground: 0 0% 76%;
+  --icon: 0 0% 76%;
+}
+
+/* The banner fades into the live background instead of into a solid color. */
+[data-omega-glass] .app-layout .home-banner__media-container {
+  mask-image: linear-gradient(to bottom, #000000 40%, transparent 100%);
+}
+
+[data-omega-glass] .app-layout .home-banner__overlay--bottom {
+  background: none;
+}

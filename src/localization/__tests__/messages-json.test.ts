@@ -1,11 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: messages-json.test.ts
+// Description: Checks that all translation files are complete and consistent.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-06-25
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { liveBackgroundMessages } from '@/omega/live-background/messages';
 
 type MessageTree = { [key: string]: string | MessageTree };
 
@@ -52,6 +62,8 @@ function getPlaceholders(message: string) {
 }
 
 const englishMessages = flattenMessages(readLocale('en.json'));
+// Texts that only Omega Explorer has. They exist in English only.
+const omegaMessages = flattenMessages({ omega: { liveBackground: liveBackgroundMessages } });
 const englishPluralKeys = Object.keys(englishMessages).filter(key => getPluralFormCount(englishMessages[key]) > 1);
 
 describe('localization messages json', () => {
@@ -108,7 +120,7 @@ describe('localization messages json', () => {
 
       return [...source.matchAll(/(?<![\w$.])(?:\$t|t|te|global\.t)\(\s*'([a-zA-Z]\w*(?:\.\w+)*)'/g)]
         .map(match => match[1])
-        .filter(key => !(key in englishMessages))
+        .filter(key => !(key in englishMessages) && !(key in omegaMessages))
         .map(key => `${filePath}: ${key}`);
     });
 

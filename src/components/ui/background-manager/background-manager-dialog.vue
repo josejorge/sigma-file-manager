@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: background-manager-dialog.vue
+Description: Dialog for choosing, adding and deleting background images and videos.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-02-15
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -39,6 +48,7 @@ import { useDeleteItems } from '@/composables/use-delete-items';
 import { useVirtualFilesDrag } from '@/composables/use-virtual-files-drag';
 import DeleteConfirmDialog from '@/modules/navigator/components/file-browser/delete-confirm-dialog.vue';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
+import { BACKGROUND_IMAGE_EXTENSIONS, BACKGROUND_VIDEO_EXTENSIONS } from '@/omega/media-formats';
 
 const props = defineProps<{
   open: boolean;
@@ -209,8 +219,8 @@ async function handleDropZoneClick() {
 let unlistenDrop: (() => void) | null = null;
 
 onMounted(() => {
-  const imageExts = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp']);
-  const videoExts = new Set(['mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv']);
+  const imageExts = new Set(BACKGROUND_IMAGE_EXTENSIONS);
+  const videoExts = new Set(BACKGROUND_VIDEO_EXTENSIONS);
 
   getCurrentWebview()
     .onDragDropEvent(async (event) => {

@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: use-background-media.ts
+// Description: Lists the available backgrounds and handles selecting, adding and removing them.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-03-11
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { computed } from 'vue';
 import { open } from '@tauri-apps/plugin-dialog';
@@ -17,6 +26,7 @@ import {
   isBundledBackground,
 } from '@/data/background-media';
 import type { BackgroundMedia } from '@/data/background-media';
+import { BACKGROUND_EXTENSIONS, BACKGROUND_VIDEO_EXTENSIONS } from '@/omega/media-formats';
 import { homeBannerStorageKeys } from '../background-storage-keys';
 import {
   resolveMediaSelectionIndex as resolveSelectionIndex,
@@ -78,7 +88,7 @@ function getExtension(pathOrUrl: string): string {
 }
 
 function isVideoExtension(ext: string): boolean {
-  return ['mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv'].includes(ext);
+  return BACKGROUND_VIDEO_EXTENSIONS.includes(ext);
 }
 
 export function useBackgroundMedia(target?: BackgroundMediaTarget) {
@@ -373,7 +383,7 @@ export function useBackgroundMedia(target?: BackgroundMediaTarget) {
       filters: [
         {
           name: 'Images & Videos',
-          extensions: ['jpg', 'jpeg', 'png', 'gif', 'webp', 'mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv'],
+          extensions: BACKGROUND_EXTENSIONS,
         },
       ],
     });

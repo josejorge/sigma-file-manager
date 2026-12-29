@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: background-media.ts
+// Description: Finds, downloads and caches the background images and videos.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-03-12
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
@@ -14,6 +23,7 @@ import {
   isBundledBackground,
 } from '@/data/background-media';
 import type { BackgroundMedia } from '@/data/background-media';
+import { BACKGROUND_EXTENSIONS } from '@/omega/media-formats';
 import normalizePath from '@/utils/normalize-path';
 import { withTimeout } from '@/utils/with-timeout';
 import {
@@ -46,10 +56,7 @@ function compareFileNames(left: CustomBackgroundEntry, right: CustomBackgroundEn
   return fileNameCollator.compare(left.fileName, right.fileName);
 }
 
-const mediaExtensions = new Set([
-  'jpg', 'jpeg', 'png', 'gif', 'webp',
-  'mp4', 'webm', 'ogg', 'mov', 'avi', 'mkv',
-]);
+const mediaExtensions = new Set(BACKGROUND_EXTENSIONS);
 
 type RefreshBackgroundsOptions = {
   timeoutMs?: number;
