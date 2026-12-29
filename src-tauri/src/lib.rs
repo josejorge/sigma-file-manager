@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2025-12-15
 // Last edit date: 2026-12-29
-// Version: 1.0.1
+// Version: 1.1.0
 
 mod app_dirs;
 mod app_updater;
@@ -378,6 +378,7 @@ pub fn run() {
     app_dirs::prepare_isolated_environment();
     let mut context = tauri::generate_context!();
     app_dirs::apply_portable_mode(&mut context);
+    omega::startup_check::exit_if_unusable();
     #[cfg(windows)]
     if launched_for_file_dialog(&std::env::args().collect::<Vec<_>>()) {
         main_window::defer_creation(&mut context);
@@ -525,6 +526,9 @@ pub fn run() {
             image_thumbnails::generate_shell_thumbnail,
             omega::entry_looks::omega_program_details,
             omega::entry_looks::omega_folder_covers,
+            omega::settings_archive::omega_export_settings,
+            omega::settings_archive::omega_import_settings,
+            omega::settings_archive::omega_restart,
             image_thumbnails::has_shell_thumbnail_handler,
             image_thumbnails::get_image_dimensions,
             media_details::get_media_details,
@@ -782,6 +786,7 @@ fn setup_handler(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
     system_icons::init_gtk_thread(app.handle().clone())?;
 
     system_tray::setup_system_tray(app.handle())?;
+    omega::settings_archive::apply_pending_import(app.handle());
     startup_storage_bootstrap::migrate_legacy_user_storage_filenames(app.handle());
     startup_storage_bootstrap::recover_user_storage_files(
         app.handle(),

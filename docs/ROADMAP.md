@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.10.0
+Version: 1.11.0
 -->
 
 # Omega Explorer roadmap
@@ -24,12 +24,15 @@ Portable is the main way to run Omega Explorer; an installer is optional.
 `omega-explorer-data` next to the executable, and each copy has its own single-instance lock.
 
 - [x] One command that builds a ready-to-copy folder and zip, and updates an installed copy (`npm run omega:portable`).
-- [ ] Check that a portable run leaves nothing in `%APPDATA%`, `%LOCALAPPDATA%` or the registry, and list any exceptions.
+- [x] Check that a portable run leaves nothing in `%APPDATA%`, `%LOCALAPPDATA%` or the registry. Exceptions:
+  - Windows itself remembers every program that ran, for example in the `MuiCache` and `Shell Extensions\Cached` keys.
+  - Graphics drivers may cache the app's shaders in `AppData\LocalLow`.
+  - Files opened from inside an archive are copied to `%TEMP%\sigma-file-manager`; old copies are removed later.
 - [x] Survive a drive letter change: favorites, tabs, tags and other saved paths on the app's own drive follow it.
-- [ ] The same for custom "Open with" commands, which are kept in the WebView's storage.
-- [ ] Keep custom backgrounds, themes and extensions inside the data folder.
-- [ ] Clear message when the folder is read-only or WebView2 is missing.
-- [ ] Export and import all settings as one file.
+- [x] The same for custom "Open with" commands.
+- [x] Keep custom backgrounds, themes and extensions inside the data folder.
+- [x] Clear message when the folder is read-only or WebView2 is missing.
+- [x] Export and import all settings as one file.
 
 Launch at startup and becoming the default file manager need the registry, so they stay off in portable mode.
 

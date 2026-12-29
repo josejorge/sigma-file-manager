@@ -3,6 +3,17 @@ License: GNU GPLv3 or later. See the license file in the project root for more i
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 -->
 
+<!--
+File: file-browser-open-with-dialog.vue
+Description: Dialog for the user's own Open with commands.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-01-12
+Last edit date: 2026-12-29
+Version: 1.1.0
+-->
+
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -29,14 +40,9 @@ import {
   PlayIcon,
   FileIcon,
 } from '@lucide/vue';
+import { useOpenWithStore } from '@/omega/open-with/store';
+import type { OpenWithCommand as CustomCommand } from '@/omega/open-with/commands';
 import { getPathsOnDisk } from '@/utils/archive-temp-copies';
-
-interface CustomCommand {
-  id: string;
-  name: string;
-  programPath: string;
-  arguments: string;
-}
 
 interface OpenWithResult {
   success: boolean;
@@ -59,6 +65,7 @@ const { t } = useI18n();
 const isOpening = ref(false);
 const loadError = ref<string | null>(null);
 
+const openWithStore = useOpenWithStore();
 const customCommands = ref<CustomCommand[]>([]);
 const selectedCommandId = ref<string | null>(null);
 
@@ -70,20 +77,11 @@ const newCommandPath = ref('');
 const newCommandArgs = ref('');
 
 function loadCustomCommands() {
-  const stored = localStorage.getItem('sigma-custom-open-commands');
-
-  if (stored) {
-    try {
-      customCommands.value = JSON.parse(stored);
-    }
-    catch {
-      customCommands.value = [];
-    }
-  }
+  customCommands.value = [...openWithStore.settings.commands];
 }
 
 function saveCustomCommands() {
-  localStorage.setItem('sigma-custom-open-commands', JSON.stringify(customCommands.value));
+  openWithStore.update({ commands: [...customCommands.value] });
 }
 
 watch(isOpen, (open) => {

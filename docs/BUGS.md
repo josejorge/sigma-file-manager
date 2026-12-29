@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.3.0
+Version: 1.4.0
 -->
 
 # Bugs and gotchas
@@ -27,3 +27,6 @@ Version: 1.3.0
 - [Internal] **Hover effects missing on file rows** — Symptom: spotlight and shine showed on cards but not on rows. Root
   cause: `::after` was used inside `:is()`, which browsers drop without an error. Fix: list those selectors on their own.
   File: `src/omega/motion/motion.css`.
+- [Internal] **Type errors only found by the release build** — Symptom: `npx vue-tsc --noEmit` reported nothing, then the
+  build stopped with type errors. Root cause: the root `tsconfig.json` only has references, so that command checks no files.
+  Fix: check types with `npm run ts`, which uses `--build`. File: `tsconfig.json`.

@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.2.0
+// Version: 1.3.0
 
 //! Paths are saved as absolute ones. On every start this compares where the data folder is now
 //! with where it was last time, and updates the saved paths when it moved:
@@ -31,7 +31,7 @@ use crate::utils::write_file_atomically;
 /// Remembers the last location, inside the data folder.
 const LOCATION_FILE_NAME: &str = "portable-location.json";
 /// Written by src/omega/settings-section.ts. Holds sidebar groups and the background media.
-const OMEGA_SETTINGS_FILE_NAME: &str = "omega-settings.json";
+pub const OMEGA_SETTINGS_FILE_NAME: &str = "omega-settings.json";
 /// Same suffix as the backups made in startup_storage_bootstrap.rs.
 const BACKUP_FILE_SUFFIX: &str = ".backup";
 
@@ -265,19 +265,41 @@ fn volume_serial_number(_path: &str) -> Option<u32> {
     None
 }
 
+/// Where the data folder is now, on which disk.
+fn location_of(data_dir: &Path) -> Location {
+    let root = crate::utils::normalize_path(&data_dir.to_string_lossy());
+    let data_dir = without_verbatim_prefix(root.trim_end_matches('/'));
+
+    Location {
+        volume: volume_serial_number(&data_dir),
+        data_dir,
+    }
+}
+
+/// For the settings export, which brings its location along.
+pub fn current_location_json(data_dir: &Path) -> Result<Vec<u8>, String> {
+    serde_json::to_vec_pretty(&location_of(data_dir)).map_err(|error| error.to_string())
+}
+
+/// Updates the paths of settings that come from another copy, whose location is given as JSON.
+pub fn relocate_saved_paths(data_dir: &Path, old_location: &[u8]) -> Result<(), String> {
+    let old = serde_json::from_slice(old_location).map_err(|error| error.to_string())?;
+    let moves = moves_between(&old, &location_of(data_dir));
+
+    for path in files_with_paths(data_dir) {
+        relocate_file(&path, &moves)?;
+    }
+
+    Ok(())
+}
+
 /// Call once at startup, before the saved data is loaded. Does nothing in installed copies.
 pub fn update_saved_paths() {
     let Some(mode) = crate::app_dirs::portable_mode() else {
         return;
     };
-    let root = crate::utils::normalize_path(&mode.root.to_string_lossy());
-    let data_dir = without_verbatim_prefix(root.trim_end_matches('/'));
-    let current = Location {
-        volume: volume_serial_number(&data_dir),
-        data_dir,
-    };
 
-    if let Err(error) = follow_location(&mode.root, &current) {
+    if let Err(error) = follow_location(&mode.root, &location_of(&mode.root)) {
         log::error!("Failed to update the saved paths of the portable copy: {error}");
     }
 }

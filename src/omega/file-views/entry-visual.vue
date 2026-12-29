@@ -10,14 +10,13 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 <script setup lang="ts">
 import {
   computed, onBeforeUnmount, ref, shallowRef, watch,
 } from 'vue';
-import type { ShallowRef } from 'vue';
 import { PlayIcon } from '@lucide/vue';
 import { useSystemIcon } from '@/composables/use-system-icon';
 import { FILE_EXTENSIONS } from '@/constants';
@@ -69,7 +68,8 @@ const { systemIconSrc } = useSystemIcon({
   enabled: hasOwnIcon,
 });
 
-const thumbnail = shallowRef<ShallowRef<string | null> | null>(null);
+/** Holds a ref. Not typed as one, because Vue's types take a ref inside `shallowRef` for the outer one. */
+const thumbnail = shallowRef<{ readonly value: string | null } | null>(null);
 const isShown = ref(false);
 
 function loadPicture(onCleanup: (cleanUp: () => void) => void) {

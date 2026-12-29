@@ -9,7 +9,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2025-12-15
 // Last edit date: 2026-12-29
-// Version: 1.1.0
+// Version: 1.2.0
 
 import { defineStore } from 'pinia';
 import {
@@ -235,6 +235,7 @@ export const useSettingsStore = defineStore('settings', () => {
       { default: GlobalSearchSection },
       { default: ShortcutsSection },
       { default: UserDataSection },
+      { default: SettingsArchiveSection },
       { default: DriveDetectionSection },
       { default: AutoplaySection },
       { default: StartupTabsSection },
@@ -277,6 +278,7 @@ export const useSettingsStore = defineStore('settings', () => {
       import('@/modules/settings/ui/categories/search/global-search.vue'),
       import('@/modules/settings/ui/categories/shortcuts/shortcuts.vue'),
       import('@/modules/settings/ui/categories/stats/user-data.vue'),
+      import('@/omega/settings-archive/settings-archive.vue'),
       import('@/modules/settings/ui/categories/storage/drive-detection.vue'),
       import('@/modules/settings/ui/categories/storage/autoplay.vue'),
       import('@/modules/settings/ui/categories/tabs/startup-tabs.vue'),
@@ -296,6 +298,13 @@ export const useSettingsStore = defineStore('settings', () => {
         titleKey: 'settings.language.title',
         tags: 'settings.searchTags.language',
         component: markRaw(LanguageSection),
+        category: 'general',
+      },
+      {
+        key: 'omegaSettingsArchive',
+        titleKey: 'omega.settingsArchive.title',
+        tags: 'omega.settingsArchive.searchTags',
+        component: markRaw(SettingsArchiveSection),
         category: 'general',
       },
       {
