@@ -8,10 +8,12 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { LIVE_BACKGROUND_PRESETS, parseLiveBackground } from '@/omega/live-background/settings';
 import type { LiveBackgroundColors, LiveBackgroundSettings } from '@/omega/live-background/settings';
+import { FILE_ENTRANCES, HOVER_EFFECTS, MOTION_STYLE_IDS } from '@/omega/motion/styles';
+import type { FileEntrance, HoverEffect, MotionStyle } from '@/omega/motion/styles';
 import { isUnderAnyPath } from '@/omega/sidebar-groups/groups';
 
 export const FOLDER_TRANSITIONS = ['none', 'fade', 'slide', 'zoom', 'flip', 'dream'] as const;
@@ -32,7 +34,19 @@ export type ThemeLook = {
   glow: number;
   animationSpeed: number;
   folderTransition: FolderTransition;
+  motionStyle: MotionStyle;
+  fileEntrance: FileEntrance;
+  hoverEffect: HoverEffect;
 };
+
+/** The parts of a look that are picked from a list, in the order the studio shows them. */
+export const LOOK_CHOICES = {
+  motionStyle: MOTION_STYLE_IDS,
+  folderTransition: FOLDER_TRANSITIONS,
+  fileEntrance: FILE_ENTRANCES,
+  hoverEffect: HOVER_EFFECTS,
+} as const;
+export type LookChoice = keyof typeof LOOK_CHOICES;
 
 export const LOOK_LIMITS = {
   tint: {
@@ -106,6 +120,9 @@ export function createDefaultLook(): ThemeLook {
     glow: 45,
     animationSpeed: 100,
     folderTransition: 'zoom',
+    motionStyle: 'snappy',
+    fileEntrance: 'cascade',
+    hoverEffect: 'spotlight',
   };
 }
 
@@ -143,12 +160,18 @@ export const BUILTIN_LOOKS: SavedLook[] = [
     tint: 35,
     glow: 60,
   }),
-  createBuiltinLook('borealis', presetColors('borealis'), { effect: 'aurora' }, { folderTransition: 'slide' }),
+  createBuiltinLook('borealis', presetColors('borealis'), { effect: 'aurora' }, {
+    folderTransition: 'slide',
+    fileEntrance: 'slide',
+  }),
   createBuiltinLook('synthwave', ['#ff2e97', '#8b5cf6', '#00e5ff'], { effect: 'waves' }, {
     tint: 55,
     radius: 4,
     glow: 100,
     folderTransition: 'flip',
+    motionStyle: 'bouncy',
+    fileEntrance: 'unfold',
+    hoverEffect: 'tilt',
   }),
   createBuiltinLook('deepSea', presetColors('ocean'), {
     effect: 'nebula',
@@ -159,6 +182,7 @@ export const BUILTIN_LOOKS: SavedLook[] = [
     radius: 14,
     animationSpeed: 70,
     folderTransition: 'dream',
+    motionStyle: 'calm',
   }),
   createBuiltinLook('terminal', presetColors('terminal'), { effect: 'matrix' }, {
     tint: 20,
@@ -168,10 +192,14 @@ export const BUILTIN_LOOKS: SavedLook[] = [
     glow: 70,
     animationSpeed: 160,
     folderTransition: 'fade',
+    fileEntrance: 'slide',
   }),
   createBuiltinLook('ember', presetColors('ember'), { effect: 'silk' }, {
     tint: 40,
     glow: 75,
+    motionStyle: 'bouncy',
+    fileEntrance: 'pop',
+    hoverEffect: 'lift',
   }),
   createBuiltinLook('arctic', ['#7cc4ff', '#bfe9ff', '#e6f7ff'], {
     effect: 'particles',
@@ -181,6 +209,8 @@ export const BUILTIN_LOOKS: SavedLook[] = [
     brightness: 3,
     radius: 16,
     glow: 25,
+    motionStyle: 'calm',
+    hoverEffect: 'shine',
   }),
   createBuiltinLook('mono', ['#9aa3b2', '#d5dae3', '#5b6270'], {
     effect: 'particles',
@@ -189,6 +219,9 @@ export const BUILTIN_LOOKS: SavedLook[] = [
     tint: 0,
     glow: 10,
     folderTransition: 'fade',
+    motionStyle: 'calm',
+    fileEntrance: 'none',
+    hoverEffect: 'none',
   }),
 ];
 
@@ -208,8 +241,10 @@ function parseLook(saved: unknown): ThemeLook {
     look.accent = values.accent;
   }
 
-  if (FOLDER_TRANSITIONS.includes(values.folderTransition as FolderTransition)) {
-    look.folderTransition = values.folderTransition as FolderTransition;
+  for (const [key, choices] of Object.entries(LOOK_CHOICES)) {
+    if ((choices as readonly unknown[]).includes(values[key])) {
+      Object.assign(look, { [key]: values[key] });
+    }
   }
 
   for (const key of Object.keys(LOOK_LIMITS) as LookNumber[]) {

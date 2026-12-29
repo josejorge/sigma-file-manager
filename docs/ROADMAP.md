@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.9.0
+Version: 1.10.0
 -->
 
 # Omega Explorer roadmap
@@ -88,12 +88,16 @@ plays depends on the codecs WebView2 supports.
 Animations and transitions for as many actions as possible, from one set of timings. The Theme studio's animation speed
 controls all of them, and turning animations off must keep working.
 
-- [ ] Opening, closing, splitting, stacking and linking panes; showing and hiding the side panels.
-- [ ] Tabs: opening, closing, moving and switching.
-- [ ] Changing pages, and switching between list and grid with files that fly to their new place.
-- [ ] Files: appearing one after another, and creating, renaming, sorting, filtering, selecting and deleting.
+- [x] Opening, closing and splitting panes.
+- [ ] Stacking and linking panes; showing and hiding the side panels.
+- [x] Tabs: opening, closing, moving and switching.
+- [x] Changing pages.
+- [ ] Switching between list and grid with files that fly to their new place.
+- [x] Files: appearing one after another.
+- [ ] Files: creating, renaming, sorting, filtering, selecting and deleting.
 - [ ] Copying, moving, pasting and dropping: files that fly to their target, and a finish effect.
-- [ ] Menus, dialogs, tooltips, notifications, buttons, switches and progress bars.
-- [ ] Hover effects: files, folders, tabs, cards and buttons that lift, tilt, glow or shine under the mouse, icons that
+- [x] Menus, dialogs, tooltips, buttons and switches.
+- [ ] Notifications and progress bars.
+- [x] Hover effects: files, folders, tabs, cards and buttons that lift, tilt, glow or shine under the mouse, icons that
   move, and folders that open a little.
-- [ ] A choice of motion styles, such as calm, snappy and bouncy, as part of a look.
+- [x] A choice of motion styles, such as calm, snappy and bouncy, as part of a look.

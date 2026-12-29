@@ -8,12 +8,13 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { computed, nextTick, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { useMutationObserver } from '@vueuse/core';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
+import { MOTION_STYLES } from '@/omega/motion/styles';
 import { useUserSettingsStore } from '@/stores/storage/user-settings';
 import { useWorkspacesStore } from '@/stores/storage/workspaces';
 import { motion, setMotionSpeed } from '@/utils/motion';
@@ -21,6 +22,7 @@ import { getAccentVariables, hexToHsl, tintSurface } from './colors';
 import { findFolderLook } from './settings';
 import { useThemeStudioStore } from './store';
 import './theme-studio.css';
+import '@/omega/motion/motion.css';
 
 const SURFACE_VARIABLES = [
   '--background', '--background-2', '--background-3', '--window-toolbar', '--muted',
@@ -71,6 +73,30 @@ export function useThemeStudio() {
       .map(([name, value]) => `${name}: ${value} !important;`);
     styleSheet.replaceSync(`:root { ${rules.join(' ')} }`);
   }
+
+  /** For motion.css. Nothing moves while the app's animations are off, not even under the mouse. */
+  function applyMotionStyle() {
+    const isMoving = store.isLoaded && store.settings.enabled && motion.value.layout > 0;
+    const { motionStyle, hoverEffect } = store.shownLook;
+    const { easing, factor } = MOTION_STYLES[motionStyle];
+    root.toggleAttribute('data-omega-motion', isMoving);
+
+    if (isMoving && hoverEffect !== 'none') {
+      root.dataset.omegaHover = hoverEffect;
+    }
+    else {
+      delete root.dataset.omegaHover;
+    }
+
+    root.style.setProperty('--omega-ease', easing);
+    root.style.setProperty('--omega-time', `calc(var(--motion-layout) * ${factor})`);
+  }
+
+  watch(
+    [() => store.isLoaded, () => store.settings.enabled, () => store.shownLook, motion],
+    applyMotionStyle,
+    { immediate: true },
+  );
 
   watch(
     [() => store.isLoaded, () => store.settings.enabled, () => store.shownLook, () => store.accent],

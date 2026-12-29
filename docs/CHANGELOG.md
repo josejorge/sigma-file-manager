@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.9.0
+Version: 1.10.0
 -->
 
 # Omega Explorer changelog
@@ -32,6 +32,13 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   - Folders open with a fade, slide, zoom, flip or dream effect, reversed when going up.
   - Works on top of the light, dark and extension themes. Can be switched off.
 - **Omega logo** (`src/omega/logo`): a new app icon, and a logo inside the app that uses the colors of the current look.
+- **Motion everywhere, part 1** (`src/omega/motion`). Part of every look, chosen in the Theme studio:
+  - Motion style: calm, snappy or bouncy.
+  - How files come in: cascade, slide, pop, unfold or none. Also used by the columns.
+  - Under the mouse: spotlight, lift, tilt, shine or none, for rows, cards and columns.
+  - Tabs pop in, make room and fall away; switching tabs slides the panes, and a split pane comes in from the side.
+  - Menus, dialogs, tooltips, pages, switches, buttons and icons move in the chosen style.
+  - Nothing moves when the app's animations are off.
 - **File views** (`src/omega/file-views`), chosen in the folder's view menu, separately for the file rows and the columns:
   names only, standard, two lines, thumbnails and details, adaptive (large rows for pictures and videos only), and a
   thumbnail grid for columns. Thumbnail size adjustable.

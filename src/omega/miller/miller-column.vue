@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 2.0.0
+Version: 2.1.0
 -->
 
 <script setup lang="ts">
@@ -27,6 +27,7 @@ import EntryDetails from '@/omega/file-views/entry-details.vue';
 import EntryVisual from '@/omega/file-views/entry-visual.vue';
 import { getItemsInView, layoutColumn } from '@/omega/file-views/row-layout';
 import { useFileViewsStore } from '@/omega/file-views/store';
+import { playFileEntrance } from '@/omega/motion/file-entrance';
 import { getAgeGroup } from '@/omega/panes/age-group';
 import { useItemCountsStore } from '@/stores/runtime/item-counts';
 import type { DirEntry } from '@/types/dir-entry';
@@ -119,6 +120,11 @@ async function revealActiveItem() {
 }
 
 watch([activeIndex, isLoaded, view], revealActiveItem, { immediate: true });
+
+watch(isLoaded, async () => {
+  await nextTick();
+  playFileEntrance(listRef.value, '.miller-column__row');
+});
 
 // Lets the user drop files on the folders in this column.
 let dropContainerId: number | null = null;

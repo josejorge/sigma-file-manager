@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 <script setup lang="ts">
@@ -22,7 +22,7 @@ import { Switch } from '@/components/ui/switch';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
 import { arePathsEquivalent } from '@/utils/file-operation-paths';
 import { getPathDisplayName } from '@/utils/normalize-path';
-import { findFolderLook, FOLDER_TRANSITIONS, LOOK_LIMITS } from './settings';
+import { findFolderLook, LOOK_CHOICES, LOOK_LIMITS } from './settings';
 import type { LookNumber, SavedLook } from './settings';
 import { useThemeStudioStore } from './store';
 
@@ -212,21 +212,25 @@ function save() {
         />
       </div>
 
-      <div class="studio-controls__transitions">
-        <span>{{ t('omega.themeStudio.folderTransition') }}</span>
+      <div
+        v-for="(options, choice) in LOOK_CHOICES"
+        :key="choice"
+        class="studio-controls__choices"
+      >
+        <span>{{ t(`omega.themeStudio.choices.${choice}`) }}</span>
         <div
           role="radiogroup"
-          :aria-label="t('omega.themeStudio.folderTransition')"
+          :aria-label="t(`omega.themeStudio.choices.${choice}`)"
         >
           <button
-            v-for="transition in FOLDER_TRANSITIONS"
-            :key="transition"
+            v-for="option in options"
+            :key="option"
             type="button"
             role="radio"
-            :aria-checked="store.settings.look.folderTransition === transition"
-            @click="store.changeLook({ folderTransition: transition })"
+            :aria-checked="store.settings.look[choice] === option"
+            @click="store.changeLook({ [choice]: option })"
           >
-            {{ t(`omega.themeStudio.transitions.${transition}`) }}
+            {{ t(`omega.themeStudio.options.${option}`) }}
           </button>
         </div>
       </div>
@@ -424,19 +428,19 @@ function save() {
   border-radius: 50%;
 }
 
-.studio-controls__transitions {
+.studio-controls__choices {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.studio-controls__transitions div {
+.studio-controls__choices div {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
 
-.studio-controls__transitions button {
+.studio-controls__choices button {
   border: 1px solid hsl(var(--border));
   border-radius: 999px;
   cursor: pointer;
@@ -445,11 +449,11 @@ function save() {
   transition: background-color var(--motion-quick) var(--motion-ease);
 }
 
-.studio-controls__transitions button:hover {
+.studio-controls__choices button:hover {
   background-color: hsl(var(--foreground) / 8%);
 }
 
-.studio-controls__transitions button[aria-checked="true"] {
+.studio-controls__choices button[aria-checked="true"] {
   border-color: hsl(var(--primary));
   background-color: hsl(var(--primary) / 22%);
 }

@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.2.0
+Version: 1.3.0
 -->
 
 # Bugs and gotchas
@@ -24,3 +24,6 @@ Version: 1.2.0
 - [External] **`eslint --fix` can empty a new file** — Symptom: three new files contained only the license header. Root
   cause: the license header rule's automatic fix, on files without that header; the exact trigger is unknown. Workaround:
   start every new `.ts` and `.vue` file with Sigma's three license lines. File: any new source file.
+- [Internal] **Hover effects missing on file rows** — Symptom: spotlight and shine showed on cards but not on rows. Root
+  cause: `::after` was used inside `:is()`, which browsers drop without an error. Fix: list those selectors on their own.
+  File: `src/omega/motion/motion.css`.

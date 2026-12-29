@@ -8,18 +8,18 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
-import { ref, watch } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 import type { Ref } from 'vue';
 import { useFileBrowserContext } from '@/modules/navigator/components/file-browser/composables/use-file-browser-context';
+import { getCurrentMotion } from '@/omega/motion/current-motion';
+import { playFileEntrance } from '@/omega/motion/file-entrance';
 import { isUnderAnyPath } from '@/omega/sidebar-groups/groups';
-import { motion, motionEase } from '@/utils/motion';
 import type { FolderTransition } from './settings';
 import { useThemeStudioStore } from './store';
 
-/** Whole panes move further than buttons, so they get more time. */
-const DURATION_FACTOR = 1.6;
+const ITEM_SELECTOR = '.file-browser-list-view__virtual-row, .file-browser-grid-card';
 
 /** The first frame. `direction` is 1 when going deeper and -1 when going up. */
 const FIRST_FRAMES: Record<Exclude<FolderTransition, 'none'>, (direction: number) => Keyframe> = {
@@ -47,27 +47,35 @@ export function useFolderTransition(elementRef: Ref<HTMLElement | null>) {
   const { currentPath, entries } = useFileBrowserContext();
   const store = useThemeStudioStore();
   const pendingDirection = ref(0);
+  /** The files of this folder have not come in yet. True at first, for a new tab. */
+  const isEntrancePending = ref(true);
 
   watch([currentPath, entries], ([path], [oldPath]) => {
     if (path !== oldPath && oldPath) {
       pendingDirection.value = isUnderAnyPath(oldPath, [path]) ? -1 : 1;
+      isEntrancePending.value = true;
     }
   }, { flush: 'sync' });
 
   // Waits for the new files, so the old ones don't fly in once more.
-  watch(entries, () => {
+  watch([entries, elementRef], async ([newEntries, element]) => {
     const direction = pendingDirection.value;
     const { folderTransition } = store.shownLook;
-    const duration = motion.value.layout * DURATION_FACTOR;
+    const current = getCurrentMotion();
     pendingDirection.value = 0;
 
-    if (direction === 0 || duration === 0 || !store.settings.enabled || folderTransition === 'none') {
-      return;
+    if (current && direction !== 0 && folderTransition !== 'none') {
+      element?.animate([FIRST_FRAMES[folderTransition](direction), {}], {
+        duration: current.duration,
+        easing: current.easing,
+      });
     }
 
-    elementRef.value?.animate([FIRST_FRAMES[folderTransition](direction), {}], {
-      duration,
-      easing: motionEase,
-    });
+    if (isEntrancePending.value && element && newEntries.length > 0) {
+      isEntrancePending.value = false;
+      // The list measures itself first and then draws its rows.
+      await nextTick();
+      playFileEntrance(element, ITEM_SELECTOR);
+    }
   }, { flush: 'post' });
 }

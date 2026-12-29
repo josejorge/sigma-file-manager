@@ -8,11 +8,11 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 export const themeStudioMessages = {
   title: 'Theme studio',
-  searchTags: 'theme, studio, look, accent, color, tint, glow, blur, corners, radius, animation, speed, transition, preset, omega',
+  searchTags: 'theme, studio, look, accent, color, tint, glow, blur, corners, radius, animation, motion, hover, bounce, speed, transition, preset, omega',
   resetToDefaults: 'Reset to defaults',
   lookList: 'Looks',
   looks: {
@@ -38,14 +38,29 @@ export const themeStudioMessages = {
     glow: 'Glow: {n}%',
     animationSpeed: 'Animation speed: {n}%',
   },
-  folderTransition: 'When a folder opens',
-  transitions: {
+  choices: {
+    motionStyle: 'Motion style',
+    folderTransition: 'When a folder opens',
+    fileEntrance: 'How files come in',
+    hoverEffect: 'Under the mouse',
+  },
+  options: {
+    calm: 'Calm',
+    snappy: 'Snappy',
+    bouncy: 'Bouncy',
     none: 'None',
     fade: 'Fade',
     slide: 'Slide',
     zoom: 'Zoom',
     flip: 'Flip',
     dream: 'Dream',
+    cascade: 'Cascade',
+    pop: 'Pop',
+    unfold: 'Unfold',
+    spotlight: 'Spotlight',
+    lift: 'Lift',
+    tilt: 'Tilt',
+    shine: 'Shine',
   },
   folderLook: 'Look for this folder',
   folderLookHint: 'Also used by the folders inside it',

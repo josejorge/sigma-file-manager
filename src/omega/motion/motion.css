@@ -1,0 +1,203 @@
+/*
+ * File: motion.css
+ * Description: Motion of menus, dialogs, pages, buttons and icons, and the effects under the mouse.
+ * Author: Jose-Jorge HERNANDEZ
+ * Company: Parlee Conseiller, Inc.
+ * Date: 2026-12-29
+ * Last edit date: 2026-12-29
+ * Version: 1.0.0
+ */
+
+/* apply-theme.ts sets data-omega-motion only while animations are on, plus --omega-ease and --omega-time. */
+
+/* Menus grow out of what was clicked, and their items follow. */
+[data-omega-motion] :is(
+  .sigma-ui-popover-content,
+  .sigma-ui-select-content,
+  .sigma-ui-dropdown-menu-content,
+  .sigma-ui-dropdown-menu-sub-content,
+  .sigma-ui-context-menu-content,
+  .sigma-ui-context-menu-sub-content
+)[data-state="open"] {
+  animation: omega-menu-in var(--omega-time) var(--omega-ease);
+}
+
+[data-omega-motion] :is(
+  .sigma-ui-dropdown-menu-content,
+  .sigma-ui-dropdown-menu-sub-content,
+  .sigma-ui-context-menu-content,
+  .sigma-ui-context-menu-sub-content
+)[data-state="open"] [role="menuitem"] {
+  animation: omega-item-in var(--omega-time) var(--omega-ease) backwards;
+  animation-delay: calc(var(--motion-stagger) * 2 * var(--omega-step, 0));
+}
+
+[data-omega-motion] [role="menuitem"]:nth-child(2) { --omega-step: 1; }
+
+[data-omega-motion] [role="menuitem"]:nth-child(3) { --omega-step: 2; }
+
+[data-omega-motion] [role="menuitem"]:nth-child(4) { --omega-step: 3; }
+
+[data-omega-motion] [role="menuitem"]:nth-child(5) { --omega-step: 4; }
+
+[data-omega-motion] [role="menuitem"]:nth-child(6) { --omega-step: 5; }
+
+[data-omega-motion] [role="menuitem"]:nth-child(n + 7) { --omega-step: 6; }
+
+[data-omega-motion] .sigma-ui-dialog-content[data-state="open"] {
+  animation: omega-dialog-in var(--omega-time) var(--omega-ease);
+}
+
+[data-omega-motion] .sigma-ui-tooltip-content:not([data-state="closed"]) {
+  animation: omega-tooltip-in var(--omega-time) var(--omega-ease);
+}
+
+/* Pages of the app. */
+[data-omega-motion] .app-layout__router-view-wrapper > * {
+  animation: omega-page-in var(--omega-time) var(--omega-ease);
+}
+
+@keyframes omega-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+}
+
+@keyframes omega-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes omega-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -44%) scale(0.88);
+  }
+}
+
+@keyframes omega-tooltip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes omega-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+}
+
+/* Switches, and buttons that give in when pressed. */
+[data-omega-motion] .sigma-ui-switch__thumb {
+  transition: transform var(--omega-time) var(--omega-ease), width var(--motion-quick) var(--motion-ease);
+}
+
+[data-omega-motion] .sigma-ui-switch:active .sigma-ui-switch__thumb {
+  scale: 1.15 0.88;
+}
+
+[data-omega-motion] :is(.sigma-ui-button, .tab, .studio-controls__look) {
+  transition-duration: var(--motion-quick), var(--motion-quick), var(--omega-time);
+  transition-property: background-color, border-color, scale;
+  transition-timing-function: var(--motion-ease), var(--motion-ease), var(--omega-ease);
+}
+
+[data-omega-motion] :is(.sigma-ui-button, .tab, .studio-controls__look):active {
+  scale: 0.93;
+}
+
+/* Icons answer the mouse, some in their own way. */
+[data-omega-motion] :is(.sigma-ui-button, .tab, .nav-sidebar-item, .user-directory-card, .drive-card) svg {
+  transition: rotate var(--omega-time) var(--omega-ease), scale var(--omega-time) var(--omega-ease), translate var(--omega-time) var(--omega-ease), stroke var(--motion-quick) var(--motion-ease);
+}
+
+[data-omega-motion] :is(.sigma-ui-button, .nav-sidebar-item, .user-directory-card, .drive-card):hover svg {
+  scale: 1.18;
+}
+
+[data-omega-motion] :is(.sigma-ui-button, .nav-sidebar-item, .tab__close-button):hover :is(.lucide-settings-icon, .lucide-plus-icon, .lucide-x-icon) {
+  rotate: 90deg;
+}
+
+[data-omega-motion] .sigma-ui-button:hover :is(.lucide-refresh-cw-icon, .lucide-rotate-ccw-icon) {
+  rotate: 180deg;
+}
+
+[data-omega-motion] .sigma-ui-button:hover :is(.lucide-trash-2-icon, .lucide-palette-icon) {
+  rotate: -14deg;
+}
+
+[data-omega-motion] .sigma-ui-button:hover .lucide-arrow-left-icon {
+  translate: -3px;
+}
+
+[data-omega-motion] .sigma-ui-button:hover .lucide-arrow-right-icon {
+  translate: 3px;
+}
+
+[data-omega-motion] .sigma-ui-button:hover .lucide-arrow-up-icon {
+  translate: 0 -3px;
+}
+
+/* Effects under the mouse. use-pointer-light.ts sets --omega-x and --omega-y, from 0 to 1. */
+[data-omega-hover] :is(.file-browser-grid-card, .drive-card, .user-directory-card) {
+  transition: transform var(--omega-time) var(--omega-ease), box-shadow var(--omega-time) var(--motion-ease), background-color var(--motion-quick) var(--motion-ease);
+}
+
+[data-omega-hover] :is(.file-browser-list-view__entry-name, .miller-column__name) {
+  transition: translate var(--omega-time) var(--omega-ease);
+}
+
+/* ::after can't be used inside :is(), so the rows are listed on their own. */
+[data-omega-hover="spotlight"] .file-browser-list-view__entry:not([data-drag-over])::after,
+[data-omega-hover="spotlight"] .file-browser-grid-card:not([data-drag-over]) .file-browser-grid-card__overlay--hover {
+  background: radial-gradient(circle 190px at calc(var(--omega-x, 0.5) * 100%) calc(var(--omega-y, 0.5) * 100%), hsl(var(--primary) / 32%), hsl(var(--primary) / 5%));
+}
+
+[data-omega-hover="spotlight"] :is(.miller-column__row:not([data-drag-over]), .drive-card, .user-directory-card):hover {
+  background-image: radial-gradient(circle 130px at calc(var(--omega-x, 0.5) * 100%) calc(var(--omega-y, 0.5) * 100%), hsl(var(--primary) / 30%), hsl(var(--primary) / 4%));
+}
+
+[data-omega-hover="lift"] :is(.file-browser-grid-card, .drive-card, .user-directory-card):hover {
+  z-index: 2;
+  box-shadow: 0 14px 28px -12px rgb(0 0 0 / 60%), 0 0 0 1px hsl(var(--primary) / 45%);
+  transform: translateY(-5px) scale(1.02);
+}
+
+[data-omega-hover="lift"] :is(.file-browser-list-view__entry:hover .file-browser-list-view__entry-name, .miller-column__row:hover .miller-column__name) {
+  translate: 7px;
+}
+
+[data-omega-hover="tilt"] :is(.file-browser-grid-card, .drive-card, .user-directory-card):hover {
+  z-index: 2;
+  box-shadow: 0 16px 30px -14px hsl(var(--primary) / 70%);
+  transform: perspective(600px) rotateX(calc((0.5 - var(--omega-y, 0.5)) * 18deg)) rotateY(calc((var(--omega-x, 0.5) - 0.5) * 18deg)) scale(1.03);
+}
+
+/* Rows are too wide to tilt as a whole, so their picture does. */
+[data-omega-hover="tilt"] :is(.file-browser-list-view__entry, .miller-column__row):hover .omega-visual {
+  transform: perspective(200px) rotateY(calc((0.5 - var(--omega-x, 0.5)) * 50deg)) rotateX(calc((var(--omega-y, 0.5) - 0.5) * -30deg));
+}
+
+[data-omega-hover] .omega-visual {
+  transition: transform var(--omega-time) var(--omega-ease);
+}
+
+[data-omega-hover="shine"] .file-browser-list-view__entry:not([data-drag-over])::after,
+[data-omega-hover="shine"] :is(.file-browser-grid-card:not([data-drag-over]) .file-browser-grid-card__overlay--hover, .drive-card, .user-directory-card, .miller-column__row:not([data-drag-over])) {
+  background-image: linear-gradient(105deg, transparent 42%, hsl(var(--foreground) / 22%) 50%, transparent 58%);
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  background-size: 260% 100%;
+}
+
+[data-omega-hover="shine"] .file-browser-list-view__entry:hover::after,
+[data-omega-hover="shine"] :is(.file-browser-grid-card:hover .file-browser-grid-card__overlay--hover, .drive-card:hover, .user-directory-card:hover, .miller-column__row:hover) {
+  background-position: -40% 0;
+  transition: background-position calc(var(--omega-time) * 2) ease-out, opacity var(--motion-quick);
+}
