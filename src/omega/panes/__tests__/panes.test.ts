@@ -8,10 +8,11 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 import { describe, expect, it } from 'vitest';
 import { getAgeGroup } from '../age-group';
+import { findFolderPicture } from '../folder-picture';
 import { parsePaneSettings } from '../settings';
 
 const HOUR = 60 * 60 * 1000;
@@ -36,6 +37,36 @@ describe('getAgeGroup', () => {
   });
 });
 
+describe('findFolderPicture', () => {
+  function file(name: string, changes = {}) {
+    return {
+      name,
+      path: `C:/music/${name}`,
+      is_file: true,
+      modified_time: NOW,
+      ...changes,
+    };
+  }
+
+  it('finds the picture whatever its case, and prefers moving ones', () => {
+    expect(findFolderPicture([file('a.jpg'), file('Folder.JPG')])?.path).toBe('C:/music/Folder.JPG');
+    expect(findFolderPicture([file('folder.jpg'), file('folder.mp4')])).toEqual({
+      path: 'C:/music/folder.mp4',
+      isVideo: true,
+      modifiedTime: NOW,
+    });
+  });
+
+  it('ignores other files, folders and files that are only in the cloud', () => {
+    expect(findFolderPicture([
+      file('folder.txt'),
+      file('my folder.jpg'),
+      file('folder.jpg', { is_file: false }),
+      file('folder.png', { is_online_only: true }),
+    ])).toBeNull();
+  });
+});
+
 describe('parsePaneSettings', () => {
   it('uses defaults for missing and broken values, and limits the preview', () => {
     const defaults = {
@@ -43,6 +74,8 @@ describe('parsePaneSettings', () => {
       preview: false,
       previewShare: 38,
       ageBadges: true,
+      folderPictures: true,
+      folderPictureStrength: 60,
     };
 
     expect(parsePaneSettings(null)).toEqual(defaults);

@@ -9,7 +9,7 @@ Contributor: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2025-12-27
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.1.1
 -->
 
 <script setup lang="ts">
@@ -362,6 +362,7 @@ defineExpose({
     <PanePreview :enabled="canShowColumns">
       <MillerBrowser
         :enabled="canShowColumns"
+        :all-entries="fb.dirContents.value?.entries"
         @reveal="revealAddressBarEntry"
       >
         <FileBrowserContent

@@ -8,7 +8,7 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.1.0
 
 export type PaneSettings = {
   /** Split view puts the panes on top of each other instead of side by side. */
@@ -19,7 +19,16 @@ export type PaneSettings = {
   previewShare: number;
   /** Colors modification dates by age. */
   ageBadges: boolean;
+  /** Shows a folder's own `folder.jpg` or `folder.mp4` behind its pane. */
+  folderPictures: boolean;
+  /** How strong those pictures are, in percent. */
+  folderPictureStrength: number;
 };
+
+export const FOLDER_PICTURE_LIMITS = {
+  min: 10,
+  max: 100,
+} as const;
 
 export const PREVIEW_SHARE_LIMITS = {
   min: 15,
@@ -33,7 +42,7 @@ export function clampPreviewShare(share: number): number {
 /** Builds valid settings from whatever was saved. Anything missing or wrong gets its default. */
 export function parsePaneSettings(saved: unknown): PaneSettings {
   const values = (typeof saved === 'object' && saved !== null ? saved : {}) as Record<string, unknown>;
-  const { stacked, preview, previewShare, ageBadges } = values;
+  const { stacked, preview, previewShare, ageBadges, folderPictures, folderPictureStrength } = values;
 
   return {
     stacked: typeof stacked === 'boolean' ? stacked : false,
@@ -42,5 +51,9 @@ export function parsePaneSettings(saved: unknown): PaneSettings {
       ? clampPreviewShare(previewShare)
       : 38,
     ageBadges: typeof ageBadges === 'boolean' ? ageBadges : true,
+    folderPictures: typeof folderPictures === 'boolean' ? folderPictures : true,
+    folderPictureStrength: typeof folderPictureStrength === 'number' && Number.isFinite(folderPictureStrength)
+      ? Math.min(FOLDER_PICTURE_LIMITS.max, Math.max(FOLDER_PICTURE_LIMITS.min, folderPictureStrength))
+      : 60,
   };
 }

@@ -8,13 +8,15 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-12-29
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.0.1
 
 export const paneMessages = {
   stack: 'Stack panes top and bottom',
   sideBySide: 'Put panes side by side',
   preview: 'Preview in each pane',
   ageBadges: 'Colored age badges',
+  folderPictures: 'Folder pictures (folder.jpg, folder.mp4…)',
+  folderPictureStrength: 'Picture strength: {n}%',
   resizePreview: 'Resize preview',
   previewHint: 'Select a file to preview it here',
 };

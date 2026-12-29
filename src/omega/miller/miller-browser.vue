@@ -10,7 +10,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 <script setup lang="ts">
@@ -19,6 +19,7 @@ import { useI18n } from 'vue-i18n';
 import { refDebounced, useElementSize } from '@vueuse/core';
 import { useFileBrowserContext } from '@/modules/navigator/components/file-browser/composables/use-file-browser-context';
 import { useLiveBackgroundStore } from '@/omega/live-background/store';
+import FolderPicture from '@/omega/panes/folder-picture.vue';
 import { useFolderTransition } from '@/omega/theme-studio/use-folder-transition';
 import type { DirEntry } from '@/types/dir-entry';
 import { getParentPath } from '@/utils/normalize-path';
@@ -37,6 +38,8 @@ const IGNORE_CLICKS_MS = 400;
 const props = defineProps<{
   /** False for search results and file dialogs, which show only the current list. */
   enabled: boolean;
+  /** Everything in the open folder, hidden files too. */
+  allEntries: DirEntry[] | undefined;
 }>();
 
 const emit = defineEmits<{
@@ -153,6 +156,10 @@ function startResize(event: PointerEvent) {
     class="miller-browser"
     :style="colorStyle"
   >
+    <FolderPicture
+      v-if="props.enabled"
+      :entries="props.allEntries"
+    />
     <div
       v-if="columnPaths.length > 0 && columnsWidth > 0"
       class="miller-browser__parents"
@@ -206,6 +213,10 @@ function startResize(event: PointerEvent) {
 
 <style scoped>
 .miller-browser {
+  position: relative;
+
+  /* Keeps the folder picture above the pane but below the files. */
+  z-index: 0;
   display: flex;
   overflow: hidden;
   min-height: 0;

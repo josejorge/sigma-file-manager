@@ -10,15 +10,19 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { CalendarClockIcon, Columns3Icon, PanelBottomOpenIcon, PanelRightOpenIcon } from '@lucide/vue';
+import {
+  CalendarClockIcon, Columns3Icon, ImageIcon, PanelBottomOpenIcon, PanelRightOpenIcon,
+} from '@lucide/vue';
+import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { useMillerStore } from './miller/store';
+import { FOLDER_PICTURE_LIMITS } from './panes/settings';
 import { usePanesStore } from './panes/store';
 
 const { t } = useI18n();
@@ -50,6 +54,12 @@ const options = computed(() => [
     isOn: panes.settings.ageBadges,
     set: (ageBadges: boolean) => panes.update({ ageBadges }),
   },
+  {
+    label: t('omega.panes.folderPictures'),
+    icon: ImageIcon,
+    isOn: panes.settings.folderPictures,
+    set: (folderPictures: boolean) => panes.update({ folderPictures }),
+  },
 ]);
 </script>
 
@@ -74,4 +84,26 @@ const options = computed(() => [
       @update:model-value="option.set"
     />
   </label>
+  <div
+    v-if="panes.settings.folderPictures"
+    class="navigator-options-popover__row"
+  >
+    <span class="navigator-options-popover__label">
+      {{ t('omega.panes.folderPictureStrength', { n: panes.settings.folderPictureStrength }) }}
+    </span>
+    <Slider
+      class="view-options__slider"
+      :model-value="[panes.settings.folderPictureStrength]"
+      :min="FOLDER_PICTURE_LIMITS.min"
+      :max="FOLDER_PICTURE_LIMITS.max"
+      @update:model-value="$event && panes.update({ folderPictureStrength: $event[0] })"
+    />
+  </div>
 </template>
+
+<style scoped>
+.view-options__slider {
+  width: 110px;
+  flex-shrink: 0;
+}
+</style>

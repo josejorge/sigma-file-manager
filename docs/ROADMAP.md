@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.7.0
+Version: 1.8.0
 -->
 
 # Omega Explorer roadmap
@@ -67,6 +67,7 @@ plays depends on the codecs WebView2 supports.
 - [x] Panes stacked top and bottom as well as side by side.
 - [x] A preview panel for each pane.
 - [x] Colored age badges.
+- [x] Folder pictures: `folder.jpg` or `folder.mp4` in a folder becomes the background of its pane.
 - [x] Custom sidebar groups.
 
 ## 5. Theme studio

@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.7.0
+Version: 1.8.0
 -->
 
 # Omega Explorer changelog
@@ -35,6 +35,8 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
 - **OneCommander layout** (`src/omega/panes`, `src/omega/sidebar-groups`):
   - Split view can stack its panes top and bottom, with a button next to the split view button.
   - A preview in each pane, below the list or beside it in wide panes. Its size can be dragged. Off by default.
+  - Folder pictures: a folder with a `folder.jpg`, `folder.png`, `folder.gif`, `folder.webp`, `folder.mp4` or similar
+    shows it behind its pane, also when the file is hidden. Strength adjustable in the view menu.
   - Colored age badges on modification dates, from red (last hour) to gray (over a year).
   - Your own groups in Quick access, with a name and a color. Fill them with "Add to group" in the item menu. They follow
     items that are renamed, moved, deleted or restored.
