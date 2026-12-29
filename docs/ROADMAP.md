@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.1.0
+Version: 1.2.0
 -->
 
 # Omega Explorer roadmap
@@ -25,7 +25,8 @@ Portable is the main way to run Omega Explorer; an installer is optional.
 
 - [x] One command that builds a ready-to-copy folder and zip, and updates an installed copy (`npm run omega:portable`).
 - [ ] Check that a portable run leaves nothing in `%APPDATA%`, `%LOCALAPPDATA%` or the registry, and list any exceptions.
-- [ ] Survive a drive letter change: favorites, tabs, tags and backgrounds on the app's own drive are stored relative to it.
+- [x] Survive a drive letter change: favorites, tabs, tags and other saved paths on the app's own drive follow it.
+- [ ] The same for custom "Open with" commands, which are kept in the WebView's storage.
 - [ ] Keep custom backgrounds, themes and extensions inside the data folder.
 - [ ] Clear message when the folder is read-only or WebView2 is missing.
 - [ ] Export and import all settings as one file.

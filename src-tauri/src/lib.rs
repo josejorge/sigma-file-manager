@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+//
+// File: lib.rs
+// Description: Sets up the Tauri app: plugins, commands, windows and startup steps.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2025-12-15
+// Last edit date: 2026-12-29
+// Version: 1.0.0
 
 mod app_dirs;
 mod app_updater;
@@ -36,6 +45,7 @@ mod link_operations;
 mod main_window;
 mod main_window_state;
 mod media_details;
+mod omega;
 mod open_folder;
 mod open_with;
 mod permanent_delete;
@@ -776,6 +786,8 @@ fn setup_handler(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
         app.state::<startup_storage_bootstrap::StartupStorageBootstrapState>()
             .inner(),
     );
+    // After damaged files are restored, and before anything reads them.
+    omega::portable_location::update_saved_paths();
     // The migration can rewrite the user's real default-file-manager registry
     // integration, which lives outside the app folders, so isolated e2e runs skip it.
     #[cfg(windows)]
