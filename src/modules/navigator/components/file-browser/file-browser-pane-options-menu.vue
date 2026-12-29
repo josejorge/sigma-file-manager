@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: file-browser-pane-options-menu.vue
+Description: Menu with the view options of a folder: layout, columns, sorting, grouping and hidden items.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2026-11-08
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -27,6 +36,7 @@ import {
   ListIcon,
   RotateCcwIcon,
 } from '@lucide/vue';
+import MillerOptions from '@/omega/miller/miller-options.vue';
 import { useNavigatorFolderSettings } from '@/modules/navigator/composables/use-navigator-folder-settings';
 import { persistNavigatorOptions } from '@/modules/navigator/utils/persist-navigator-folder-settings';
 import type { NavigatorFolderSettingsPatch } from '@/modules/navigator/utils/resolve-navigator-folder-settings';
@@ -240,6 +250,7 @@ async function handleUseGlobalSettings() {
           @update:model-value="handleToggleHiddenFiles"
         />
       </label>
+      <MillerOptions />
     </div>
     <Collapsible
       class="file-browser-pane-options-menu__override-section"

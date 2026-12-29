@@ -127,6 +127,7 @@ function mountMenu() {
         Collapsible: SlotStub,
         CollapsibleContent: SlotStub,
         NavigatorLayoutSortControls: SlotStub,
+        MillerOptions: SlotStub,
       },
     },
   });

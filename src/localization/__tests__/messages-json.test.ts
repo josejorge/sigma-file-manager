@@ -9,13 +9,13 @@
 // Company: Parlee Conseiller, Inc.
 // Date: 2026-06-25
 // Last edit date: 2026-12-29
-// Version: 1.0.0
+// Version: 1.0.1
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { liveBackgroundMessages } from '@/omega/live-background/messages';
+import { englishMessages as loadedEnglishMessages } from '@/localization/data';
 
 type MessageTree = { [key: string]: string | MessageTree };
 
@@ -63,7 +63,7 @@ function getPlaceholders(message: string) {
 
 const englishMessages = flattenMessages(readLocale('en.json'));
 // Texts that only Omega Explorer has. They exist in English only.
-const omegaMessages = flattenMessages({ omega: { liveBackground: liveBackgroundMessages } });
+const omegaMessages = flattenMessages({ omega: loadedEnglishMessages.omega });
 const englishPluralKeys = Object.keys(englishMessages).filter(key => getPluralFormCount(englishMessages[key]) > 1);
 
 describe('localization messages json', () => {

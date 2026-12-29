@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.4.0
+Version: 1.5.0
 -->
 
 # Omega Explorer roadmap
@@ -58,7 +58,9 @@ plays depends on the codecs WebView2 supports.
 
 ## 3. Miller columns
 
-- [ ] Column view with sliding columns and an animated path highlight, as a third layout next to list and grid.
+- [x] Sliding parent columns with an animated path highlight, next to the list or grid of the current folder.
+- [x] A peek column that shows what is inside the selected folder.
+- [ ] Selecting and dragging items from the parent columns, and their context menu.
 
 ## 4. OneCommander layout
 

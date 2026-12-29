@@ -1,6 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later
 License: GNU GPLv3 or later. See the license file in the project root for more information.
 Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
+
+File: file-browser.vue
+Description: One pane of the navigator: toolbar, folder contents, status bar and dialogs.
+Author: Aleksey Hoffman
+Contributor: Jose-Jorge HERNANDEZ
+Company: Parlee Conseiller, Inc.
+Date: 2025-12-27
+Last edit date: 2026-12-29
+Version: 1.0.0
 -->
 
 <script setup lang="ts">
@@ -26,6 +35,8 @@ import DeleteConfirmDialog from './delete-confirm-dialog.vue';
 import AddressBarEditorDialog from './address-bar-editor-dialog.vue';
 import type { AddressBarEditorMode } from './address-bar-editor-utils';
 import type { FileBrowserEntryRank } from './file-browser-entry-groups';
+import MillerBrowser from '@/omega/miller/miller-browser.vue';
+import { useMillerStore } from '@/omega/miller/store';
 import ArchiveEncodingDialog, { type ArchiveEncodingChoice } from './archive-encoding-dialog.vue';
 
 const props = withDefaults(defineProps<{
@@ -174,6 +185,34 @@ async function revealAddressBarEntry(parentPath: string, entryPath: string) {
   await fb.navigateToPath(parentPath);
 }
 
+// Search results and file dialogs only show the current list.
+const canShowColumns = computed(() => !fb.isExternalMode && !props.interceptFileOpen);
+const millerStore = useMillerStore();
+/** In columns, left and right walk between folders. The grid needs these keys for its items. */
+const walksBetweenFolders = computed(() => (
+  canShowColumns.value && millerStore.settings.columns && props.layout !== 'grid'
+));
+
+function navigateLeft(extendSelection = false) {
+  if (!walksBetweenFolders.value || extendSelection) {
+    fb.navigateLeft(extendSelection);
+  }
+  else if (fb.parentPath.value) {
+    void revealAddressBarEntry(fb.parentPath.value, fb.currentPath.value);
+  }
+}
+
+function navigateRight(extendSelection = false) {
+  const [entry, ...others] = fb.selectedEntries.value;
+
+  if (!walksBetweenFolders.value || extendSelection || !entry) {
+    fb.navigateRight(extendSelection);
+  }
+  else if (entry.is_dir && others.length === 0) {
+    void fb.navigateToPath(entry.path);
+  }
+}
+
 provideFileBrowserContext({
   showHiddenFiles: fb.showHiddenFiles,
   grouping: fb.grouping,
@@ -260,8 +299,8 @@ defineExpose({
   selectEntryNearestTo: fb.selectEntryNearestTo,
   navigateUp: fb.navigateUp,
   navigateDown: fb.navigateDown,
-  navigateLeft: fb.navigateLeft,
-  navigateRight: fb.navigateRight,
+  navigateLeft,
+  navigateRight,
   openSelected: fb.openSelected,
   goBack: fb.goBack,
   goForward: fb.goForward,
@@ -319,10 +358,15 @@ defineExpose({
       @reveal="revealAddressBarEntry"
     />
 
-    <FileBrowserContent
-      :layout="props.layout"
-      :track-relative-time="props.trackRelativeTime"
-    />
+    <MillerBrowser
+      :enabled="canShowColumns"
+      @reveal="revealAddressBarEntry"
+    >
+      <FileBrowserContent
+        :layout="props.layout"
+        :track-relative-time="props.trackRelativeTime"
+      />
+    </MillerBrowser>
 
     <div
       v-if="!hideStatusBar"
