@@ -2,6 +2,15 @@
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
+// File: drives.rs
+// Description: Lists the drives of the computer.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-29
+// Last edit date: 2026-12-29
+// Version: 1.1.0
+
 use crate::utils::normalize_path;
 use std::collections::HashSet;
 
@@ -141,6 +150,10 @@ pub fn get_system_drives() -> Result<Vec<DriveInfo>, String> {
 
     #[cfg(windows)]
     append_windows_network_drives(&mut drives, &mut seen_paths);
+
+    // Omega: drives of rclone and similar programs, which neither list above contains.
+    #[cfg(windows)]
+    crate::omega::virtual_drives::append_virtual_drives(&mut drives, &mut seen_paths);
 
     #[cfg(windows)]
     append_windows_wsl_drives(&mut drives, &mut seen_paths);

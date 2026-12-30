@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.0.1
 -->
 
 # Troubleshooting
@@ -17,6 +17,7 @@ Version: 1.0.0
 | The app is slow or the fan is loud | Live background: lower render quality and frame rate, or switch on "Pause when I am idle" |
 | Too much movement | Theme studio: choose Calm and a lower animation speed, or switch off the app's animations |
 | Text is hard to read | Raise the panel tint of the live background |
+| A drive of rclone doesn't show up | Mount it in the same way as you run the app: a drive mounted as administrator is only visible to programs that run as administrator |
 | A video says it can't be played | Press **Convert** in the background manager |
 | Converting fails | Install the codec from the Microsoft Store, such as "HEVC Video Extensions", or convert it with another program |
 | A `.json` background can't be displayed | It is not a Lottie animation |

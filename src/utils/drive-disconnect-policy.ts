@@ -2,6 +2,15 @@
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
+// File: drive-disconnect-policy.ts
+// Description: Decides which drives offer "Disconnect" or "Unmount".
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-29
+// Last edit date: 2026-12-29
+// Version: 1.1.0
+
 import type { DirEntry } from '@/types/dir-entry';
 import type { DriveEntryMetadata } from '@/types/drive-info';
 
@@ -25,7 +34,8 @@ export function canDisconnectDriveMetadata(
   }
 
   if (metadata.drive_type === 'Network') {
-    return true;
+    // Omega: Windows can't disconnect the drives of rclone and similar programs. They have no device path.
+    return platform !== 'windows' || metadata.device_path !== '';
   }
 
   if (metadata.drive_type === 'WSL') {

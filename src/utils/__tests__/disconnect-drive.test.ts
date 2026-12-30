@@ -2,6 +2,15 @@
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
+// File: disconnect-drive.test.ts
+// Description: Tests which drives can be disconnected, and what is sent to disconnect them.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-29
+// Last edit date: 2026-12-29
+// Version: 1.1.0
+
 import { describe, expect, it } from 'vitest';
 import type { DirEntry } from '@/types/dir-entry';
 import {
@@ -72,6 +81,20 @@ describe('canDisconnectDriveMetadata', () => {
       mount_point: 'Z:\\',
       device_path: 'Z:\\',
     }, 'windows')).toBe(true);
+  });
+
+  // Drives of rclone and similar programs, which only their own program can disconnect.
+  it('blocks network metadata without a device path on Windows', () => {
+    const metadata = {
+      drive_type: 'Network',
+      is_removable: false,
+      is_mounted: true,
+      mount_point: 'Z:\\',
+      device_path: '',
+    };
+
+    expect(canDisconnectDriveMetadata(metadata, 'windows')).toBe(false);
+    expect(canDisconnectDriveMetadata(metadata, 'linux')).toBe(true);
   });
 
   it('blocks unmounted metadata', () => {

@@ -2,6 +2,15 @@
 // License: GNU GPLv3 or later. See the license file in the project root for more information.
 // Copyright © 2021 - present Aleksey Hoffman. All rights reserved.
 
+// File: path_volume.rs
+// Description: Facts about the volume that a path is on, such as whether it is a network drive.
+// Author: Aleksey Hoffman
+// Contributor: Jose-Jorge HERNANDEZ
+// Company: Parlee Conseiller, Inc.
+// Date: 2026-12-29
+// Last edit date: 2026-12-29
+// Version: 1.1.0
+
 #[cfg(windows)]
 pub(crate) fn resolve_path_volume_case_sensitive(_path: &str) -> Result<bool, String> {
     Ok(false)
@@ -144,7 +153,9 @@ pub(crate) fn path_is_on_network_volume(path: &str) -> bool {
         .encode_utf16()
         .chain(std::iter::once(0))
         .collect();
-    unsafe { GetDriveTypeW(PCWSTR::from_raw(root.as_ptr())) == DRIVE_REMOTE }
+    let is_remote = unsafe { GetDriveTypeW(PCWSTR::from_raw(root.as_ptr())) == DRIVE_REMOTE };
+    // Omega: rclone and similar programs call their drives fixed disks.
+    is_remote || crate::omega::virtual_drives::is_remote_in_disguise(bytes[0] as char)
 }
 
 #[cfg(target_os = "linux")]

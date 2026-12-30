@@ -5,11 +5,15 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.8.0
+Version: 1.9.0
 -->
 
 # Bugs and gotchas
 
+- [External] **Drives mounted by rclone were missing** — Symptom: a drive such as `Z:` showed up in Windows but not in the app,
+  even after a restart. Root cause: WinFsp reports it as a fixed disk but registers no volume. The `sysinfo` library only
+  lists registered volumes, and Sigma's extra list only takes drives of type "remote". Fix: a third list for what both
+  miss. If the device is `\Device\Volume{…}`, the drive counts as a network drive. File: `src-tauri/src/omega/virtual_drives.rs`.
 - [Internal] **The trash icon ignored the mouse** — Symptom: the icon did not tilt on hover. Root cause: Lucide names it `lucide-trash-2` and `lucide-trash2-icon`, not `lucide-trash-2-icon`. Fix: use `.lucide-trash-2`. File: src/omega/motion/motion.css.
 - [Internal] **Saved paths ignored a drive letter change** — Symptom: after a portable copy got another drive letter,
   favorites and tabs still pointed to the old one. Root cause: Windows resolves the data folder to a path that starts with
