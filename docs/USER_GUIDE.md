@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.0
+Version: 1.1.0
 -->
 
 # User guide
@@ -107,6 +107,17 @@ A `folder.jpg`, `folder.png`, `folder.gif`, `folder.webp` or `folder.mp4` inside
 
 Right-click a file or folder and choose **Add to group**. Groups are in Quick access, each with a name and a color, and
 follow items that are renamed or moved.
+
+## Cloud drives (rclone and similar)
+
+Drives that rclone and similar programs mount show up next to your disks, with the network icon.
+
+- **Search** leaves them out, because indexing would read the whole cloud storage. To include one anyway, select it in the
+  settings of the global search.
+- **Folder sizes** are only tried for a moment (half a second per folder) when you open a folder. Nothing is scanned in the background.
+- **Thumbnails** need the picture itself, so the pictures that you see on screen are downloaded. Choose the standard view for
+  folders with many large pictures.
+- **Disconnecting** is up to the program that mounted the drive.
 
 ## Taking your settings along
 

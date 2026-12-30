@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.19.0
+Version: 1.19.1
 -->
 
 # Omega Explorer changelog
@@ -122,6 +122,7 @@ Only lists what differs from upstream. Sigma's own changes are in [`/CHANGELOG.m
   `\\?\` prefix.
 - Drives mounted by rclone and similar programs were missing. They now show up as network drives, so searches and folder
   sizes don't walk through the whole cloud storage unasked. "Disconnect" is hidden, because only their program can do that.
+  The user guide has a new section about cloud drives.
 
 ### Removed
 

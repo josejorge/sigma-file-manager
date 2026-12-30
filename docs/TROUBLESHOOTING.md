@@ -5,7 +5,7 @@ Author: Jose-Jorge HERNANDEZ
 Company: Parlee Conseiller, Inc.
 Date: 2026-12-29
 Last edit date: 2026-12-29
-Version: 1.0.1
+Version: 1.0.2
 -->
 
 # Troubleshooting
@@ -34,6 +34,7 @@ Version: 1.0.1
 - There is no built-in updater. Omega Explorer is updated by replacing its files.
 - Converting videos only works on Windows. The copy has no sound, because backgrounds are silent.
 - Lottie animations can be added as files, not from web addresses.
+- The search leaves out network and rclone drives unless you select them.
 - Omega's own texts are in English in every language.
 - While icons are set to move always, hundreds of them on screen make the app less smooth.
 
